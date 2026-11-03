@@ -37,6 +37,16 @@ window.Kit = (function () {
     el.classList.add(cls);
   }
 
+  // A picture for a word, as HTML: an SVG drawing is used as it is; anything else
+  // (an emoji) is wrapped in an SVG, so both kinds scale the same way in the templates.
+  function picture(p) {
+    if (String(p).trim().startsWith("<")) return p;
+    return (
+      `<svg viewBox="0 0 100 100" aria-hidden="true" focusable="false">` +
+      `<text x="50" y="54" font-size="78" text-anchor="middle" dominant-baseline="middle">${p}</text></svg>`
+    );
+  }
+
   function load(key, fallback) {
     try {
       const v = localStorage.getItem(key);
@@ -402,6 +412,7 @@ window.Kit = (function () {
     pick,
     rand,
     replayClass,
+    picture,
     load,
     save,
     speak,

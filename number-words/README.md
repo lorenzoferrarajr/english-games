@@ -4,7 +4,7 @@ Teaches how the numbers 1 to 10 are written (and said) in English.
 
 **Words:** one, two, three, four, five, six, seven, eight, nine, ten
 
-**Template:** [Spell the Word](../templates/spell-the-word.md)
+**Template:** [Spell the Word](../templates/spell-the-word/)
 
 ## How to play
 

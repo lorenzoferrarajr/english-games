@@ -4,7 +4,7 @@ Teaches how the numbers 1 to 10 are written in English by connecting each number
 
 **Words:** one, two, three, four, five, six, seven, eight, nine, ten
 
-**Template:** [Connect the Pairs](../templates/connect-the-pairs.md)
+**Template:** [Connect the Pairs](../templates/connect-the-pairs/)
 
 ## How to play
 

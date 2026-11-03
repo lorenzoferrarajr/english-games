@@ -17,7 +17,7 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 
 Open `index.html` to see them all. In each game, the ℹ️ button shows the rules.
 
-Each game follows a **game template**: a kind of game (its goal, rules and gameplay) that can be reused with other words and pictures. See [templates/](templates/).
+Each game is made from a **game template**: a kind of game (its goal, rules, gameplay and code) that can be reused with other words and pictures. A game itself is only its content. See [templates/](templates/).
 
 The **⚙️** button on the games page opens **Settings**. They apply to every game and are remembered on each device:
 
@@ -33,7 +33,15 @@ python3 serve.py
 
 Then open the address it prints, on the computer or on a tablet connected to the same Wi-Fi. (`serve.py` is a plain web server with browser caching turned off, so tablets always load the latest version.) For a quick look, you can also just open `index.html` in a browser.
 
-There is no build step: everything is plain HTML, CSS and JavaScript. See [AGENTS.md](AGENTS.md) for how the project is organised and how to add a game.
+Playing needs no build step: everything is plain HTML, CSS and JavaScript. See [AGENTS.md](AGENTS.md) for how the project is organised and how to add a game.
+
+## Stand-alone games
+
+```
+python3 build.py
+```
+
+This makes one self-contained HTML file per game in `dist/` (plus `dist/index.html`, the games page). Each file has everything inside it and works on its own, with no internet and no other files: open it from disk, send it by email or copy it to a tablet. `python3 build.py number-words` builds just one game.
 
 ## License
 

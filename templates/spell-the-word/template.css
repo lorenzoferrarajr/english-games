@@ -1,4 +1,6 @@
-/* Number Words: game-specific styles (shared look is in ../shared/base.css) */
+/* Template "Spell the Word": learn cards, clue, letter boxes and tiles.
+   Load after ../../shared/base.css (and a theme, if any). A game can change the tile
+   colours with --tile and --tile-shadow. */
 
 :root {
   --tile: #ffd84d;

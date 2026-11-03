@@ -9,7 +9,7 @@
   <script src="../shared/settings.js"></script>
   <link rel="stylesheet" href="../shared/base.css">
   <link rel="stylesheet" href="../shared/halloween/theme.css">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="../templates/listen-and-find/template.css">
 </head>
 <body data-screen="start">
   <!-- Night sky background: moon, stars and hills -->
@@ -38,38 +38,13 @@
     </ol>
   </template>
 
-  <main>
-    <!-- Learn screen: tap a character to hear its name -->
-    <section id="screen-start" class="screen active">
-      <h1 class="title">Halloween!</h1>
-      <div id="learn-cards" class="chars learn"></div>
-      <button id="play" class="big-btn pulse" type="button" aria-label="Play">▶</button>
-    </section>
-
-    <!-- Game screen: listen and tap the right character -->
-    <section id="screen-game" class="screen">
-      <div class="prompt">
-        <button id="listen" class="listen" type="button" aria-label="Listen again">🔊</button>
-        <div id="bubble" class="bubble" aria-live="polite"></div>
-      </div>
-      <div id="choices" class="chars"></div>
-    </section>
-
-    <!-- End screen -->
-    <section id="screen-end" class="screen">
-      <div id="end-pumpkin" class="trophy end-pumpkin" aria-hidden="true"></div>
-      <h2 class="well-done">Happy Halloween!</h2>
-      <div id="end-stars" class="end-stars" aria-hidden="true"></div>
-      <div class="end-buttons">
-        <button id="learn" class="small-btn" type="button" aria-label="Back to the pictures">👻</button>
-        <button id="again" class="big-btn" type="button" aria-label="Play again">▶</button>
-      </div>
-    </section>
-  </main>
+  <!-- The screens are drawn by the template -->
+  <main></main>
 
   <div id="celebrate" class="celebrate" aria-hidden="true"></div>
 
   <script src="../shared/kit.js"></script>
+  <script src="../templates/listen-and-find/template.js"></script>
   <script src="../shared/halloween/characters.js"></script>
   <script src="game.js"></script>
 </body>

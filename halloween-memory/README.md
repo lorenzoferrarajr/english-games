@@ -4,7 +4,7 @@ A listening and memory game with the Halloween characters, invented by Flora, 6 
 
 **Words:** ghost, bat, pumpkin, witch, cat, skeleton, monster, spider
 
-**Template:** [Hidden Cards](../templates/hidden-cards.md)
+**Template:** [Hidden Cards](../templates/hidden-cards/)
 
 ## How to play
 
@@ -18,6 +18,6 @@ A listening and memory game with the Halloween characters, invented by Flora, 6 
    - Tap the orange 🔊 button to hear the word again.
 4. The round ends when all cards are found. Then press ▶ to see them face up again and play another round.
 
-Settings at the top of `game.js`: `SWAPS` (how many swaps after flipping) and timings.
+The game is made from the Hidden Cards template: `game.js` only holds its content and settings (`swaps`: how many pairs of cards swap after flipping).
 
 The characters come from `../shared/halloween/characters.js`, shared with Halloween Words.

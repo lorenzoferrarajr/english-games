@@ -15,24 +15,26 @@ english-games/
 ├── AGENTS.md
 ├── index.html            # Launcher page linking to every game; ⚙️ button opens Settings
 ├── serve.py              # Local server with caching off, for testing on tablets
+├── build.py              # Packs each game into one self-contained HTML file in dist/ (not committed)
 ├── shared/
 │   ├── base.css          # Common look: colours, top bar, buttons, end screen, animations, touch CSS
 │   ├── kit.js            # window.Kit: speech, sound effects, mute, screens, progress dots, celebrations
 │   ├── settings.js       # window.Settings: options chosen on the index page (letters ABC/abc, voice, speech speed)
 │   ├── audio-check.html  # Page to check speech and sounds on a device
 │   └── halloween/        # Shared by the Halloween games: characters.js (words + SVG drawings), theme.css (night sky)
-├── templates/            # Game templates: one Markdown file per kind of game (goal, rules, gameplay)
+├── templates/            # Game templates (see templates/README.md), one folder each:
+│   └── <template-name>/  #   README.md (goal, rules, gameplay, content), template.js (the code), template.css
 └── <game-name>/          # kebab-case, e.g. animal-sounds, color-match
-    ├── index.html        # Entry point; must open and work on its own
-    ├── style.css         # Optional
-    ├── game.js           # Optional; split into more files if it gets large
+    ├── index.html        # Entry point; must open and work on its own. Loads its template.
+    ├── game.js           # The content passed to the template: words, pictures, texts, settings
+    ├── style.css         # Optional: the game's own colours or decorations
     └── assets/           # Optional: images/, audio/
 ```
 
 Rules:
 - Folder names are lowercase `kebab-case` and describe the game (`fruit-memory`, `count-the-stars`).
 - Every game folder has an `index.html` entry point.
-- Games are independent: no game imports files from another game's folder. Common code lives in `shared/` and is loaded with relative paths (`../shared/base.css` before the game's `style.css`, `../shared/kit.js` before the game's `game.js`).
+- Games are independent: no game imports files from another game's folder. Common code lives in `shared/` and `templates/` and is loaded with relative paths: `../shared/base.css`, then a theme, then `../templates/<name>/template.css`, then the game's `style.css`; `../shared/kit.js`, then `../templates/<name>/template.js`, then the game's `game.js`.
 - Every page loads `../shared/settings.js` in `<head>`, before the stylesheets, so settings chosen on the index page (letter case, voice, speed) apply to it. Settings are per device, in `localStorage`.
 - All text is shown in UPPERCASE or lowercase depending on that setting (CSS `text-transform` in `shared/base.css`). Write words in lowercase in the code, never hard-code capitals for case, and make sure the longest word fits in capitals.
 - Optional information panel: a game can add `<template id="game-info">…</template>` to its `index.html` (rules, what it teaches, who invented it, …). `Kit` then adds an ℹ️ button to the top bar that shows it; speech and sounds pause while it is open. No template, no button. Keep it short, written for grown-ups, and in sync with the game's `README.md`.
@@ -41,12 +43,13 @@ Rules:
 
 ## Game templates
 
-A **game template** (in `templates/`, see `templates/README.md`) describes a kind of game independently of its words: its **goal** (what the child learns), its **rules** and its **gameplay** (how the child plays). Everything else is content: the word set, pictures, theme, phrases and a few tunable settings. Every game follows exactly one template, named in its `README.md` (`**Template:** [Listen and Find](../templates/listen-and-find.md)`).
+A **game template** (in `templates/<name>/`, see `templates/README.md`) is a kind of game independent of its words: its **goal** (what the child learns), its **rules** and its **gameplay** (how the child plays), described in its `README.md` and implemented in its `template.js` and `template.css`. Everything else is content: the word set, pictures, titles, phrases, theme and a few tunable settings. Every game uses exactly one template, named in its `README.md` (`**Template:** [Listen and Find](../templates/listen-and-find/)`).
 
-- To make a new game, first pick a template and check that the word set fits its **Content** limits. Start from a copy of the template's reference game and change only the content and settings.
-- A game that needs different rules or gameplay is a new template: write `templates/<name>.md` (same sections as the others) together with the game, and add it to the table in `templates/README.md`.
-- Changing a template's rules or gameplay means changing every game that uses it, and the template file. Keep the template file, the games' `README.md` and their `game-info` panels in sync.
-- When a template has two or more games, its code may move to `shared/` so that each game only provides its content.
+- A game's `game.js` only passes its content to the template: `Templates.listenAndFind({ title, words, … })`. The template draws the screens into the page's empty `<main>` and runs the game. The page keeps the top bar, the `game-info` panel, the `#celebrate` layer and any theme decoration.
+- To make a new game, pick a template, check that the word set fits its **Content** limits, copy its reference game and change only the content, the texts and the theme.
+- A game that needs different rules or gameplay needs a new template (or a change to an existing one), never game-specific code: write `templates/<name>/` (README with the same sections, `template.js`, `template.css`) together with its first game, and add it to the table in `templates/README.md`.
+- Anything a game might want to change goes in the content, with a sensible default in the template. Templates use the theme's CSS variables (`--card`, `--card-light`, `--accent`, `--hint`, …), not fixed colours, so they work on any theme.
+- Changing a template changes every game that uses it: re-test them all, and keep the template's README, the games' `README.md` and their `game-info` panels in sync.
 
 ## Licensing
 
@@ -55,7 +58,8 @@ A **game template** (in `templates/`, see `templates/README.md`) describes a kin
 
 ## Technical constraints
 
-- **Plain HTML, CSS and JavaScript only.** No frameworks, no bundlers, no build step, no `npm install`. A game must work by opening its `index.html` in a browser.
+- **Plain HTML, CSS and JavaScript only.** No frameworks, no bundlers, no `npm install`. A game must work by opening its `index.html` in a browser, with no build step.
+- `python3 build.py` (standard Python only) packs each game into one self-contained HTML file in `dist/`, for sharing a game on its own: it inlines every `<link rel="stylesheet">` and `<script src>` and fails if the page still needs any other file. So load files only with those two tags, and keep pictures inline (SVG or emoji). Never edit or commit `dist/`.
 - Prefer working from `file://`. Avoid ES module imports and `fetch()` of local files, which are blocked from `file://` in most browsers; use classic `<script src="...">` tags and keep word lists as JS arrays/objects instead of JSON files.
 - No external network dependencies at runtime (no CDNs, remote fonts, analytics or trackers). Everything needed ships in the repository.
 - No accounts, logins, ads, in-app purchases, or collection of personal data. `localStorage` is fine for things like stars earned or a mute setting.
@@ -141,7 +145,7 @@ The players are 6 years old, are still learning to read (in any language), and d
 
 - Keep code simple and readable; prefer clarity over cleverness. Comments in English.
 - Use `const`/`let`, no global variable soup: wrap a game in a function or object, or keep top-level state in one `state` object.
-- Keep vocabulary data separate from logic (e.g. a `words` array at the top of `game.js`) so new words are easy to add.
+- Keep vocabulary data separate from logic: content in the game's `game.js`, logic in its template.
 - Use semantic HTML and `aria-label`s on icon-only buttons.
 - 2-space indentation, double quotes in HTML, semicolons in JS.
 
@@ -162,7 +166,7 @@ There is no automated test suite. Before considering a game done:
 - [ ] Clear learning goal and small word set
 - [ ] Spoken audio for every taught word, plus a start button and mute button
 - [ ] Fully playable by touch on iPad and Android tablets (no hover, no accidental zoom/scroll); also works with a mouse
-- [ ] No build step, no network
+- [ ] No network; `python3 build.py <game-name>` builds it and the single file works on its own
 - [ ] Gentle feedback, end-of-round celebration, "Play again"
 - [ ] Linked from the root `index.html`
 - [ ] Short `README.md` in the game folder: what it teaches, the word list, how to play

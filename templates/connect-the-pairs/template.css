@@ -1,4 +1,5 @@
-/* Count and Match: game-specific styles (shared look is in ../shared/base.css) */
+/* Template "Connect the Pairs": the board of word and picture cards, and the lines.
+   Load after ../../shared/base.css (and a theme, if any). */
 
 :root {
   --dot: 22px; /* connector dot size */
@@ -81,7 +82,7 @@
   animation: pop 0.5s ease-out;
 }
 
-/* Objects to count, in rows of five */
+/* The picture card's things (e.g. objects to count), in rows of five */
 .set {
   --size: clamp(28px, 5.4vmin, 46px);
   display: flex;
@@ -92,14 +93,14 @@
   line-height: 1;
 }
 
-.set > span {
+.set > * {
   width: var(--size);
   height: var(--size);
   display: grid;
   place-items: center;
 }
 
-.set > span.hop {
+.set > .hop {
   animation: hop 0.35s ease-out backwards;
 }
 

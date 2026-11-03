@@ -22,25 +22,28 @@ Recognise spoken words and remember where things are: the words are first seen a
 
 ## Content
 
-- **Words:** 6–10 words, each with a picture different enough to remember (Halloween uses 8; more cards make it much harder).
-- **Pictures:** one per word, recognisable at card size. The card back is the same for every card.
-- **Theme:** card back, background, confetti icons, the picture on the end screen.
-- **Phrases:** end phrase (Halloween: "Well done! Happy Halloween!").
+`game.js` calls `Templates.hiddenCards({ … })` with:
+
+| Field | | What it is |
+| --- | --- | --- |
+| `title` | required | Heading shown before playing (HTML) |
+| `words` | required | `[{ word, picture }]`: 6–10 words (Halloween uses 8; more cards make it much harder), each with a picture different enough to remember. `picture` is an SVG drawing or an emoji, recognisable at card size. |
+| `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in Listen and Find. Defaults: 🏆, "Well done!", "Well done! You did it!", stars. |
+
+The card back uses the theme's `--accent` colour; the cards are laid out 4 per row.
 
 ## Settings
 
-| Setting | Halloween Memory |
-| --- | --- |
-| Pairs of cards that swap after flipping (`SWAPS`) | 3 |
-| Time a wrong card stays face up (`SHOW_WRONG_MS`) | 1.5 s |
-| Pause before the word is said again (`IDLE_MS`) | 8 s |
-| Shortest wait after a right card (`NEXT_MS`) | 1.6 s, and always until the praise is finished |
-
-`SWAPS` is the main difficulty setting: 0 is a pure memory game, more swaps make the child follow the cards with their eyes.
+| Setting | Default | |
+| --- | --- | --- |
+| `swaps` | 3 | Pairs of cards that swap places after flipping. The main difficulty setting: 0 is a pure memory game, more swaps make the child follow the cards with their eyes. |
+| `showWrongMs` | 1500 | Time a wrong card stays face up |
+| `idleMs` | 8000 | Pause before the word is said again |
+| `nextMs` | 1600 | Shortest wait after a right card (it also always waits for the praise to finish) |
 
 ## Games
 
-- [Halloween Memory](../halloween-memory/) (reference game), invented by Flora, 6 years old, from Italy: ghost, bat, pumpkin, witch, cat, skeleton, monster, spider.
+- [Halloween Memory](../../halloween-memory/) (reference game), invented by Flora, 6 years old, from Italy: ghost, bat, pumpkin, witch, cat, skeleton, monster, spider.
 
 ## Ideas
 

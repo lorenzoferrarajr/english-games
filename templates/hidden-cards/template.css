@@ -1,5 +1,6 @@
-/* Halloween Memory: game-specific styles
-   (shared look: ../shared/base.css, Halloween theme: ../shared/halloween/theme.css) */
+/* Template "Hidden Cards": the board of flip cards.
+   Load after ../../shared/base.css (and a theme, if any). Colours come from the theme:
+   --card and --card-light (card front), --accent (card back border and "?"), --hint. */
 
 /* Before playing, show the title and Play button; while playing, show the listen prompt.
    The Play button keeps its space while hidden, so the cards don't move. */
@@ -75,7 +76,7 @@ body[data-screen="game"] #play {
 }
 
 .mem-front {
-  background: linear-gradient(180deg, var(--card-light), var(--card));
+  background: linear-gradient(180deg, var(--card-light, var(--card)), var(--card));
 }
 
 .mem-front svg {
@@ -92,7 +93,7 @@ body[data-screen="game"] #play {
 
 .mem-back {
   transform: rotateY(180deg);
-  border-color: #ff8c1a;
+  border-color: var(--accent);
   background:
     radial-gradient(circle at 25% 20%, rgba(255, 255, 255, 0.18) 0 3px, transparent 4px),
     radial-gradient(circle at 75% 80%, rgba(255, 255, 255, 0.18) 0 3px, transparent 4px),
@@ -104,7 +105,7 @@ body[data-screen="game"] #play {
   font-size: calc(var(--size) * 0.55);
   font-weight: bold;
   line-height: 1;
-  color: #ff8c1a;
+  color: var(--accent);
   text-shadow: 0 4px 0 #6b2f00;
 }
 
