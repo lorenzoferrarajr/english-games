@@ -17,6 +17,8 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 
 Open `index.html` to see them all. In each game, the ℹ️ button shows the rules.
 
+Each game follows a **game template**: a kind of game (its goal, rules and gameplay) that can be reused with other words and pictures. See [templates/](templates/).
+
 The **⚙️** button on the games page opens **Settings**. They apply to every game and are remembered on each device:
 
 - **Letters:** UPPERCASE (ABC) or lowercase (abc).

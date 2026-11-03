@@ -4,6 +4,8 @@ A listening and memory game with the Halloween characters, invented by Flora, 6 
 
 **Words:** ghost, bat, pumpkin, witch, cat, skeleton, monster, spider
 
+**Template:** [Hidden Cards](../templates/hidden-cards.md)
+
 ## How to play
 
 1. All the cards start face up. Tap a card to hear its name.

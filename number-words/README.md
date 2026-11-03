@@ -4,6 +4,8 @@ Teaches how the numbers 1 to 10 are written (and said) in English.
 
 **Words:** one, two, three, four, five, six, seven, eight, nine, ten
 
+**Template:** [Spell the Word](../templates/spell-the-word.md)
+
 ## How to play
 
 1. **Learn:** the first screen shows the numbers 1–10 with their words. Tap a card to hear it.

@@ -4,6 +4,8 @@ A listening game: a voice says a Halloween word and the child taps the matching 
 
 **Words:** ghost, bat, pumpkin, witch, cat, skeleton, monster, spider
 
+**Template:** [Listen and Find](../templates/listen-and-find.md)
+
 ## How to play
 
 1. **Learn:** the first screen shows all the characters with their names. Tap one to hear it.

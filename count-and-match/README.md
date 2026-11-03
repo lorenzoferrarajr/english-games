@@ -4,6 +4,8 @@ Teaches how the numbers 1 to 10 are written in English by connecting each number
 
 **Words:** one, two, three, four, five, six, seven, eight, nine, ten
 
+**Template:** [Connect the Pairs](../templates/connect-the-pairs.md)
+
 ## How to play
 
 1. Press ▶ to start. The start screen shows a small animated example of a connection.

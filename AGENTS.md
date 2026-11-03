@@ -21,6 +21,7 @@ english-games/
 │   ├── settings.js       # window.Settings: options chosen on the index page (letters ABC/abc, voice, speech speed)
 │   ├── audio-check.html  # Page to check speech and sounds on a device
 │   └── halloween/        # Shared by the Halloween games: characters.js (words + SVG drawings), theme.css (night sky)
+├── templates/            # Game templates: one Markdown file per kind of game (goal, rules, gameplay)
 └── <game-name>/          # kebab-case, e.g. animal-sounds, color-match
     ├── index.html        # Entry point; must open and work on its own
     ├── style.css         # Optional
@@ -37,6 +38,15 @@ Rules:
 - Optional information panel: a game can add `<template id="game-info">…</template>` to its `index.html` (rules, what it teaches, who invented it, …). `Kit` then adds an ℹ️ button to the top bar that shows it; speech and sounds pause while it is open. No template, no button. Keep it short, written for grown-ups, and in sync with the game's `README.md`.
 - Use `Kit` for speech, sound effects, mute, screens, progress and celebrations instead of re-implementing them, so all games look, sound and behave the same. Only add to `shared/` what at least two games need, and when changing it, re-test every game.
 - When adding a game, add a link to it in the root `index.html` launcher (create it if missing).
+
+## Game templates
+
+A **game template** (in `templates/`, see `templates/README.md`) describes a kind of game independently of its words: its **goal** (what the child learns), its **rules** and its **gameplay** (how the child plays). Everything else is content: the word set, pictures, theme, phrases and a few tunable settings. Every game follows exactly one template, named in its `README.md` (`**Template:** [Listen and Find](../templates/listen-and-find.md)`).
+
+- To make a new game, first pick a template and check that the word set fits its **Content** limits. Start from a copy of the template's reference game and change only the content and settings.
+- A game that needs different rules or gameplay is a new template: write `templates/<name>.md` (same sections as the others) together with the game, and add it to the table in `templates/README.md`.
+- Changing a template's rules or gameplay means changing every game that uses it, and the template file. Keep the template file, the games' `README.md` and their `game-info` panels in sync.
+- When a template has two or more games, its code may move to `shared/` so that each game only provides its content.
 
 ## Licensing
 
@@ -147,6 +157,7 @@ There is no automated test suite. Before considering a game done:
 
 ## Adding a new game: checklist
 
+- [ ] Follows a template in `templates/` (or adds a new one), named in its `README.md` and listed in the template's **Games**
 - [ ] New `kebab-case` folder with `index.html`
 - [ ] Clear learning goal and small word set
 - [ ] Spoken audio for every taught word, plus a start button and mute button
