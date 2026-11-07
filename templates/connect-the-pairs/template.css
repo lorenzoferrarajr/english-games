@@ -46,6 +46,17 @@
   line-height: 1;
 }
 
+/* On the board, shrink the words if the longest one (--longest letters, set by template.js)
+   would not fit its column in capitals: about 0.72em per capital letter, plus the card's
+   padding and border. Browsers without container units keep the size above. */
+.words {
+  container-type: inline-size;
+}
+
+.words .word-card {
+  font-size: min(clamp(36px, 6.5vmin, 60px), calc((100cqi - 32px) / (var(--longest, 5) * 0.72)));
+}
+
 .mcard.selected {
   border-color: var(--accent);
   transform: scale(1.05);
@@ -82,9 +93,10 @@
   animation: pop 0.5s ease-out;
 }
 
-/* The picture card's things (e.g. objects to count), in rows of five */
+/* The picture card's things (e.g. objects to count), in rows of five.
+   A game whose card shows one big picture sets --set-size in its style.css. */
 .set {
-  --size: clamp(28px, 5.4vmin, 46px);
+  --size: var(--set-size, clamp(28px, 5.4vmin, 46px));
   display: flex;
   flex-wrap: wrap;
   justify-content: center;

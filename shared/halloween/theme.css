@@ -63,9 +63,7 @@ main {
 
 /* Progress dots on the dark sky (small, so up to 16 fit) */
 .dot {
-  width: 30px;
-  height: 30px;
-  font-size: 20px;
+  --dot-size: 30px;
   background: rgba(255, 255, 255, 0.12);
   border-color: rgba(255, 255, 255, 0.3);
 }

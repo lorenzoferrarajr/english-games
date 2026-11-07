@@ -371,6 +371,7 @@ window.Kit = (function () {
   // ---------- Progress dots in the top bar ----------
   function renderProgress(el, total, done) {
     el.innerHTML = "";
+    el.style.setProperty("--dots", total); // dots shrink to fit when there are many (base.css)
     for (let i = 0; i < total; i++) {
       const dot = document.createElement("span");
       dot.className = "dot";

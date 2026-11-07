@@ -21,7 +21,8 @@ english-games/
 │   ├── kit.js            # window.Kit: speech, sound effects, mute, screens, progress dots, celebrations
 │   ├── settings.js       # window.Settings: options chosen on the index page (letters ABC/abc, voice, speech speed)
 │   ├── audio-check.html  # Page to check speech and sounds on a device
-│   └── halloween/        # Shared by the Halloween games: characters.js (words + SVG drawings), theme.css (night sky)
+│   ├── halloween/        # Shared by the Halloween games: characters.js (words + SVG drawings), theme.css (night sky)
+│   └── shapes/           # Shared by the shape games: shapes.js (words, colours + SVG drawings)
 ├── templates/            # Game templates (see templates/README.md), one folder each:
 │   └── <template-name>/  #   README.md (goal, rules, gameplay, content), template.js (the code), template.css
 └── <game-name>/          # kebab-case, e.g. animal-sounds, color-match

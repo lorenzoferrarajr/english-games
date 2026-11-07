@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Shape Match</title>
+  <script src="../shared/settings.js"></script>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../templates/connect-the-pairs/template.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="start">
+  <header class="topbar">
+    <a class="icon-btn" href="../index.html" aria-label="All games">🏠</a>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <button id="mute" class="icon-btn" type="button" aria-label="Mute" aria-pressed="false">🔊</button>
+  </header>
+
+  <!-- Information panel (shown by the ℹ️ button; see setupInfo in ../shared/kit.js) -->
+  <template id="game-info">
+    <h2>Shape Match</h2>
+    <p>Learn how the names of eight shapes are written in English.</p>
+    <h3>How to play</h3>
+    <ol>
+      <li>Shape names are on the left, shapes are on the right.</li>
+      <li>Connect each name to its shape: draw a line with your finger, or tap one card and then the other.</li>
+      <li>Tap a name to hear it. Tap a shape to see it hop.</li>
+      <li>A wrong match just wobbles. After two wrong tries, or a pause, the right pair glows.</li>
+      <li>Every round has all eight shapes, on two boards of four.</li>
+    </ol>
+  </template>
+
+  <!-- The screens are drawn by the template -->
+  <main></main>
+
+  <div id="celebrate" class="celebrate" aria-hidden="true"></div>
+
+  <script src="../shared/kit.js"></script>
+  <script src="../templates/connect-the-pairs/template.js"></script>
+  <script src="../shared/shapes/shapes.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

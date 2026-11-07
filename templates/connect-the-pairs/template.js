@@ -78,6 +78,9 @@ window.Templates.connectThePairs = function (game) {
   };
   const SVG_NS = "http://www.w3.org/2000/svg";
 
+  // The word cards shrink their text so the longest word of the set fits (template.css)
+  els.words.style.setProperty("--longest", Math.max(...WORDS.map((w) => w.word.length)));
+
   // ---------- State ----------
   const state = {
     boards: [], // the words of the round, in boards of PER_BOARD

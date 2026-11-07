@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Shapes</title>
+  <script src="../shared/settings.js"></script>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../templates/listen-and-find/template.css">
+</head>
+<body data-screen="start">
+  <header class="topbar">
+    <a class="icon-btn" href="../index.html" aria-label="All games">🏠</a>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <button id="mute" class="icon-btn" type="button" aria-label="Mute" aria-pressed="false">🔊</button>
+  </header>
+
+  <!-- Information panel (shown by the ℹ️ button; see setupInfo in ../shared/kit.js) -->
+  <template id="game-info">
+    <h2>Shapes</h2>
+    <p>Listen and find: learn eight shapes.</p>
+    <h3>How to play</h3>
+    <ol>
+      <li>Tap the shapes to hear their names.</li>
+      <li>Press ▶. The voice says a shape: tap the right one. Tap the orange 🔊 button to hear it again.</li>
+      <li>A wrong shape just wobbles. After two wrong taps, or a pause, the right shape glows.</li>
+      <li>The shapes change places after every question, so listen carefully!</li>
+      <li>Every shape is asked twice in a round.</li>
+    </ol>
+  </template>
+
+  <!-- The screens are drawn by the template -->
+  <main></main>
+
+  <div id="celebrate" class="celebrate" aria-hidden="true"></div>
+
+  <script src="../shared/kit.js"></script>
+  <script src="../templates/listen-and-find/template.js"></script>
+  <script src="../shared/shapes/shapes.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

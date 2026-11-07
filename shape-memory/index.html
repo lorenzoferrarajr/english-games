@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Shape Memory</title>
+  <script src="../shared/settings.js"></script>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../templates/hidden-cards/template.css">
+</head>
+<body data-screen="start">
+  <header class="topbar">
+    <a class="icon-btn" href="../index.html" aria-label="All games">🏠</a>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <button id="mute" class="icon-btn" type="button" aria-label="Mute" aria-pressed="false">🔊</button>
+  </header>
+
+  <!-- Information panel (shown by the ℹ️ button; see setupInfo in ../shared/kit.js) -->
+  <template id="game-info">
+    <h2>Shape Memory</h2>
+    <p>Listen, remember and find the hidden shapes.</p>
+    <h3>How to play</h3>
+    <ol>
+      <li>Look at the cards and tap them to hear the shapes' names.</li>
+      <li>Press ▶. The cards turn over and some of them swap places.</li>
+      <li>The voice says a shape: tap the card you think it is.</li>
+      <li>The right card disappears. A wrong card shows itself, says its name and turns back over.</li>
+      <li>Every turn asks for a different card. There are no hints: use your memory!</li>
+      <li>The round ends when all the cards are found.</li>
+    </ol>
+  </template>
+
+  <!-- The screens are drawn by the template -->
+  <main></main>
+
+  <div id="celebrate" class="celebrate" aria-hidden="true"></div>
+
+  <script src="../shared/kit.js"></script>
+  <script src="../templates/hidden-cards/template.js"></script>
+  <script src="../shared/shapes/shapes.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -100,15 +100,19 @@ body:not([data-screen="game"]) .progress {
   visibility: hidden;
 }
 
+/* Dots are --dot-size (a theme may change it), smaller when many dots must fit beside the
+   top bar's buttons (about 280px). Kit.renderProgress sets --dots, the number of dots. */
 .dot {
-  width: 36px;
-  height: 36px;
+  --d: min(var(--dot-size, 36px), (100vw - 280px) / var(--dots, 10) - 8px);
+  flex: none;
+  width: var(--d);
+  height: var(--d);
   display: grid;
   place-items: center;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.7);
   border: 3px solid rgba(59, 58, 92, 0.15);
-  font-size: 24px;
+  font-size: calc(var(--d) * 0.66);
 }
 
 .dot.current {

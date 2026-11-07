@@ -49,6 +49,7 @@ Optional fields, with their defaults:
 ## Games
 
 - [Halloween](../../halloween-words/) (reference game): ghost, bat, pumpkin, witch, cat, skeleton, monster, spider.
+- [Shapes](../../shapes/): circle, triangle, square, rectangle, oval, diamond, star, heart.
 
 ## Ideas
 

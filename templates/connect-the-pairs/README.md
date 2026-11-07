@@ -27,8 +27,8 @@ Link a written word to its meaning: read (or hear) a word and connect it to the 
 | Field | | What it is |
 | --- | --- | --- |
 | `title` | required | Heading of the start screen (HTML) |
-| `words` | required | `[{ word, color }]`: a set whose size is a multiple of the board size (Count and Match: 10 words, 2 boards of 5). Every word must fit its card in capitals. `color` is used for the line and the matched card. Other fields are passed on to `picture`. |
-| `picture(item, i)` | required | Returns `{ html, label }`: the picture card for a word (`label` is for screen readers). Called for each card of a new board in order, `i = 0` first, so a game can pick a different emoji for every card of a board. The children of `html` hop one by one when the card is tapped; Count and Match returns n `<span>🍎</span>` to count. Each picture must match only one word on the same board. |
+| `words` | required | `[{ word, color }]`: a set whose size is a multiple of the board size (Count and Match: 10 words, 2 boards of 5). On the board, the words shrink so that the longest word of the set fits its card in capitals (rectangle, 9 letters, fits on every tablet size). `color` is used for the line and the matched card. Other fields are passed on to `picture`. |
+| `picture(item, i)` | required | Returns `{ html, label }`: the picture card for a word (`label` is for screen readers). Called for each card of a new board in order, `i = 0` first, so a game can pick a different emoji for every card of a board. The children of `html` hop one by one when the card is tapped; Count and Match returns n `<span>🍎</span>` to count. Each picture must match only one word on the same board. The things are small (sized to count up to ten in rows of five); for one big picture per card, set `--set-size` in the game's `style.css` (Shape Match: `clamp(56px, 13vmin, 110px)`). |
 | `demo` | optional | `{ word, picture }`: the example pair on the start screen, with an animated line. |
 | `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in the other templates. Defaults: 🏆, "Well done!", "Well done! You did it!", stars. |
 
@@ -45,6 +45,7 @@ Link a written word to its meaning: read (or hear) a word and connect it to the 
 ## Games
 
 - [Count and Match](../../count-and-match/) (reference game): one … ten.
+- [Shape Match](../../shape-match/): circle, triangle, square, rectangle, oval, diamond, star, heart (2 boards of 4, one big shape per card).
 
 ## Ideas
 

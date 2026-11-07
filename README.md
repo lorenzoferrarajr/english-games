@@ -14,6 +14,9 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 | [Count and Match](count-and-match/) | Number words: connect each word to a card with that many things |
 | [Halloween](halloween-words/) | Eight Halloween words: listen and tap the right picture |
 | [Halloween Memory](halloween-memory/) | The same words, as a listening and memory game. Invented by Flora, 6 years old, from Italy |
+| [Shapes](shapes/) | Eight shapes (circle, triangle, square, rectangle, oval, diamond, star, heart): listen and tap the right shape |
+| [Shape Match](shape-match/) | How the shape names are written: connect each name to its shape |
+| [Shape Memory](shape-memory/) | The same shapes, as a listening and memory game |
 
 Open `index.html` to see them all. In each game, the ℹ️ button shows the rules.
 
@@ -50,6 +53,6 @@ This makes one self-contained HTML file per game in `dist/` (plus `dist/index.ht
 Free for **personal, family, classroom and other noncommercial use**. You may play, copy, share and adapt the games for those purposes. **Commercial use is not allowed** without permission; the author may offer commercial versions (for example a paid app).
 
 - **Code** (HTML, CSS, JavaScript, Python): [PolyForm Noncommercial License 1.0.0](LICENSE.md)
-- **Drawings and texts** (including the characters in `shared/halloween/characters.js`, the rules and the information texts): [Creative Commons Attribution-NonCommercial 4.0 International](LICENSE-CONTENT.txt). When you share or adapt them, credit "Lorenzo Ferrara" and, for Halloween Memory, its inventor "Flora, 6 years old, from Italy".
+- **Drawings and texts** (including the characters in `shared/halloween/characters.js`, the shapes in `shared/shapes/shapes.js`, the rules and the information texts): [Creative Commons Attribution-NonCommercial 4.0 International](LICENSE-CONTENT.txt). When you share or adapt them, credit "Lorenzo Ferrara" and, for Halloween Memory, its inventor "Flora, 6 years old, from Italy".
 
 For commercial licensing, please get in touch through this repository.
