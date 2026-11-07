@@ -11,7 +11,7 @@
 //     demo: { word: "two", picture: "<span>🐥</span><span>🐥</span>" }, // start screen example
 //     endPicture: "🏆", endTitle: "Well done!", endSpeech: ["Well done! You did it!"], // optional
 //     confetti: ["⭐"],                           // optional, default stars
-//     perBoard: 5, firstHintMs: 5000, hintMs: 9000, nextBoardMs: 2600, dragThreshold: 12, // optional
+//     perBoard: 5, firstIdleMs: 5000, idleMs: 9000, nextBoardMs: 2600, dragThreshold: 12, // optional
 //   });
 //
 // The page provides the top bar (#progress, #mute), an empty <main> and #celebrate.
@@ -23,8 +23,8 @@ window.Templates.connectThePairs = function (game) {
 
   const WORDS = game.words;
   const PER_BOARD = game.perBoard || 5; // pairs per board; a round shows every word once
-  const FIRST_HINT_MS = game.firstHintMs || 5000; // idle time before a hint on the first board
-  const HINT_MS = game.hintMs || 9000; // idle time before a hint afterwards
+  const FIRST_IDLE_MS = game.firstIdleMs || 5000; // idle time before a word is said again, first board
+  const IDLE_MS = game.idleMs || 9000; // idle time before a word is said again afterwards
   const NEXT_BOARD_MS = game.nextBoardMs || 2600; // pause after a board is finished
   const DRAG_THRESHOLD = game.dragThreshold || 12; // px a finger must move before it counts as a drag
   const END_PICTURE = game.endPicture || "🏆";
@@ -89,7 +89,6 @@ window.Templates.connectThePairs = function (game) {
     pairs: [], // matched {word, set, color} elements, for redrawing lines
     selected: null, // card chosen by a tap, waiting for its partner
     drag: null, // {card, pointerId, x0, y0, moved, line}
-    wrong: {}, // wrong tries per word on this board
     busy: false,
     timers: [],
     idleTimer: 0,
@@ -144,7 +143,6 @@ window.Templates.connectThePairs = function (game) {
     state.pairs = [];
     state.selected = null;
     state.drag = null;
-    state.wrong = {};
     state.busy = false;
     els.words.innerHTML = "";
     els.sets.innerHTML = "";
@@ -302,11 +300,9 @@ window.Templates.connectThePairs = function (game) {
   function tryMatch(a, b) {
     const word = a.dataset.side === "word" ? a : b;
     const set = a.dataset.side === "set" ? a : b;
-    const key = word.dataset.word;
 
     if (word.dataset.word === set.dataset.word) {
       select(null);
-      clearHints();
       word.classList.add("matched");
       set.classList.add("matched");
       const color = getComputedStyle(word).getPropertyValue("--c").trim();
@@ -329,8 +325,6 @@ window.Templates.connectThePairs = function (game) {
       Kit.replayClass(set, "wobble");
       // keep the word chosen and say it again, so the child can listen and look again
       select(word);
-      state.wrong[key] = (state.wrong[key] || 0) + 1;
-      if (state.wrong[key] >= 2) showHint(word);
       resetIdle();
     }
   }
@@ -345,24 +339,8 @@ window.Templates.connectThePairs = function (game) {
     });
   }
 
-  function partnerOf(card) {
-    const side = card.dataset.side === "word" ? els.sets : els.words;
-    return Array.from(side.children).find((c) => c.dataset.word === card.dataset.word);
-  }
-
-  function showHint(card) {
-    clearHints();
-    card.classList.add("hint");
-    const partner = partnerOf(card);
-    if (partner) partner.classList.add("hint");
-  }
-
-  function clearHints() {
-    els.board.querySelectorAll(".mcard.hint").forEach((c) => c.classList.remove("hint"));
-  }
-
-  // If the child stops for a while: say a word again and nudge it;
-  // if a word was already chosen, show where it goes.
+  // If the child stops for a while: say the chosen word again, or choose an open word,
+  // say it and nudge it. No hints: the right pair never shows itself.
   function resetIdle() {
     clearTimeout(state.idleTimer);
     const first = state.boardIndex === 0 && state.done === 0;
@@ -371,7 +349,6 @@ window.Templates.connectThePairs = function (game) {
       const sel = state.selected;
       if (sel && sel.dataset.side === "word") {
         Kit.speak(sel.dataset.word);
-        showHint(sel);
       } else {
         const open = Array.from(els.words.querySelectorAll(".mcard:not(.matched)"));
         if (open.length) {
@@ -381,13 +358,12 @@ window.Templates.connectThePairs = function (game) {
         }
       }
       resetIdle();
-    }, first ? FIRST_HINT_MS : HINT_MS);
+    }, first ? FIRST_IDLE_MS : IDLE_MS);
   }
 
   function boardDone() {
     state.busy = true;
     clearTimeout(state.idleTimer);
-    clearHints();
     later(() => {
       Kit.sfx.success();
       Kit.speak(Kit.pick(Kit.PRAISE));

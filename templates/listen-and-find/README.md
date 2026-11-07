@@ -9,8 +9,8 @@ Recognise new words when they are spoken: hear a word, find its picture.
 - A round asks every word of the set a fixed number of times (*times each*), in random order, never the same word twice in a row.
 - Every question shows **all** the pictures. They change places after every question, so the child has to listen, not remember where a picture was.
 - **Right picture:** it cheers, the others fade, the word is said with praise, next question.
-- **Wrong picture:** it wobbles and the word is said again. After two wrong taps on the same question, the right picture glows.
-- **Pause:** the word is said again; after the second pause on the same question, the right picture also glows.
+- **Wrong picture:** it wobbles and the word is said again. No hints: the right picture never shows itself.
+- **Pause:** the word is said again.
 - The round ends when every question has been answered right.
 
 ## Gameplay
@@ -42,8 +42,8 @@ Optional fields, with their defaults:
 | Setting | Default | |
 | --- | --- | --- |
 | `timesEach` | 2 | Times each word is asked (8 words → 16 questions). Keep a round between about 10 and 20 questions. |
-| `firstHintMs` | 5000 | Pause before the word is said again, first question |
-| `hintMs` | 7000 | Pause before the word is said again, afterwards |
+| `firstIdleMs` | 5000 | Pause before the word is said again, first question |
+| `idleMs` | 7000 | Pause before the word is said again, afterwards |
 | `nextMs` | 2200 | Wait after a right answer |
 
 ## Games

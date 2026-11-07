@@ -17,6 +17,9 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 | [Shapes](shapes/) | Eight shapes (circle, triangle, square, rectangle, oval, diamond, star, heart): listen and tap the right shape |
 | [Shape Match](shape-match/) | How the shape names are written: connect each name to its shape |
 | [Shape Memory](shape-memory/) | The same shapes, as a listening and memory game |
+| [What Shape Is It?](what-shape/) | Answering a question with a sentence: "What shape is it?" – "It's a red circle." |
+| [What Shape Is It? (speak)](what-shape-voice/) | The same, answered out loud with speech recognition (experimental) |
+| [Say the Shapes](say-the-shapes/) | Saying shapes and colours out loud, copying the parrot: "Circle." – "A red circle." – "It's a red circle." (experimental, speech recognition) |
 
 Open `index.html` to see them all. In each game, the ℹ️ button shows the rules.
 
@@ -53,6 +56,6 @@ This makes one self-contained HTML file per game in `dist/` (plus `dist/index.ht
 Free for **personal, family, classroom and other noncommercial use**. You may play, copy, share and adapt the games for those purposes. **Commercial use is not allowed** without permission; the author may offer commercial versions (for example a paid app).
 
 - **Code** (HTML, CSS, JavaScript, Python): [PolyForm Noncommercial License 1.0.0](LICENSE.md)
-- **Drawings and texts** (including the characters in `shared/halloween/characters.js`, the shapes in `shared/shapes/shapes.js`, the rules and the information texts): [Creative Commons Attribution-NonCommercial 4.0 International](LICENSE-CONTENT.txt). When you share or adapt them, credit "Lorenzo Ferrara" and, for Halloween Memory, its inventor "Flora, 6 years old, from Italy".
+- **Drawings and texts** (including the characters in `shared/halloween/characters.js`, the shapes and colours in `shared/shapes/`, the rules and the information texts): [Creative Commons Attribution-NonCommercial 4.0 International](LICENSE-CONTENT.txt). When you share or adapt them, credit "Lorenzo Ferrara" and, for Halloween Memory, its inventor "Flora, 6 years old, from Italy".
 
 For commercial licensing, please get in touch through this repository.

@@ -1,0 +1,279 @@
+/* Template "Ask and Answer": the question, the picture, the answer with gaps, the tiles and the microphone.
+   Load after ../../shared/base.css (and a theme, if any). Colours come from the theme:
+   --card and --card-light (cards), --accent (next gap, microphone), --go (filled gaps, microphone listening). */
+
+/* ---------- Talking lines: who speaks + a speech bubble ---------- */
+
+.talk-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vmin, 20px);
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  text-transform: inherit;
+}
+
+.who {
+  flex: none;
+  font-size: clamp(44px, 8vmin, 72px);
+  line-height: 1;
+}
+
+.talk-bubble {
+  padding: 8px 22px;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: clamp(24px, 4.2vmin, 40px);
+  line-height: 1.2;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+button.talk-line:active .talk-bubble {
+  transform: translateY(3px);
+}
+
+.talk-line.speaking .talk-bubble,
+.talk-line.speaking .who {
+  animation: pop 0.5s ease-out;
+}
+
+/* The asker is also the "hear the question again" button */
+.who-btn {
+  flex: none;
+  font-size: clamp(44px, 8vmin, 64px);
+}
+
+.question {
+  font-size: clamp(30px, 5.6vmin, 52px);
+}
+
+/* ---------- The picture asked about ---------- */
+
+.aa-picture {
+  width: clamp(130px, 25vmin, 220px);
+  aspect-ratio: 1;
+  flex: none;
+}
+
+.aa-picture svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: float 3s ease-in-out infinite;
+}
+
+.aa-picture.appear {
+  animation: appear 0.4s ease-out;
+}
+
+.aa-picture.cheer {
+  animation: happy 0.8s ease-in-out;
+}
+
+/* ---------- The answer, with gaps ---------- */
+
+.answer {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0 0.3em;
+  font-size: clamp(28px, 5.4vmin, 50px);
+}
+
+.answer.done {
+  animation: pop 0.5s ease-out;
+}
+
+.answer .word.article {
+  min-width: 1.2em;
+  text-align: center;
+}
+
+.gap {
+  display: inline-block;
+  min-width: 3.2em;
+  height: 1.25em;
+  padding: 0 0.15em;
+  border: 3px dashed var(--ghost);
+  border-radius: 12px;
+  line-height: 1.15;
+  text-align: center;
+}
+
+.gap.next {
+  border-color: var(--accent);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.gap.filled {
+  min-width: 0;
+  border: 0;
+  border-bottom: 6px solid var(--c, var(--go));
+  border-radius: 0;
+}
+
+.gap.pop {
+  animation: pop 0.4s ease-out;
+}
+
+/* ---------- Tiles ---------- */
+
+.tiles,
+.learn-tiles {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(10px, 2vmin, 20px) clamp(28px, 5vmin, 56px);
+}
+
+.learn-tiles {
+  flex-direction: column;
+  align-items: center;
+}
+
+.tiles[hidden] {
+  display: none;
+}
+
+.tile-row {
+  display: flex;
+  justify-content: center;
+  gap: clamp(8px, 1.6vmin, 16px);
+  transition: opacity 0.25s;
+}
+
+.tile {
+  --size: clamp(92px, 15vmin, 128px);
+  width: var(--size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px 6px;
+  border: 4px solid transparent;
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--card-light, var(--card)), var(--card));
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.1s, opacity 0.25s;
+}
+
+.learn-tiles .tile {
+  --size: clamp(70px, 10.5vmin, 100px);
+}
+
+.tile:active {
+  transform: translateY(4px);
+}
+
+.tile svg {
+  width: 72%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.tile-word {
+  font-size: calc(var(--size) * 0.145); /* sized to the tile so RECTANGLE fits in capitals */
+  line-height: 1.1;
+}
+
+/* Only the row of the next gap can be used */
+.tiles .tile-row:not(.active) {
+  opacity: 0.35;
+}
+
+.tile.chosen {
+  border-color: var(--go);
+}
+
+.tile.cheer {
+  animation: happy 0.8s ease-in-out;
+}
+
+
+/* ---------- Microphone ---------- */
+
+.voice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.voice[hidden] {
+  display: none;
+}
+
+.mic {
+  width: clamp(104px, 17vmin, 140px);
+  height: clamp(104px, 17vmin, 140px);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 8px 0 var(--accent-shadow);
+  font-size: clamp(48px, 8vmin, 68px);
+  transition: transform 0.08s;
+}
+
+.mic:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 var(--accent-shadow);
+}
+
+/* Green while listening: "go ahead, talk" */
+.mic.listening {
+  background: var(--go);
+  box-shadow: 0 8px 0 var(--go-shadow);
+  animation: listening 1s ease-in-out infinite;
+}
+
+/* What the microphone heard: small, mainly for grown-ups */
+.heard {
+  min-height: 1.3em;
+  font-size: clamp(18px, 2.6vmin, 24px);
+  opacity: 0.75;
+  text-align: center;
+}
+
+.voice-note {
+  max-width: 720px;
+  margin: 0;
+  font-size: 18px;
+  text-align: center;
+  text-transform: none;
+  opacity: 0.8;
+}
+
+.voice-note[hidden] {
+  display: none;
+}
+
+/* ---------- Start screen example ---------- */
+
+.example {
+  display: flex;
+  align-items: center;
+  gap: clamp(16px, 3vmin, 32px);
+}
+
+.example-picture {
+  width: clamp(100px, 18vmin, 160px);
+}
+
+.example-talk {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+
+/* ---------- Animations ---------- */
+
+
+@keyframes listening {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 0 var(--go-shadow), 0 0 0 0 color-mix(in srgb, var(--go) 35%, transparent); }
+  50% { transform: scale(1.06); box-shadow: 0 8px 0 var(--go-shadow), 0 0 0 16px color-mix(in srgb, var(--go) 25%, transparent); }
+}

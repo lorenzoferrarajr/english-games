@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>What Shape Is It?</title>
+  <script src="../shared/settings.js"></script>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../templates/ask-and-answer/template.css">
+</head>
+<body data-screen="start">
+  <header class="topbar">
+    <a class="icon-btn" href="../index.html" aria-label="All games">🏠</a>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <button id="mute" class="icon-btn" type="button" aria-label="Mute" aria-pressed="false">🔊</button>
+  </header>
+
+  <!-- Information panel (shown by the ℹ️ button; see setupInfo in ../shared/kit.js) -->
+  <template id="game-info">
+    <h2>What Shape Is It?</h2>
+    <p>Learn to answer a question with a whole sentence: “What shape is it?” – “It’s a red circle.”</p>
+    <h3>How to play</h3>
+    <ol>
+      <li>Tap the owl and the child on the first screen to hear the question and the answer. Tap the colours and shapes to hear them.</li>
+      <li>Press ▶. The owl shows a shape and asks “What shape is it?”. Tap the owl to hear it again.</li>
+      <li>Build the answer: tap the colour first, then the shape. In English the colour comes before the shape: “a <b>red circle</b>”.</li>
+      <li>Watch “a” become “an” before “orange”: “It’s an orange star.”</li>
+      <li>A wrong word just wobbles: try again. No hints!</li>
+      <li>When the answer is complete, the whole sentence is said. Encourage your child to say it too!</li>
+      <li>Every round has eight questions.</li>
+    </ol>
+  </template>
+
+  <!-- The screens are drawn by the template -->
+  <main></main>
+
+  <div id="celebrate" class="celebrate" aria-hidden="true"></div>
+
+  <script src="../shared/kit.js"></script>
+  <script src="../templates/ask-and-answer/template.js"></script>
+  <script src="../shared/shapes/shapes.js"></script>
+  <script src="../shared/shapes/colours.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

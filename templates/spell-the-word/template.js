@@ -10,7 +10,7 @@
 //     endTitle: "Well done!",                     // optional
 //     endSpeech: ["Well done! You did it!"],      // optional
 //     confetti: ["⭐"],                            // optional, default stars
-//     firstHintMs: 3500, hintMs: 7000, nextWordMs: 2600, // optional settings
+//     firstIdleMs: 3500, idleMs: 7000, nextWordMs: 2600, // optional settings
 //   });
 //
 // Words are lowercase a–z only. The page provides the top bar (#progress, #mute), an empty
@@ -21,8 +21,8 @@ window.Templates.spellTheWord = function (game) {
   "use strict";
 
   const WORDS = game.words;
-  const FIRST_HINT_MS = game.firstHintMs || 3500; // idle time before a hint on the very first word
-  const HINT_MS = game.hintMs || 7000; // idle time before a hint afterwards
+  const FIRST_IDLE_MS = game.firstIdleMs || 3500; // idle time before repeating the word, very first word
+  const IDLE_MS = game.idleMs || 7000; // idle time before repeating the word afterwards
   const NEXT_WORD_MS = game.nextWordMs || 2600; // pause after a word is completed
   const END_PICTURE = game.endPicture || "🏆";
   const BACK = game.backButton || { picture: WORDS[0].label, label: "Back to the words" };
@@ -83,7 +83,6 @@ window.Templates.spellTheWord = function (game) {
     round: [], // the words for this round
     index: 0, // which word of the round we are on
     filled: 0, // letters placed so far
-    wrong: 0, // wrong taps for the current letter
     busy: false, // true while celebrating a finished word
     timers: [],
     idleTimer: 0,
@@ -145,7 +144,6 @@ window.Templates.spellTheWord = function (game) {
   function nextWord() {
     const item = current();
     state.filled = 0;
-    state.wrong = 0;
     state.busy = false;
     Kit.renderProgress(els.progress, state.round.length, state.index);
 
@@ -200,28 +198,15 @@ window.Templates.spellTheWord = function (game) {
     });
   }
 
-  function showHint() {
-    const expected = current().word[state.filled];
-    const tile = Array.from(els.tiles.children).find(
-      (t) => !t.classList.contains("used") && t.dataset.letter === expected
-    );
-    if (tile) tile.classList.add("hint");
-  }
-
-  function clearHint() {
-    Array.from(els.tiles.children).forEach((t) => t.classList.remove("hint"));
-  }
-
-  // If the child stops for a while, repeat the word and show which tile is next.
+  // If the child stops for a while, repeat the word (no hints: tiles never show themselves).
   function resetIdle() {
     clearTimeout(state.idleTimer);
     const firstEver = state.index === 0 && state.filled === 0;
     state.idleTimer = setTimeout(() => {
       if (state.busy) return;
       sayWord();
-      showHint();
       resetIdle();
-    }, firstEver ? FIRST_HINT_MS : HINT_MS);
+    }, firstEver ? FIRST_IDLE_MS : IDLE_MS);
   }
 
   function onTile(tile) {
@@ -237,16 +222,12 @@ window.Templates.spellTheWord = function (game) {
       slot.classList.add("filled");
       Kit.replayClass(slot, "bounce");
       state.filled++;
-      state.wrong = 0;
-      clearHint();
       markNextSlot();
       if (state.filled === item.word.length) wordDone();
       else Kit.sfx.pop();
     } else {
-      state.wrong++;
       Kit.sfx.oops();
       Kit.replayClass(tile, "wobble");
-      if (state.wrong >= 2) showHint();
     }
   }
 

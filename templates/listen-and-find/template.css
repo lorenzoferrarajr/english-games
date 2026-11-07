@@ -1,6 +1,6 @@
 /* Template "Listen and Find": layout of the picture cards.
    Load after ../../shared/base.css (and a theme, if any). Colours come from the theme:
-   --card and --card-light (card gradient), --hint (glow). */
+   --card and --card-light (card gradient), --hint (right answer border). */
 
 /* ---------- Characters ---------- */
 
@@ -67,15 +67,7 @@
   opacity: 0.35;
 }
 
-.char.hint {
-  animation: char-glow 1s ease-in-out infinite;
-}
 /* ---------- Animations ---------- */
-
-@keyframes char-glow {
-  0%, 100% { box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3), 0 0 0 0 var(--hint); }
-  50% { box-shadow: 0 6px 0 rgba(0, 0, 0, 0.3), 0 0 0 10px var(--hint); }
-}
 
 /* Up to about 20 stars on the end screen: keep them on one line */
 .end-stars {

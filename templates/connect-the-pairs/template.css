@@ -85,10 +85,6 @@
   color: var(--c);
 }
 
-.mcard.hint {
-  animation: card-glow 1s ease-in-out infinite;
-}
-
 .mcard.nudge {
   animation: pop 0.5s ease-out;
 }
@@ -207,11 +203,6 @@
 }
 
 /* ---------- Animations ---------- */
-
-@keyframes card-glow {
-  0%, 100% { box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1), 0 0 0 0 var(--hint); }
-  50% { box-shadow: 0 6px 0 rgba(0, 0, 0, 0.1), 0 0 0 10px var(--hint); }
-}
 
 @keyframes hop {
   0% { transform: translateY(0) scale(1); }

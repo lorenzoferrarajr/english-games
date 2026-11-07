@@ -10,8 +10,8 @@ Link a written word to its meaning: read (or hear) a word and connect it to the 
 - Words are in one column, pictures in the other, each column shuffled.
 - A pair can be made **either way**: by dragging a line from one card to the other, or by tapping one card and then its partner. Either side can be chosen first.
 - **Right pair:** a pop, a coloured line joins the two cards and the word is said. Praise, success sound and celebration come once the whole board is complete (not after every pair), then the next board.
-- **Wrong pair:** a short red line, both cards wobble, the word stays chosen and is said again. After two wrong tries for the same word, the right pair glows.
-- **Pause:** if a word is chosen, it is said again and the right pair glows; otherwise a random word that is still open is chosen, said and nudged.
+- **Wrong pair:** a short red line, both cards wobble, the word stays chosen and is said again. No hints: the right pair never shows itself.
+- **Pause:** if a word is chosen, it is said again; otherwise a random word that is still open is chosen, said and nudged.
 - The round ends after the last board.
 
 ## Gameplay
@@ -37,8 +37,8 @@ Link a written word to its meaning: read (or hear) a word and connect it to the 
 | Setting | Default | |
 | --- | --- | --- |
 | `perBoard` | 5 | Pairs per board. Boards of 4–6 pairs fit a tablet screen; more make the lines hard to follow. |
-| `firstHintMs` | 5000 | Pause before a hint, first board |
-| `hintMs` | 9000 | Pause before a hint, afterwards |
+| `firstIdleMs` | 5000 | Pause before a word is said again, first board |
+| `idleMs` | 9000 | Pause before a word is said again, afterwards |
 | `nextBoardMs` | 2600 | Wait after a finished board |
 | `dragThreshold` | 12 | Pixels a finger must move before it counts as a drag |
 

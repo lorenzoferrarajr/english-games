@@ -180,11 +180,3 @@
   pointer-events: none;
 }
 
-.tile.hint {
-  animation: tile-glow 1s ease-in-out infinite;
-}
-
-@keyframes tile-glow {
-  0%, 100% { box-shadow: 0 7px 0 var(--tile-shadow), 0 0 0 0 var(--hint); }
-  50% { box-shadow: 0 7px 0 var(--tile-shadow), 0 0 0 10px var(--hint); }
-}

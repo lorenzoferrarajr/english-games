@@ -11,7 +11,7 @@ A listening game: a voice says the name of a shape and the child taps the matchi
 1. **Learn:** the first screen shows all the shapes with their names. Tap one to hear it.
 2. **Play (▶):** the voice says a shape, which is also written in the bubble at the top. Tap the right shape.
    - Tap the orange 🔊 button to hear the word again.
-   - A wrong shape just wobbles and the word is said again. After two wrong taps, or a long pause, the right shape glows.
+   - A wrong shape just wobbles and the word is said again.
 3. Each round asks every shape twice (16 questions), in random order, never the same shape twice in a row.
    The shapes change places after every question, so the child has to listen, not remember positions.
 

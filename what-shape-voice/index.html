@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>What Shape Is It? (speak)</title>
+  <script src="../shared/settings.js"></script>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../templates/ask-and-answer/template.css">
+</head>
+<body data-screen="start">
+  <header class="topbar">
+    <a class="icon-btn" href="../index.html" aria-label="All games">🏠</a>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <button id="mute" class="icon-btn" type="button" aria-label="Mute" aria-pressed="false">🔊</button>
+  </header>
+
+  <!-- Information panel (shown by the ℹ️ button; see setupInfo in ../shared/kit.js) -->
+  <template id="game-info">
+    <h2>What Shape Is It? (speak)</h2>
+    <p>Learn to answer a question with a whole sentence, out loud: “What shape is it?” – “It’s a red circle.”</p>
+    <h3>How to play</h3>
+    <ol>
+      <li>Tap the owl and the child on the first screen to hear the question and the answer. Tap the colours and shapes to hear them.</li>
+      <li>Press ▶. The owl shows a shape and asks “What shape is it?”. Tap the owl to hear it again.</li>
+      <li>When the 🎤 microphone turns green, it is listening: say the answer, “It’s a red circle.” (If it isn’t green, tap it.) The colour and the shape must both be right.</li>
+      <li>Not understood? “Try again!” – no hints, just try again with the microphone.</li>
+      <li>What the microphone heard is written in small letters under it.</li>
+      <li>Every round has eight questions.</li>
+    </ol>
+    <h3>Experimental: speech recognition</h3>
+    <p>This version uses the speech recognition of the browser. It needs an internet connection, and the child’s voice may be sent to Apple or Google to be recognised. The browser asks for permission to use the microphone.</p>
+    <p>It works in Chrome (Android, computers) and in Safari on iPad (Siri and Dictation turned on). The page must be opened over https or on this computer (localhost): for tablets, run <code>python3 serve.py --https</code>. Without speech recognition, the game uses tiles.</p>
+  </template>
+
+  <!-- The screens are drawn by the template -->
+  <main></main>
+
+  <div id="celebrate" class="celebrate" aria-hidden="true"></div>
+
+  <script src="../shared/kit.js"></script>
+  <script src="../shared/listen.js"></script>
+  <script src="../templates/ask-and-answer/template.js"></script>
+  <script src="../shared/shapes/shapes.js"></script>
+  <script src="../shared/shapes/colours.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

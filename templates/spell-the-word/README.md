@@ -11,8 +11,8 @@ Learn how words are written: hear a word, see what it means, and build it letter
 - The letter tiles are exactly the letters of the word, shuffled so they are never already in the right order.
 - Letters are placed **in order**, left to right; the next box is marked.
 - **Right tile:** it moves into the box (pop sound). When the last letter is placed, the word is said with praise and the next word comes.
-- **Wrong tile:** it wobbles. After two wrong taps for the same letter, the right tile glows.
-- **Pause:** the word is said again and the right tile glows.
+- **Wrong tile:** it wobbles. No hints: the right tile never shows itself.
+- **Pause:** the word is said again.
 - The round ends when every word has been built.
 
 ## Gameplay
@@ -39,8 +39,8 @@ Longer words make more tiles: check that the boxes and tiles still fit in one ro
 
 | Setting | Default | |
 | --- | --- | --- |
-| `firstHintMs` | 3500 | Pause before the first hint, very first word |
-| `hintMs` | 7000 | Pause before a hint, afterwards |
+| `firstIdleMs` | 3500 | Pause before the word is said again, very first word |
+| `idleMs` | 7000 | Pause before the word is said again, afterwards |
 | `nextWordMs` | 2600 | Wait after a finished word |
 
 ## Games

@@ -4,7 +4,7 @@ A **game template** is a kind of game, independent of what it teaches. It fixes 
 
 - **Goal:** what the child learns by playing it (for example: recognise new words when they hear them, or learn how words are written).
 - **Rules:** what makes an answer right or wrong, what happens then, how a round is built and when it ends.
-- **Gameplay:** what the child sees and does: the screens, what to tap or drag, the hints.
+- **Gameplay:** what the child sees and does: the screens, what to tap or drag.
 
 A template is also **code**: it draws the screens and runs the game. Everything else is **content**, and changes from game to game: the word set, the pictures, the theme (colours, background, confetti), the titles, the praise and end phrases, and a few numbers the template lets you tune (how many times each word is asked, how many cards swap, …).
 
@@ -18,6 +18,8 @@ So a new game is made by picking a template and giving it new content: "Listen a
 | [Spell the Word](spell-the-word/) | Learn how words are written | hears a word and builds it from letter tiles | [Number Words](../number-words/) |
 | [Hidden Cards](hidden-cards/) | Recognise spoken words, and remember | hears a word and finds its card among face-down cards | [Halloween Memory](../halloween-memory/), [Shape Memory](../shape-memory/) |
 | [Connect the Pairs](connect-the-pairs/) | Link a written word to its meaning | draws a line from each word to its picture | [Count and Match](../count-and-match/), [Shape Match](../shape-match/) |
+| [Ask and Answer](ask-and-answer/) | Ask and answer questions with a sentence | hears a question about a picture and answers "It's a red circle" with word tiles, or out loud | [What Shape Is It?](../what-shape/), [(speak)](../what-shape-voice/) |
+| [Repeat After Me](repeat-after-me/) | Say words and sentences out loud | hears a line about a picture ("A red circle.") and says it into the microphone | [Say the Shapes](../say-the-shapes/) |
 
 ## What is in a template, what is in a game
 
@@ -52,7 +54,8 @@ These come from [AGENTS.md](../AGENTS.md) and are not repeated in each template:
 - A word on screen is also written (UPPERCASE or lowercase, from Settings).
 - **Right answer:** a happy sound, the word said again, one more progress dot; praise ("Well done!", "Great job!", …) and a small celebration for each finished question or board.
 - **Wrong answer:** a gentle "oops" sound and a wobble. Nothing is lost; the child tries again.
-- **Pause:** if the child does nothing for a while, the word is said again (and, in most templates, a hint is shown).
+- **No hints:** the game never shows or says the right answer (no glowing tiles or pictures).
+- **Pause:** if the child does nothing for a while, the word is said again. Nothing else.
 - No timers, no lives, no score other than the stars at the end.
 - A round takes 1–3 minutes, asks every word of the set, in a new random order each time, and ends with a celebration screen and a "Play again" button.
 

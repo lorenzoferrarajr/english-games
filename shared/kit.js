@@ -190,6 +190,14 @@ window.Kit = (function () {
     }
   }
 
+  // Stop speaking now, and drop a word still waiting for its "space"
+  // (e.g. before listening with the microphone, so it doesn't hear the voice).
+  function hush() {
+    clearTimeout(pendingSpeech);
+    pendingSpeech = 0;
+    if (synth && (synth.speaking || synth.pending)) synth.cancel();
+  }
+
   // Run fn once nothing is being said any more (a word waiting for its "space" counts
   // as being said), after a short pause. Use it to start the next question, so it never
   // cuts off praise like "Pumpkin! Brilliant!", whatever the speed. Muted = no waiting.
@@ -418,6 +426,7 @@ window.Kit = (function () {
     save,
     speak,
     speakWith,
+    hush,
     afterSpeech,
     sfx,
     setupMute,

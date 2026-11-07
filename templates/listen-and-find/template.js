@@ -9,7 +9,7 @@
 //     endTitle: "Happy Halloween!",                 // optional, default "Well done!"
 //     endSpeech: ["Well done!", "Happy Halloween!"], // optional
 //     confetti: ["🎃", "🦇"],                        // optional, default stars
-//     timesEach: 2, firstHintMs: 5000, hintMs: 7000, nextMs: 2200, // optional settings
+//     timesEach: 2, firstIdleMs: 5000, idleMs: 7000, nextMs: 2200, // optional settings
 //   });
 //
 // The page provides the top bar (#progress, #mute), an empty <main> and #celebrate.
@@ -21,8 +21,8 @@ window.Templates.listenAndFind = function (game) {
 
   const WORDS = game.words;
   const TIMES_EACH = game.timesEach || 2; // every word is asked this many times per round
-  const FIRST_HINT_MS = game.firstHintMs || 5000; // idle time before repeating the word on the first question
-  const HINT_MS = game.hintMs || 7000; // idle time before repeating the word afterwards
+  const FIRST_IDLE_MS = game.firstIdleMs || 5000; // idle time before repeating the word on the first question
+  const IDLE_MS = game.idleMs || 7000; // idle time before repeating the word afterwards
   const NEXT_MS = game.nextMs || 2200; // pause after a right answer
   const END_PICTURE = game.endPicture || "🏆";
   const BACK = game.backButton || { picture: WORDS[0].picture, label: "Back to the pictures" };
@@ -76,7 +76,6 @@ window.Templates.listenAndFind = function (game) {
   const state = {
     questions: [], // words to ask this round
     index: 0,
-    wrong: 0, // wrong taps on this question
     idles: 0, // how many times the idle timer fired on this question
     busy: false,
     timers: [],
@@ -147,7 +146,6 @@ window.Templates.listenAndFind = function (game) {
   }
 
   function nextQuestion() {
-    state.wrong = 0;
     state.idles = 0;
     state.busy = false;
     Kit.renderProgress(els.progress, state.questions.length, state.index);
@@ -180,25 +178,15 @@ window.Templates.listenAndFind = function (game) {
     Kit.replayClass(els.listen, "speaking");
   }
 
-  function targetButton() {
-    return Array.from(els.choices.children).find((b) => b.dataset.word === current());
-  }
-
-  function showHint() {
-    const btn = targetButton();
-    if (btn) btn.classList.add("hint");
-  }
-
-  // If the child stops for a while, say the word again; the second time, also show it.
+  // If the child stops for a while, say the word again (no hints: the picture never shows itself).
   function resetIdle() {
     clearTimeout(state.idleTimer);
     state.idleTimer = setTimeout(() => {
       if (state.busy) return;
       state.idles++;
       sayWord();
-      if (state.idles >= 2) showHint();
       resetIdle();
-    }, state.index === 0 && state.idles === 0 ? FIRST_HINT_MS : HINT_MS);
+    }, state.index === 0 && state.idles === 0 ? FIRST_IDLE_MS : IDLE_MS);
   }
 
   function onChoice(btn) {
@@ -208,7 +196,7 @@ window.Templates.listenAndFind = function (game) {
     if (btn.dataset.word === current()) {
       state.busy = true;
       clearTimeout(state.idleTimer);
-      btn.classList.remove("hint", "appear");
+      btn.classList.remove("appear");
       Kit.replayClass(btn, "right");
       els.choices.querySelectorAll(".char").forEach((c) => {
         if (c !== btn) c.classList.add("faded");
@@ -223,13 +211,11 @@ window.Templates.listenAndFind = function (game) {
         else nextQuestion();
       }, NEXT_MS);
     } else {
-      state.wrong++;
       Kit.sfx.oops();
       btn.classList.remove("appear");
       Kit.replayClass(btn, "wobble");
       // say the word again so the child can listen once more
       later(sayWord, 400);
-      if (state.wrong >= 2) showHint();
     }
   }
 

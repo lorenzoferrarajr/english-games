@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Say the Shapes</title>
+  <script src="../shared/settings.js"></script>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../templates/repeat-after-me/template.css">
+</head>
+<body data-screen="start">
+  <header class="topbar">
+    <a class="icon-btn" href="../index.html" aria-label="All games">🏠</a>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <button id="mute" class="icon-btn" type="button" aria-label="Mute" aria-pressed="false">🔊</button>
+  </header>
+
+  <!-- Information panel (shown by the ℹ️ button; see setupInfo in ../shared/kit.js) -->
+  <template id="game-info">
+    <h2>Say the Shapes</h2>
+    <p>Say shapes and colours out loud, copying the parrot: “Circle.” – “A red circle.” – “It’s a red circle.”</p>
+    <h3>How to play</h3>
+    <ol>
+      <li>Tap the colours and shapes on the first screen to hear them. Press ▶.</li>
+      <li>The parrot shows a shape and says it. Tap the parrot to hear it again.</li>
+      <li>When the 🎤 microphone turns green, it is listening: say the same thing (if it isn’t green, tap it). The colour and shape words must be heard; “a” and “it’s” are not checked.</li>
+      <li>Not understood? The parrot says “Try again!” and says it once more. The words that were heard turn green.</li>
+      <li>What the microphone heard is written in small letters under it.</li>
+      <li>Every round has eight turns, getting longer: three shapes, three “a red circle”, two “It’s a red circle.”</li>
+    </ol>
+    <p>Speech recognition checks that the words were understood, not the accent: it does not correct pronunciation.</p>
+    <h3>Experimental: speech recognition</h3>
+    <p>This game uses the speech recognition of the browser. It needs an internet connection, and the child’s voice may be sent to Apple or Google to be recognised. The browser asks for permission to use the microphone.</p>
+    <p>It works in Chrome (Android, computers) and in Safari on iPad (Siri and Dictation turned on). The page must be opened over https or on this computer (localhost): for tablets, run <code>python3 serve.py --https</code>. Without speech recognition, a grown-up listens and taps 👍 when the child has said it.</p>
+  </template>
+
+  <!-- The screens are drawn by the template -->
+  <main></main>
+
+  <div id="celebrate" class="celebrate" aria-hidden="true"></div>
+
+  <script src="../shared/kit.js"></script>
+  <script src="../shared/listen.js"></script>
+  <script src="../templates/repeat-after-me/template.js"></script>
+  <script src="../shared/shapes/shapes.js"></script>
+  <script src="../shared/shapes/colours.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

@@ -1,0 +1,218 @@
+/* Template "Repeat After Me": the teacher and the line, the picture, the microphone.
+   Load after ../../shared/base.css (and a theme, if any). Colours come from the theme:
+   --card and --card-light (cards), --accent (microphone), --go (words heard, microphone listening). */
+
+/* ---------- Who speaks + a speech bubble ---------- */
+
+.talk-line {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: clamp(10px, 2vmin, 20px);
+  max-width: 100%;
+  padding: 0;
+  background: none;
+  text-transform: inherit;
+}
+
+.who {
+  flex: none;
+  font-size: clamp(44px, 8vmin, 72px);
+  line-height: 1;
+}
+
+.talk-bubble {
+  padding: 8px 22px;
+  border-radius: 24px;
+  background: var(--card);
+  color: var(--ink);
+  font-size: clamp(24px, 4.2vmin, 40px);
+  line-height: 1.2;
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.1);
+}
+
+button.talk-line:active .talk-bubble {
+  transform: translateY(3px);
+}
+
+.talk-line.speaking .talk-bubble,
+.talk-line.speaking .who {
+  animation: pop 0.5s ease-out;
+}
+
+/* The teacher is also the "hear it again" button */
+.who-btn {
+  flex: none;
+  font-size: clamp(44px, 8vmin, 64px);
+}
+
+/* ---------- The line to repeat ---------- */
+
+.line {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: center;
+  gap: 0 0.3em;
+  font-size: clamp(30px, 5.8vmin, 54px);
+}
+
+.line.done {
+  animation: pop 0.5s ease-out;
+}
+
+/* The words that are checked: underlined (in their colour, if they have one) */
+.line .key {
+  text-decoration: underline 6px var(--c, var(--ghost));
+  text-decoration-skip-ink: none;
+  text-underline-offset: 0.18em;
+  transition: color 0.2s;
+}
+
+/* The full stop of a sentence: inline-block, so the word's underline doesn't reach it */
+.line .stop::after {
+  content: ".";
+  display: inline-block;
+  color: var(--ink);
+}
+
+/* A word that was heard */
+.line .key.ok {
+  color: var(--go);
+}
+
+/* ---------- The picture ---------- */
+
+.ra-picture {
+  width: clamp(140px, 28vmin, 240px);
+  aspect-ratio: 1;
+  flex: none;
+}
+
+.ra-picture svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  animation: float 3s ease-in-out infinite;
+}
+
+.ra-picture.appear {
+  animation: appear 0.4s ease-out;
+}
+
+.ra-picture.cheer {
+  animation: happy 0.8s ease-in-out;
+}
+
+/* ---------- Start screen: the words to tap and hear ---------- */
+
+.learn-tiles {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: clamp(10px, 2vmin, 20px);
+}
+
+.tile-row {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: clamp(8px, 1.6vmin, 16px);
+}
+
+.tile {
+  --size: clamp(70px, 10.5vmin, 100px);
+  width: var(--size);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 8px 6px 6px;
+  border-radius: 22px;
+  background: linear-gradient(180deg, var(--card-light, var(--card)), var(--card));
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.15);
+  transition: transform 0.1s;
+}
+
+.tile:active {
+  transform: translateY(4px);
+}
+
+.tile svg {
+  width: 72%;
+  height: auto;
+  aspect-ratio: 1;
+  overflow: visible;
+}
+
+.tile-word {
+  font-size: calc(var(--size) * 0.145); /* sized to the tile so RECTANGLE fits in capitals */
+  line-height: 1.1;
+}
+
+.tile.cheer {
+  animation: happy 0.8s ease-in-out;
+}
+
+/* ---------- Microphone (or 👍 when a grown-up listens) ---------- */
+
+.voice {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+}
+
+.mic {
+  width: clamp(104px, 17vmin, 140px);
+  height: clamp(104px, 17vmin, 140px);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 8px 0 var(--accent-shadow);
+  font-size: clamp(48px, 8vmin, 68px);
+  transition: transform 0.08s;
+}
+
+.mic[hidden] {
+  display: none;
+}
+
+.mic:active {
+  transform: translateY(6px);
+  box-shadow: 0 2px 0 var(--accent-shadow);
+}
+
+/* Green while listening: "go ahead, talk" */
+.mic.listening {
+  background: var(--go);
+  box-shadow: 0 8px 0 var(--go-shadow);
+  animation: listening 1s ease-in-out infinite;
+}
+
+/* What the microphone heard: small, mainly for grown-ups */
+.heard {
+  min-height: 1.3em;
+  font-size: clamp(18px, 2.6vmin, 24px);
+  opacity: 0.75;
+  text-align: center;
+}
+
+.voice-note {
+  max-width: 720px;
+  margin: 0;
+  font-size: 18px;
+  text-align: center;
+  text-transform: none;
+  opacity: 0.8;
+}
+
+.voice-note[hidden] {
+  display: none;
+}
+
+/* ---------- Animations ---------- */
+
+@keyframes listening {
+  0%, 100% { transform: scale(1); box-shadow: 0 8px 0 var(--go-shadow), 0 0 0 0 color-mix(in srgb, var(--go) 35%, transparent); }
+  50% { transform: scale(1.06); box-shadow: 0 8px 0 var(--go-shadow), 0 0 0 16px color-mix(in srgb, var(--go) 25%, transparent); }
+}
