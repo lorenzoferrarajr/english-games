@@ -29,12 +29,13 @@
     html[data-letter-case="lower"] body { text-transform: lowercase; }
     .launcher-header {
       display: grid;
-      grid-template-columns: 64px minmax(0, 1fr) 64px;
+      grid-template-columns: minmax(0, 1fr) minmax(0, max-content) minmax(max-content, 1fr);
       align-items: center;
       gap: 8px;
       margin-bottom: 32px;
     }
-    h1 { margin: 0; font-size: clamp(30px, 7vmin, 64px); }
+    h1 { grid-column: 2; margin: 0; font-size: clamp(30px, 7vmin, 64px); }
+    .launcher-actions { display: flex; gap: 8px; justify-self: end; }
     .game-groups {
       display: grid;
       gap: clamp(32px, 5vmin, 56px);
@@ -242,9 +243,11 @@
 </head>
 <body>
   <header class="launcher-header">
-    <button class="launcher-button" type="button" aria-label="Accessibility help" aria-haspopup="dialog" aria-controls="accessibility-help">ℹ️</button>
     <h1>English Games</h1>
-    <button id="open-settings" class="launcher-button" type="button" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings">⚙️</button>
+    <div class="launcher-actions">
+      <button class="launcher-button" type="button" aria-label="Accessibility help" aria-haspopup="dialog" aria-controls="accessibility-help">ℹ️</button>
+      <button id="open-settings" class="launcher-button" type="button" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings">⚙️</button>
+    </div>
   </header>
   <nav class="game-groups" aria-label="Games by topic">
     <section class="game-group" aria-labelledby="numbers-heading">
