@@ -35,6 +35,8 @@ The **⚙️** button on the games page opens **Settings**. They apply to every 
 - **Speed:** slow, normal or fast speech.
 - **Voice:** any British English voice the device has, or *Default*. Tap ▶ next to a voice to hear a sample. If a saved voice isn't available (another tablet, a system update), the games use Default.
 
+The **ℹ️** button on the games page opens **Accessibility help**, with steps for adding a UK English voice and allowing the microphone for the two speaking games on iOS, iPadOS, macOS and Android.
+
 ## Running locally
 
 ```

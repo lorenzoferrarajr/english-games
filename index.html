@@ -27,7 +27,14 @@
       overscroll-behavior: none;
     }
     html[data-letter-case="lower"] body { text-transform: lowercase; }
-    h1 { margin: 0 0 32px; font-size: clamp(36px, 7vmin, 64px); }
+    .launcher-header {
+      display: grid;
+      grid-template-columns: 64px minmax(0, 1fr) 64px;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 32px;
+    }
+    h1 { margin: 0; font-size: clamp(30px, 7vmin, 64px); }
     .game-groups {
       display: grid;
       gap: clamp(32px, 5vmin, 56px);
@@ -69,12 +76,8 @@
     .name { font-size: 30px; font-weight: bold; }
     .what { font-size: 20px; opacity: 0.74; }
 
-    /* ---------- Settings: ⚙️ button and panel ---------- */
-    h1 { padding: 0 80px; } /* keep the title clear of the ⚙️ button */
-    .settings-btn {
-      position: absolute;
-      top: calc(16px + env(safe-area-inset-top));
-      right: calc(16px + env(safe-area-inset-right));
+    /* ---------- Launcher buttons and dialogs ---------- */
+    .launcher-button {
       width: 64px;
       height: 64px;
       display: grid;
@@ -87,10 +90,11 @@
       cursor: pointer;
       transition: transform 0.08s;
     }
-    .settings-btn:active { transform: translateY(3px) scale(0.95); }
-    .settings {
+    .launcher-button:active { transform: translateY(3px) scale(0.95); }
+    .launcher-dialog {
       position: relative;
       width: min(760px, calc(100vw - 32px));
+      max-height: calc(100vh - 48px);
       max-height: calc(100dvh - 48px);
       padding: 24px 20px 28px;
       border: 0;
@@ -103,9 +107,9 @@
       -webkit-overflow-scrolling: touch;
       overscroll-behavior: contain;
     }
-    .settings::backdrop { background: rgba(20, 14, 50, 0.6); }
-    .settings h2 { margin: 4px 64px 20px; font-size: 30px; }
-    .settings-close {
+    .launcher-dialog::backdrop { background: rgba(20, 14, 50, 0.6); }
+    .launcher-dialog h2 { margin: 4px 64px 20px; font-size: 30px; }
+    .dialog-close {
       position: absolute;
       top: 12px;
       right: 12px;
@@ -119,7 +123,31 @@
       line-height: 1;
       cursor: pointer;
     }
-    .settings-close:active { transform: scale(0.94); }
+    .dialog-close:active { transform: scale(0.94); }
+    #accessibility-help {
+      width: min(640px, calc(100vw - 32px));
+      text-align: left;
+      text-transform: none;
+      font-size: 1.125rem;
+      line-height: 1.5;
+      user-select: text;
+      -webkit-user-select: text;
+    }
+    #accessibility-help h2 { margin: 4px 60px 16px 0; line-height: 1.15; }
+    #accessibility-help h3 { margin: 24px 0 8px; font-size: 1.25rem; }
+    #accessibility-help p { margin: 0 0 12px; }
+    #accessibility-help details { border-top: 1px solid rgba(59, 58, 92, 0.2); }
+    #accessibility-help details:last-of-type { border-bottom: 1px solid rgba(59, 58, 92, 0.2); margin-bottom: 12px; }
+    #accessibility-help summary {
+      padding: 14px 4px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #accessibility-help summary:active { background: #ece6f5; }
+    .launcher-button:focus-visible, .dialog-close:focus-visible,
+    #accessibility-help summary:focus-visible { outline: 3px solid #3b3a5c; outline-offset: 2px; }
+
+    /* ---------- Settings ---------- */
     .setting {
       display: flex;
       flex-wrap: wrap;
@@ -213,8 +241,11 @@
   </style>
 </head>
 <body>
-  <button id="open-settings" class="settings-btn" type="button" aria-label="Settings" aria-haspopup="dialog">⚙️</button>
-  <h1>English Games</h1>
+  <header class="launcher-header">
+    <button class="launcher-button" type="button" aria-label="Accessibility help" aria-haspopup="dialog" aria-controls="accessibility-help">ℹ️</button>
+    <h1>English Games</h1>
+    <button id="open-settings" class="launcher-button" type="button" aria-label="Settings" aria-haspopup="dialog" aria-controls="settings">⚙️</button>
+  </header>
   <nav class="game-groups" aria-label="Games by topic">
     <section class="game-group" aria-labelledby="numbers-heading">
       <h2 id="numbers-heading">Numbers</h2>
@@ -308,9 +339,36 @@
     </section>
   </nav>
 
+  <dialog id="accessibility-help" class="launcher-dialog" aria-labelledby="accessibility-title">
+    <button class="dialog-close" type="button" aria-label="Close accessibility help" autofocus>✕</button>
+    <h2 id="accessibility-title">Accessibility help</h2>
+    <p>Open ⚙️ <strong>Settings</strong> on this page to change letter case, slow down speech or choose a voice. Tap ▶ next to a voice to hear a sample.</p>
+    <p>If you hear nothing, turn up the device volume and tap the game’s 🔇 button if it’s muted.</p>
+    <h3>Set up your device</h3>
+    <details>
+      <summary>iPhone and iPad (iOS and iPadOS)</summary>
+      <p><strong>Add a voice.</strong> Open <strong>Settings → Accessibility → Read &amp; Speak → Voices</strong>. On older versions, look for <strong>Spoken Content</strong>. Under <strong>English</strong>, choose a UK voice and tap its download button if shown.</p>
+      <p><strong>Unblock the microphone.</strong> In Safari, open the site’s <strong>Page Menu → Website Settings → Microphone</strong> and choose <strong>Allow</strong>.</p>
+    </details>
+    <details>
+      <summary>Mac (macOS)</summary>
+      <p><strong>Add a voice.</strong> Open <strong>System Settings → Accessibility → Read &amp; Speak</strong> (or <strong>Spoken Content</strong>). Use the info button beside <strong>System voice</strong> or the <strong>Manage Voices</strong> option to download a UK English voice.</p>
+      <p><strong>Unblock the microphone.</strong> In Safari, go to <strong>Settings → Websites → Microphone</strong> and choose <strong>Allow</strong> for this site. If macOS has blocked your browser, check <strong>System Settings → Privacy &amp; Security → Microphone</strong>.</p>
+    </details>
+    <details>
+      <summary>Android</summary>
+      <p><strong>Add a voice.</strong> Search device Settings for <strong>Text-to-speech output</strong>. Open the settings for your speech engine, choose <strong>Install voice data</strong> and select <strong>English (United Kingdom)</strong> if offered. Menu names vary by device.</p>
+      <p><strong>Unblock the microphone.</strong> In Chrome, go to <strong>⋮ → Settings → Site settings → Microphone</strong>. If this site is blocked, select it and choose <strong>Allow</strong>. Also check <strong>Android Settings → Apps → Chrome → Permissions → Microphone</strong> if Chrome itself is blocked.</p>
+    </details>
+    <p>After installing a voice, reload this page and try it under <strong>Settings → Voice</strong>. The list depends on the voices your browser provides.</p>
+    <h3>Playing with the microphone</h3>
+    <p>Only <strong>What Shape Is It? (speak)</strong> and <strong>Say the Shapes</strong> ask to use the microphone. To try them, open the games over HTTPS and choose <strong>Allow</strong> when prompted. The browser may send the child’s voice to its speech recognition service.</p>
+    <p>If the microphone is unavailable, <strong>What Shape Is It? (speak)</strong> offers answer tiles, and <strong>Say the Shapes</strong> lets a grown-up tap 👍 after listening.</p>
+  </dialog>
+
   <!-- Settings for all games (saved in this browser) -->
-  <dialog id="settings" class="settings" aria-labelledby="settings-title">
-    <button id="close-settings" class="settings-close" type="button" aria-label="Close">✕</button>
+  <dialog id="settings" class="launcher-dialog" aria-labelledby="settings-title">
+    <button class="dialog-close" type="button" aria-label="Close settings">✕</button>
     <h2 id="settings-title">⚙️ Settings</h2>
     <div class="setting">
       <span id="case-label" class="setting-label">Letters</span>
@@ -442,25 +500,33 @@
       window.addEventListener("pageshow", renderAll);
       renderAll();
 
-      // ---------- Opening and closing the panel ----------
-      const panel = document.getElementById("settings");
-      document.getElementById("open-settings").addEventListener("click", () => {
-        renderAll();
-        if (panel.showModal) panel.showModal();
-        else panel.setAttribute("open", "");
-      });
-      function closePanel() {
-        if (panel.close) panel.close();
-        else panel.removeAttribute("open");
-      }
-      document.getElementById("close-settings").addEventListener("click", closePanel);
-      // Tapping the dark area around the panel also closes it. (The panel has its own
-      // padding, so check the tap position rather than just the clicked element.)
-      panel.addEventListener("click", (e) => {
-        if (e.target !== panel) return;
-        const r = panel.getBoundingClientRect();
-        const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
-        if (outside) closePanel();
+      // ---------- Opening and closing the dialogs ----------
+      document.getElementById("open-settings").addEventListener("click", renderAll);
+      document.querySelectorAll(".launcher-button").forEach((button) => {
+        const panel = document.getElementById(button.getAttribute("aria-controls"));
+        const closeButton = panel.querySelector(".dialog-close");
+
+        button.addEventListener("click", () => {
+          if (panel.showModal) panel.showModal();
+          else panel.setAttribute("open", "");
+        });
+
+        function closePanel() {
+          if (panel.close) panel.close();
+          else {
+            panel.removeAttribute("open");
+            button.focus();
+          }
+        }
+        panel.addEventListener("close", () => button.focus());
+        closeButton.addEventListener("click", closePanel);
+        // Ignore taps on the dialog padding when checking for a backdrop tap.
+        panel.addEventListener("click", (e) => {
+          if (e.target !== panel) return;
+          const r = panel.getBoundingClientRect();
+          const outside = e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+          if (outside) closePanel();
+        });
       });
     })();
   </script>
