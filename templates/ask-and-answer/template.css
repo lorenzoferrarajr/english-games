@@ -218,6 +218,23 @@ button.talk-line:active .talk-bubble {
   transition: transform 0.08s;
 }
 
+#mic {
+  touch-action: none;
+  line-height: 1;
+}
+
+.mic-label {
+  display: block;
+  margin-top: 4px;
+  font-size: 0.875rem;
+  font-weight: 700;
+}
+
+#mic[aria-disabled="true"] {
+  opacity: 0.65;
+  animation: none;
+}
+
 .mic:active {
   transform: translateY(6px);
   box-shadow: 0 2px 0 var(--accent-shadow);

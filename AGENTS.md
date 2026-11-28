@@ -20,7 +20,7 @@ english-games/
 │   ├── base.css          # Common look: colours, top bar, buttons, end screen, animations, touch CSS
 │   ├── kit.js            # window.Kit: speech, sound effects, mute, screens, progress dots, celebrations
 │   ├── settings.js       # window.Settings: options chosen on the index page (letters ABC/abc, voice, speech speed)
-│   ├── listen.js         # window.Listen: speech recognition for the voice games, and the 🎤 that listens by itself (an experiment, see below)
+│   ├── listen.js         # window.Listen: speech recognition for the voice games, and the hold-to-speak 🎤 (an experiment, see below)
 │   ├── audio-check.html  # Page to check speech and sounds on a device
 │   ├── halloween/        # Shared by the Halloween games: characters.js (words + SVG drawings), theme.css (night sky)
 │   └── shapes/           # Shared by the shape games: shapes.js (shapes, drawable in any colour), colours.js (colour words + paint splats)
@@ -79,7 +79,7 @@ A **game template** (in `templates/<name>/`, see `templates/README.md`) is a kin
 
 - Use **pointer events** (`pointerdown`, `pointerup`, …) so the same code handles touch and mouse. Don't rely on `click` alone for anything that needs to feel instant, and don't add separate `touchstart` and `mousedown` handlers that both fire.
 - **Never rely on hover.** No hover-only menus, hints or states; everything must be reachable with a tap.
-- No multi-finger gestures, long-presses, or double-taps as required actions. Single taps and simple drags only.
+- Use single taps and simple drags. The two speaking games use a press-and-hold microphone that starts listening as soon as it is pressed. Avoid other required holds, multi-finger gestures, and double-taps.
 - For drag-and-drop, implement it with pointer events (and `setPointerCapture`), not the HTML5 drag-and-drop API, which doesn't work on touch devices.
 - Include `<meta name="viewport" content="width=device-width, initial-scale=1">`.
 - Stop accidental zooming, scrolling and selection on the play area with CSS:
@@ -102,7 +102,7 @@ A **game template** (in `templates/<name>/`, see `templates/README.md`) is a kin
 - Voice and speed: chosen in Settings (the ⚙️ button on the games list). `Kit.speak()` reads them every time it speaks, so changes apply at once (also after the Back button). Speeds: slow 0.6×, normal 0.8× (default), fast 1.0×. The voice list shows the device's British English voices (`en-GB`, also `en_GB`), **one per name**: Apple devices list the same voice several times (premium, enhanced, compact, super-compact, sometimes exact duplicates), so `Settings.britishVoices()` keeps the best version of each. Voices are saved **by name** and resolved with `Settings.voiceFor()`, so "Daniel" means the best Daniel on each device. "Default" = a known good British voice by name, otherwise the device's own voice with `lang = "en-GB"`; a saved voice that isn't on the device falls back to Default. Games never pass their own voice or rate; `Kit.speakWith({ voice, speed }, ...)` is only for the ▶ samples in Settings.
 - Start the next question with `Kit.afterSpeech(fn)`, not a fixed timer: it waits until the voice has finished (praise included), so slow speech is never cut off.
 - To check audio on a new device, open `shared/audio-check.html` on it.
-- **Speech recognition is an experiment**, only in the Ask and Answer template with `answerBy: "voice"` (What Shape Is It? (speak)) and the Repeat After Me template (Say the Shapes), through `shared/listen.js`. It breaks the no-network and no-personal-data rules (the browser may send the child's voice to Apple or Google), so it is only used where the game's information panel says so, and the game has a fallback when speech recognition is missing or fails (tiles in Ask and Answer, a grown-up's 👍 in Repeat After Me; never because the child's answer is wrong). Use `Listen.mic()`: the 🎤 listens by itself once the voice has finished (so it never hears the game), is green while listening, and stops listening by itself after a few silences. It needs https or localhost: test on tablets with `python3 serve.py --https`. Don't add it to other templates without asking.
+- **Speech recognition is an experiment**, only in the Ask and Answer template with `answerBy: "voice"` (What Shape Is It? (speak)) and the Repeat After Me template (Say the Shapes), through `shared/listen.js`. It breaks the no-network and no-personal-data rules (the browser may send the child's voice to Apple or Google), so it is only used where the game's information panel says so, and the game has a fallback when speech recognition is missing or fails (tiles in Ask and Answer, a grown-up's 👍 in Repeat After Me; never because the child's answer is wrong). Use `Listen.mic()`: the child holds 🎤 after the voice has finished, speaks while it is green, then releases to check the answer. It needs https or localhost: test on tablets with `python3 serve.py --https`. Don't add it to other templates without asking.
 - `speechSynthesis.getVoices()` may be empty at first; listen for `voiceschanged`. Always set `utterance.lang` (e.g. `"en-GB"`).
 - Don't assume a device has a particular voice installed; recorded audio files are the most reliable option when quality matters.
 - Remember the iPad silent switch / volume may be off: a visual cue should accompany every sound.

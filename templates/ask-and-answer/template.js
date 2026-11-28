@@ -109,7 +109,9 @@ window.Templates.askAndAnswer = function (game) {
       </div>
       <div id="tiles" class="tiles"></div>
       <div id="voice" class="voice" hidden>
-        <button id="mic" class="mic pulse" type="button" aria-label="Say the answer">🎤</button>
+        <button id="mic" class="mic pulse" type="button" aria-label="Hold to speak" aria-disabled="true">
+          <span aria-hidden="true">🎤</span><span class="mic-label">hold to speak</span>
+        </button>
         <div id="heard" class="heard" aria-live="polite"></div>
       </div>
     </section>
@@ -161,7 +163,6 @@ window.Templates.askAndAnswer = function (game) {
     idleTimer: 0,
   };
 
-  // The 🎤 (voice mode): listens by itself after the question, or on a tap; see ../../shared/listen.js
   const mic =
     game.answerBy === "voice" && window.Listen
       ? Listen.mic(els.mic, els.heard, { enabled: () => !state.busy && !state.useTiles, onResult: (r) => onHeard(r) })
@@ -234,7 +235,7 @@ window.Templates.askAndAnswer = function (game) {
       const note = window.Listen ? Listen.note() : "🎤 shared/listen.js isn't loaded.";
       if (note) {
         els.voiceNote.hidden = false;
-        els.voiceNote.textContent = note + (window.Listen && Listen.available() ? "" : " The answers will be built with tiles.");
+        els.voiceNote.textContent = note + " The answers will be built with tiles.";
       }
     }
   }
@@ -282,11 +283,8 @@ window.Templates.askAndAnswer = function (game) {
     state.slotIndex = 0;
     state.idles = 0;
     state.busy = false;
-    state.useTiles = game.answerBy !== "voice" || state.voiceOff || !window.Listen || !Listen.available();
-    if (mic) {
-      mic.cancel();
-      mic.newQuestion();
-    }
+    state.useTiles = game.answerBy !== "voice" || state.voiceOff || !mic || !!Listen.note();
+    if (mic) mic.cancel();
     Kit.renderProgress(els.progress, state.questions.length, state.index);
 
     els.picture.innerHTML = Kit.picture(game.picture(current()));
@@ -296,7 +294,8 @@ window.Templates.askAndAnswer = function (game) {
     renderAnswer();
     showAnswerMode();
 
-    askQuestion();
+    if (state.index === 0 && !state.useTiles) askQuestion("Hold the microphone to speak.");
+    else askQuestion();
     resetIdle();
   }
 
@@ -306,11 +305,10 @@ window.Templates.askAndAnswer = function (game) {
     if (state.useTiles) buildTiles();
   }
 
-  // Ask; in voice mode, the microphone then listens by itself for the answer
-  function askQuestion() {
-    Kit.speak(capital(game.question));
+  function askQuestion(...before) {
+    Kit.speak(...before, capital(game.question));
     Kit.replayClass(els.ask, "speaking");
-    if (mic && !state.useTiles) mic.listenSoon();
+    if (mic && !state.useTiles) mic.waitForSpeech();
   }
 
   // The answer bubble: the words, with a box for each gap (the next one marked)
@@ -418,7 +416,7 @@ window.Templates.askAndAnswer = function (game) {
   function resetIdle() {
     clearTimeout(state.idleTimer);
     state.idleTimer = setTimeout(() => {
-      if (state.busy || (window.Listen && Listen.active())) return resetIdle();
+      if (state.busy || mic?.active()) return resetIdle();
       state.idles++;
       askQuestion();
       resetIdle();
@@ -475,7 +473,7 @@ window.Templates.askAndAnswer = function (game) {
     Kit.sfx.oops();
     Kit.replayClass(els.answer, "wobble");
     Kit.speak("Try again!");
-    mic.listenSoon();
+    mic.waitForSpeech();
     resetIdle();
   }
 

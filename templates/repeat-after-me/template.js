@@ -1,5 +1,5 @@
 // Template "Repeat After Me": a character shows a picture and says a word or a sentence
-// ("A red circle."); the child taps the microphone and says it too. The browser's speech
+// ("A red circle."); the child holds the microphone and says it too. The browser's speech
 // recognition checks that the key words were heard. Without speech recognition, a grown-up
 // listens and taps 👍 instead.
 // Rules and gameplay: README.md in this folder. A game provides only its content:
@@ -92,7 +92,9 @@ window.Templates.repeatAfterMe = function (game) {
       </div>
       <div id="picture" class="ra-picture" aria-hidden="true"></div>
       <div class="voice">
-        <button id="mic" class="mic pulse" type="button" aria-label="Say it">🎤</button>
+        <button id="mic" class="mic pulse" type="button" aria-label="Hold to speak" aria-disabled="true">
+          <span aria-hidden="true">🎤</span><span class="mic-label">hold to speak</span>
+        </button>
         <button id="said" class="mic said pulse" type="button" aria-label="We said it" hidden>👍</button>
         <div id="heard" class="heard" aria-live="polite"></div>
       </div>
@@ -140,7 +142,6 @@ window.Templates.repeatAfterMe = function (game) {
     idleTimer: 0,
   };
 
-  // The 🎤: listens by itself after the teacher, or on a tap; see ../../shared/listen.js
   const mic = Listen.mic(els.mic, els.heard, { enabled: () => !state.busy && useVoice(), onResult: (r) => onHeard(r) });
 
   function later(fn, ms) {
@@ -247,12 +248,12 @@ window.Templates.repeatAfterMe = function (game) {
     els.said.hidden = useVoice();
     els.heard.textContent = "";
     mic.cancel();
-    mic.newQuestion();
     els.picture.innerHTML = Kit.picture(game.picture(turn.choice));
     Kit.replayClass(els.picture, "appear");
     renderLine();
     // The very first turn starts with the call that names the game
-    if (state.index === 0) sayLine("Repeat after me!");
+    if (state.index === 0 && useVoice()) sayLine("Repeat after me!", "Hold the microphone to speak.");
+    else if (state.index === 0) sayLine("Repeat after me!");
     else sayLine();
     resetIdle();
   }
@@ -274,19 +275,18 @@ window.Templates.repeatAfterMe = function (game) {
     if (turn.parts.some((p) => p.text)) els.line.lastChild.classList.add("stop");
   }
 
-  // Say the line; the microphone then listens by itself for the child
   function sayLine(...before) {
     const turn = current();
     Kit.speak(...before, lineText(turn.parts, turn.choice));
     Kit.replayClass(els.teacher, "speaking");
-    if (useVoice()) mic.listenSoon();
+    if (useVoice()) mic.waitForSpeech();
   }
 
   // If the child stops for a while, say the line again (and nothing else: no hints).
   function resetIdle() {
     clearTimeout(state.idleTimer);
     state.idleTimer = setTimeout(() => {
-      if (state.busy || Listen.active()) return resetIdle();
+      if (state.busy || mic.active()) return resetIdle();
       state.idles++;
       sayLine();
       resetIdle();
