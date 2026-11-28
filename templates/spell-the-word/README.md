@@ -7,7 +7,7 @@ Learn how words are written: hear a word, see what it means, and build it letter
 ## Rules
 
 - A round asks every word of the set once, in random order.
-- The word is shown as a row of **empty boxes**, one per letter: the child spells it from memory (or from the learn screen), not by copying.
+- The word is shown as a row of **empty boxes**, one per letter. Spaces and hyphens are already in place.
 - The letter tiles are exactly the letters of the word, shuffled so they are never already in the right order.
 - Letters are placed **in order**, left to right; the next box is marked.
 - **Right tile:** it moves into the box (pop sound). When the last letter is placed, the word is said with praise and the next word comes.
@@ -28,12 +28,12 @@ Learn how words are written: hear a word, see what it means, and build it letter
 | Field | | What it is |
 | --- | --- | --- |
 | `title` | required | Heading of the learn screen (HTML), e.g. `"1 2 3 <span>one two three</span>"` (the `<span>` is a smaller second line) |
-| `words` | required | `[{ word, label, color }]`: 6–12 words of 3–6 letters, only lowercase a–z (no spaces, hyphens or apostrophes; repeated letters are fine, either copy is accepted). `label` is shown big on the learn card and in the game (Number Words: the numeral); `color` colours it. Other fields are passed on to `clue`. |
+| `words` | required | `[{ word, label, color }]`: 6–12 entries using lowercase a–z, with optional spaces and hyphens between parts. Repeated letters are fine, either copy is accepted. `label` is shown big on the learn card and in the game (Number Words: a numeral; Classroom Spelling: an SVG picture). `color` colours text labels. Other fields are passed on to `clue`. |
 | `clue(item)` | optional | Returns HTML shown next to the label: something that shows the meaning without giving the spelling away. Number Words shows that many things to count (`<span class="obj">🍎</span>` × n). |
 | `backButton` | optional | `{ picture, label }`: the end screen button back to the learn screen. Number Words: `"1 2 3"`. |
 | `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in the other templates. Defaults: 🏆, "Well done!", "Well done! You did it!", stars. |
 
-Longer words make more tiles: check that the boxes and tiles still fit in one row each on a 1024×768 tablet, in capitals. A game can change the tile colours with the CSS variables `--tile` and `--tile-shadow`.
+For longer words, size the boxes and tiles in the game's stylesheet. Check that every box fits in a single row and all tiles stay on screen, including when the tiles wrap on a portrait tablet. A game can change the tile colours with the CSS variables `--tile` and `--tile-shadow`.
 
 ## Settings
 
@@ -41,11 +41,12 @@ Longer words make more tiles: check that the boxes and tiles still fit in one ro
 | --- | --- | --- |
 | `firstIdleMs` | 3500 | Pause before the word is said again, very first word |
 | `idleMs` | 7000 | Pause before the word is said again, afterwards |
-| `nextWordMs` | 2600 | Wait after a finished word |
+| `nextWordMs` | 2600 | Minimum wait after a finished word. The next word also waits for speech to finish. |
 
 ## Games
 
 - [Number Words](../../number-words/) (reference game): one … ten.
+- [Classroom Spelling](../../classroom-spelling/): 12 classroom objects, including names with spaces and a hyphen.
 
 ## Ideas
 

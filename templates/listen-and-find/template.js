@@ -205,17 +205,19 @@ window.Templates.listenAndFind = function (game) {
       Kit.speak(current() + "!", Kit.pick(Kit.PRAISE));
       Kit.celebrate(8, game.confetti);
       Kit.renderProgress(els.progress, state.questions.length, state.index + 1);
-      later(() => {
+      later(() => Kit.afterSpeech(() => {
         state.index++;
         if (state.index >= state.questions.length) endRound();
         else nextQuestion();
-      }, NEXT_MS);
+      }, 0), NEXT_MS);
     } else {
       Kit.sfx.oops();
       btn.classList.remove("appear");
       Kit.replayClass(btn, "wobble");
       // say the word again so the child can listen once more
-      later(sayWord, 400);
+      later(() => {
+        if (!state.busy) sayWord();
+      }, 400);
     }
   }
 
@@ -235,6 +237,7 @@ window.Templates.listenAndFind = function (game) {
   els.again.addEventListener("click", startRound);
   els.learn.addEventListener("click", () => show("start"));
   els.listen.addEventListener("click", () => {
+    if (state.busy) return;
     sayWord();
     resetIdle();
   });

@@ -1,0 +1,29 @@
+/* A pale ruled-paper backdrop with the same cards and controls as the other games. */
+:root {
+  --bg-top: #fff9e8;
+  --bg-bottom: #f6eedc;
+  --ink: #253858;
+  --card: #fffdf7;
+  --card-light: #fff;
+  --ghost: #b9cddc;
+  --accent: #236cab;
+  --accent-shadow: #184b79;
+  --go: #25864c;
+  --go-shadow: #185f35;
+}
+
+body {
+  background:
+    repeating-linear-gradient(transparent 0 31px, #c4d7e480 31px 32px),
+    linear-gradient(var(--bg-top), var(--bg-bottom));
+}
+
+.end-stars {
+  font-size: clamp(20px, 4.3vmin, 40px);
+  letter-spacing: 2px;
+}
+
+#play {
+  width: clamp(88px, 14vmin, 130px);
+  height: clamp(88px, 14vmin, 130px);
+}

@@ -39,13 +39,14 @@ Link a written word to its meaning: read (or hear) a word and connect it to the 
 | `perBoard` | 5 | Pairs per board. Boards of 4–6 pairs fit a tablet screen; more make the lines hard to follow. |
 | `firstIdleMs` | 5000 | Pause before a word is said again, first board |
 | `idleMs` | 9000 | Pause before a word is said again, afterwards |
-| `nextBoardMs` | 2600 | Wait after a finished board |
+| `nextBoardMs` | 2600 | Minimum wait after a finished board. The next board also waits for speech to finish. |
 | `dragThreshold` | 12 | Pixels a finger must move before it counts as a drag |
 
 ## Games
 
 - [Count and Match](../../count-and-match/) (reference game): one … ten.
 - [Shape Match](../../shape-match/): circle, triangle, square, rectangle, oval, diamond, star, heart (2 boards of 4, one big shape per card).
+- [Classroom Match](../../classroom-match/): 12 classroom objects, on three boards of four.
 
 ## Ideas
 

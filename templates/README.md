@@ -14,10 +14,10 @@ So a new game is made by picking a template and giving it new content: "Listen a
 
 | Template | Goal | The child… | Games |
 | --- | --- | --- | --- |
-| [Listen and Find](listen-and-find/) | Recognise spoken words | hears a word and taps the right picture | [Halloween](../halloween-words/), [Shapes](../shapes/) |
-| [Spell the Word](spell-the-word/) | Learn how words are written | hears a word and builds it from letter tiles | [Number Words](../number-words/) |
-| [Hidden Cards](hidden-cards/) | Recognise spoken words, and remember | hears a word and finds its card among face-down cards | [Halloween Memory](../halloween-memory/), [Shape Memory](../shape-memory/) |
-| [Connect the Pairs](connect-the-pairs/) | Link a written word to its meaning | draws a line from each word to its picture | [Count and Match](../count-and-match/), [Shape Match](../shape-match/) |
+| [Listen and Find](listen-and-find/) | Recognise spoken words | hears a word and taps the right picture | [Halloween](../halloween-words/), [Shapes](../shapes/), [Classroom Words](../classroom-words/) |
+| [Spell the Word](spell-the-word/) | Learn how words are written | hears a word and builds it from letter tiles | [Number Words](../number-words/), [Classroom Spelling](../classroom-spelling/) |
+| [Hidden Cards](hidden-cards/) | Recognise spoken words, and remember | hears a word and finds its card among face-down cards | [Halloween Memory](../halloween-memory/), [Shape Memory](../shape-memory/), [Classroom Memory](../classroom-memory/) |
+| [Connect the Pairs](connect-the-pairs/) | Link a written word to its meaning | draws a line from each word to its picture | [Count and Match](../count-and-match/), [Shape Match](../shape-match/), [Classroom Match](../classroom-match/) |
 | [Ask and Answer](ask-and-answer/) | Ask and answer questions with a sentence | hears a question about a picture and answers "It's a red circle" with word tiles, or out loud | [What Shape Is It?](../what-shape/), [(speak)](../what-shape-voice/) |
 | [Repeat After Me](repeat-after-me/) | Say words and sentences out loud | hears a line about a picture ("A red circle.") and says it into the microphone | [Say the Shapes](../say-the-shapes/) |
 

@@ -364,16 +364,16 @@ window.Templates.connectThePairs = function (game) {
   function boardDone() {
     state.busy = true;
     clearTimeout(state.idleTimer);
-    later(() => {
+    later(() => Kit.afterSpeech(() => {
       Kit.sfx.success();
       Kit.speak(Kit.pick(Kit.PRAISE));
       Kit.celebrate(16, game.confetti);
-    }, 700);
-    later(() => {
-      state.boardIndex++;
-      if (state.boardIndex >= state.boards.length) endRound();
-      else buildBoard();
-    }, NEXT_BOARD_MS);
+      later(() => Kit.afterSpeech(() => {
+        state.boardIndex++;
+        if (state.boardIndex >= state.boards.length) endRound();
+        else buildBoard();
+      }, 0), Math.max(0, NEXT_BOARD_MS - 700));
+    }, 0), 700);
   }
 
   function endRound() {

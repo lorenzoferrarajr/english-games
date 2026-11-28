@@ -13,7 +13,8 @@
 //     firstIdleMs: 3500, idleMs: 7000, nextWordMs: 2600, // optional settings
 //   });
 //
-// Words are lowercase a–z only. The page provides the top bar (#progress, #mute), an empty
+// Words use lowercase a–z, with optional spaces or hyphens between parts.
+// The page provides the top bar (#progress, #mute), an empty
 // <main> and #celebrate. Uses ../../shared/kit.js (window.Kit).
 window.Templates = window.Templates || {};
 
@@ -83,6 +84,7 @@ window.Templates.spellTheWord = function (game) {
     round: [], // the words for this round
     index: 0, // which word of the round we are on
     filled: 0, // letters placed so far
+    letterSlots: [],
     busy: false, // true while celebrating a finished word
     timers: [],
     idleTimer: 0,
@@ -151,19 +153,26 @@ window.Templates.spellTheWord = function (game) {
     els.numeral.style.setProperty("--c", item.color);
     els.objects.innerHTML = game.clue ? game.clue(item) : "";
 
-    // One empty box per letter: the child spells the word from memory
+    // One empty box per letter, with spaces and hyphens already in place.
     els.slots.innerHTML = "";
     els.slots.classList.remove("done");
+    state.letterSlots = [];
     item.word.split("").forEach((letter) => {
       const slot = document.createElement("span");
-      slot.className = "slot";
-      slot.dataset.letter = letter;
+      if (letter === " " || letter === "-") {
+        slot.className = "slot-separator";
+        slot.textContent = letter;
+      } else {
+        slot.className = "slot";
+        slot.dataset.letter = letter;
+        state.letterSlots.push(slot);
+      }
       els.slots.appendChild(slot);
     });
 
     // Letter tiles to tap
     els.tiles.innerHTML = "";
-    scramble(item.word).forEach((letter) => {
+    scramble(item.word.replace(/[ -]/g, "")).forEach((letter) => {
       const tile = document.createElement("button");
       tile.type = "button";
       tile.className = "tile";
@@ -193,7 +202,7 @@ window.Templates.spellTheWord = function (game) {
   }
 
   function markNextSlot() {
-    Array.from(els.slots.children).forEach((slot, i) => {
+    state.letterSlots.forEach((slot, i) => {
       slot.classList.toggle("next", i === state.filled);
     });
   }
@@ -212,18 +221,17 @@ window.Templates.spellTheWord = function (game) {
   function onTile(tile) {
     if (state.busy || tile.classList.contains("used")) return;
     resetIdle();
-    const item = current();
+    const slot = state.letterSlots[state.filled];
 
-    if (tile.dataset.letter === item.word[state.filled]) {
+    if (tile.dataset.letter === slot.dataset.letter) {
       tile.classList.add("used");
       tile.disabled = true;
-      const slot = els.slots.children[state.filled];
       slot.textContent = slot.dataset.letter;
       slot.classList.add("filled");
       Kit.replayClass(slot, "bounce");
       state.filled++;
       markNextSlot();
-      if (state.filled === item.word.length) wordDone();
+      if (state.filled === state.letterSlots.length) wordDone();
       else Kit.sfx.pop();
     } else {
       Kit.sfx.oops();
@@ -240,11 +248,11 @@ window.Templates.spellTheWord = function (game) {
     Kit.celebrate(14, game.confetti);
     Kit.renderProgress(els.progress, state.round.length, state.index + 1);
 
-    later(() => {
+    later(() => Kit.afterSpeech(() => {
       state.index++;
       if (state.index >= state.round.length) endRound();
       else nextWord();
-    }, NEXT_WORD_MS);
+    }, 0), NEXT_WORD_MS);
   }
 
   function endRound() {
@@ -263,6 +271,7 @@ window.Templates.spellTheWord = function (game) {
   els.again.addEventListener("click", startRound);
   els.learn.addEventListener("click", () => show("start"));
   els.numeral.addEventListener("click", () => {
+    if (state.busy) return;
     sayWord();
     resetIdle();
   });

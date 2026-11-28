@@ -27,7 +27,7 @@ Recognise spoken words and remember where things are: the words are first seen a
 | Field | | What it is |
 | --- | --- | --- |
 | `title` | required | Heading shown before playing (HTML) |
-| `words` | required | `[{ word, picture }]`: 6–10 words (Halloween uses 8; more cards make it much harder), each with a picture different enough to remember. `picture` is an SVG drawing or an emoji, recognisable at card size. |
+| `words` | required | `[{ word, picture }]`: 6–12 words, each with a picture different enough to remember. For larger sets, use fewer swaps and check that three rows fit on a tablet. `picture` is an SVG drawing or an emoji, recognisable at card size. |
 | `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in Listen and Find. Defaults: 🏆, "Well done!", "Well done! You did it!", stars. |
 
 The card back uses the theme's `--accent` colour; the cards are laid out 4 per row.
@@ -37,6 +37,7 @@ The card back uses the theme's `--accent` colour; the cards are laid out 4 per r
 | Setting | Default | |
 | --- | --- | --- |
 | `swaps` | 3 | Pairs of cards that swap places after flipping. The main difficulty setting: 0 is a pure memory game, more swaps make the child follow the cards with their eyes. |
+| `distinctSwaps` | false | Use each card in at most one swap. Caps the number of swaps at the number of complete pairs on the board. |
 | `showWrongMs` | 1500 | Time a wrong card stays face up |
 | `idleMs` | 8000 | Pause before the word is said again |
 | `nextMs` | 1600 | Shortest wait after a right card (it also always waits for the praise to finish) |
@@ -45,6 +46,7 @@ The card back uses the theme's `--accent` colour; the cards are laid out 4 per r
 
 - [Halloween Memory](../../halloween-memory/) (reference game), invented by Flora, 6 years old, from Italy: ghost, bat, pumpkin, witch, cat, skeleton, monster, spider.
 - [Shape Memory](../../shape-memory/): circle, triangle, square, rectangle, oval, diamond, star, heart.
+- [Classroom Memory](../../classroom-memory/): 12 classroom objects, with eight cards swapping in four distinct pairs.
 
 ## Ideas
 

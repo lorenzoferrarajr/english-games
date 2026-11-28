@@ -1,0 +1,25 @@
+.mems {
+  --size: clamp(64px, min(20vw, 17.5dvh), 166px);
+  gap: clamp(8px, 1.6vmin, 16px);
+}
+
+.mem {
+  height: calc(var(--size) * 0.95);
+}
+
+.mem-front svg {
+  width: min(85%, 11dvh);
+}
+
+.mem-word {
+  font-size: clamp(12px, 2.5vmin, 23px);
+}
+
+.mem-back {
+  background: repeating-linear-gradient(#1f5385 0 17px, #286196 17px 18px);
+}
+
+.mem-q {
+  color: #ffde70;
+  text-shadow: 0 3px 0 #253858;
+}

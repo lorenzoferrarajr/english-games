@@ -1,0 +1,30 @@
+.chars,
+.chars.learn {
+  --size: clamp(64px, min(20vw, 17.5dvh), 164px);
+  --gap: clamp(8px, 1.6vmin, 16px);
+  gap: var(--gap);
+  max-width: calc(var(--size) * 4 + var(--gap) * 3 + 1px);
+}
+
+.char {
+  justify-content: center;
+}
+
+.char svg {
+  width: min(100%, 13dvh);
+}
+
+.learn .char svg {
+  width: min(100%, 11dvh);
+}
+
+.learn .char {
+  padding-block: 5px;
+}
+
+.char-word {
+  display: grid;
+  min-height: 2.2em;
+  place-items: center;
+  font-size: clamp(12px, 2.5vmin, 23px);
+}

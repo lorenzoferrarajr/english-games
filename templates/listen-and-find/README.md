@@ -26,7 +26,7 @@ Recognise new words when they are spoken: hear a word, find its picture.
 | Field | | What it is |
 | --- | --- | --- |
 | `title` | required | Heading of the learn screen (HTML), e.g. `"Halloween!"` |
-| `words` | required | `[{ word, picture }]`: 6–10 concrete nouns, lowercase, easy to picture and clearly different from each other when spoken (avoid near-homophones like "bat" and "bag" in the same set). `picture` is an SVG drawing or an emoji, recognisable without the word. |
+| `words` | required | `[{ word, picture }]`: 6–12 concrete nouns, lowercase, easy to picture and clearly different from each other when spoken (avoid near-homophones like "bat" and "bag" in the same set). Sets of 11–12 may need smaller cards to fit three rows. `picture` is an SVG drawing or an emoji, recognisable without the word. |
 | `backButton` | optional | `{ picture, label }`: the end screen button back to the learn screen (picture: SVG or text; label: for screen readers). Default: the first word's picture. |
 | `endPicture` | optional | SVG or emoji on the end screen. Default 🏆. |
 | `endTitle` | optional | Heading of the end screen. Default "Well done!". |
@@ -44,12 +44,13 @@ Optional fields, with their defaults:
 | `timesEach` | 2 | Times each word is asked (8 words → 16 questions). Keep a round between about 10 and 20 questions. |
 | `firstIdleMs` | 5000 | Pause before the word is said again, first question |
 | `idleMs` | 7000 | Pause before the word is said again, afterwards |
-| `nextMs` | 2200 | Wait after a right answer |
+| `nextMs` | 2200 | Minimum wait after a right answer. The next question also waits for speech to finish. |
 
 ## Games
 
 - [Halloween](../../halloween-words/) (reference game): ghost, bat, pumpkin, witch, cat, skeleton, monster, spider.
 - [Shapes](../../shapes/): circle, triangle, square, rectangle, oval, diamond, star, heart.
+- [Classroom Words](../../classroom-words/): 12 classroom objects, each asked once per round.
 
 ## Ideas
 

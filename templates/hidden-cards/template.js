@@ -12,7 +12,7 @@
 //     endTitle: "Happy Halloween!",                 // optional, default "Well done!"
 //     endSpeech: ["Well done!", "Happy Halloween!"], // optional
 //     confetti: ["🎃", "🦇"],                        // optional, default stars
-//     swaps: 3, showWrongMs: 1500, nextMs: 1600, idleMs: 8000, // optional settings
+//     swaps: 3, distinctSwaps: false, showWrongMs: 1500, nextMs: 1600, idleMs: 8000,
 //   });
 //
 // The page provides the top bar (#progress, #mute), an empty <main> and #celebrate.
@@ -171,6 +171,13 @@ window.Templates.hiddenCards = function (game) {
 
   function randomPairs(cards, count) {
     const pairs = [];
+    if (game.distinctSwaps) {
+      const order = Kit.shuffle(cards);
+      for (let i = 0; i < count && i * 2 + 1 < order.length; i++) {
+        pairs.push(order.slice(i * 2, i * 2 + 2));
+      }
+      return pairs;
+    }
     for (let i = 0; i < count; i++) {
       const [a, b] = Kit.shuffle(cards);
       pairs.push([a, b]);
@@ -194,12 +201,13 @@ window.Templates.hiddenCards = function (game) {
     const flipped = cards.length * 70 + FLIP_MS + 200;
 
     // 2. shuffle a bit: a few swaps, one after another
-    randomPairs(cards, SWAPS).forEach(([a, b], i) => {
+    const pairs = randomPairs(cards, SWAPS);
+    pairs.forEach(([a, b], i) => {
       later(() => swapCards(a, b), flipped + i * SWAP_MS);
     });
 
     // 3. ask the first word
-    later(ask, flipped + SWAPS * SWAP_MS + 300);
+    later(ask, flipped + pairs.length * SWAP_MS + 300);
   }
 
   // Start a turn: ask for a card not found yet, different from the last one asked

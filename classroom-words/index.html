@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <title>Classroom Words</title>
+  <script src="../shared/settings.js"></script>
+  <link rel="stylesheet" href="../shared/base.css">
+  <link rel="stylesheet" href="../shared/classroom/theme.css">
+  <link rel="stylesheet" href="../templates/listen-and-find/template.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body data-screen="start">
+  <header class="topbar">
+    <a class="icon-btn" href="../index.html" aria-label="All games">🏠</a>
+    <div id="progress" class="progress" aria-hidden="true"></div>
+    <button id="mute" class="icon-btn" type="button" aria-label="Mute" aria-pressed="false">🔊</button>
+  </header>
+
+  <template id="game-info">
+    <h2>Classroom Words</h2>
+    <p>Recognise 12 classroom objects in spoken British English.</p>
+    <h3>How to play</h3>
+    <ol>
+      <li>Tap the pictures to hear their names.</li>
+      <li>Press ▶, listen to the word and tap its picture. Use 🔊 to hear the word again.</li>
+      <li>A wrong picture wobbles. You can try again. The pictures change places after each correct answer.</li>
+      <li>Each of the 12 words comes up once per round.</li>
+    </ol>
+  </template>
+
+  <main></main>
+  <div id="celebrate" class="celebrate" aria-hidden="true"></div>
+
+  <script src="../shared/kit.js"></script>
+  <script src="../templates/listen-and-find/template.js"></script>
+  <script src="../shared/classroom/objects.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

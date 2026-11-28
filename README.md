@@ -14,6 +14,10 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 | [Count and Match](count-and-match/) | Number words: connect each word to a card with that many things |
 | [Halloween](halloween-words/) | Eight Halloween words: listen and tap the right picture |
 | [Halloween Memory](halloween-memory/) | The same words, as a listening and memory game. Invented by Flora, 6 years old, from Italy |
+| [Classroom Words](classroom-words/) | Twelve classroom words: listen and tap the matching picture |
+| [Classroom Memory](classroom-memory/) | Listen and find the hidden classroom pictures |
+| [Classroom Match](classroom-match/) | Connect each classroom word to its picture |
+| [Classroom Spelling](classroom-spelling/) | Build each classroom word from letter tiles |
 | [Shapes](shapes/) | Eight shapes (circle, triangle, square, rectangle, oval, diamond, star, heart): listen and tap the right shape |
 | [Shape Match](shape-match/) | How the shape names are written: connect each name to its shape |
 | [Shape Memory](shape-memory/) | The same shapes, as a listening and memory game |
