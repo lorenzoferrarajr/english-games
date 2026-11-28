@@ -28,12 +28,28 @@
     }
     html[data-letter-case="lower"] body { text-transform: lowercase; }
     h1 { margin: 0 0 32px; font-size: clamp(36px, 7vmin, 64px); }
+    .game-groups {
+      display: grid;
+      gap: clamp(32px, 5vmin, 56px);
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+    .game-group h2 {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 0 0 16px;
+      font-size: clamp(22px, 3.5vmin, 34px);
+    }
+    .game-group h2::after {
+      content: "";
+      flex: 1;
+      border-bottom: 2px solid rgba(59, 58, 92, 0.18);
+    }
     .games {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
       gap: 24px;
-      max-width: 1000px;
-      margin: 0 auto;
     }
     .game {
       display: flex;
@@ -51,7 +67,7 @@
     .game:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1); }
     .icon { font-size: 80px; line-height: 1; }
     .name { font-size: 30px; font-weight: bold; }
-    .what { font-size: 20px; opacity: 0.7; }
+    .what { font-size: 20px; opacity: 0.74; }
 
     /* ---------- Settings: ⚙️ button and panel ---------- */
     h1 { padding: 0 80px; } /* keep the title clear of the ⚙️ button */
@@ -199,77 +215,97 @@
 <body>
   <button id="open-settings" class="settings-btn" type="button" aria-label="Settings" aria-haspopup="dialog">⚙️</button>
   <h1>English Games</h1>
-  <nav class="games">
-    <a class="game" href="number-words/index.html">
-      <span class="icon" aria-hidden="true">🔢</span>
-      <span class="name">Number Words</span>
-      <span class="what">1 2 3 → one two three</span>
-    </a>
-    <a class="game" href="count-and-match/index.html">
-      <span class="icon" aria-hidden="true">🍎</span>
-      <span class="name">Count and Match</span>
-      <span class="what">three ↔ 🍎🍎🍎</span>
-    </a>
-    <a class="game" href="halloween-words/index.html">
-      <span class="icon" aria-hidden="true">🎃</span>
-      <span class="name">Halloween</span>
-      <span class="what">ghost, bat, witch…</span>
-    </a>
-    <a class="game" href="halloween-memory/index.html">
-      <span class="icon" aria-hidden="true">🦇</span>
-      <span class="name">Halloween Memory</span>
-      <span class="what">find the hidden cards</span>
-    </a>
-    <a class="game" href="classroom-words/index.html">
-      <span class="icon" aria-hidden="true">📏</span>
-      <span class="name">Classroom Words</span>
-      <span class="what">listen and find the picture</span>
-    </a>
-    <a class="game" href="classroom-memory/index.html">
-      <span class="icon" aria-hidden="true">🎒</span>
-      <span class="name">Classroom Memory</span>
-      <span class="what">find the hidden classroom cards</span>
-    </a>
-    <a class="game" href="classroom-match/index.html">
-      <span class="icon" aria-hidden="true">📘</span>
-      <span class="name">Classroom Match</span>
-      <span class="what">connect words to pictures</span>
-    </a>
-    <a class="game" href="classroom-spelling/index.html">
-      <span class="icon" aria-hidden="true">✏️</span>
-      <span class="name">Classroom Spelling</span>
-      <span class="what">build words with letter tiles</span>
-    </a>
-    <a class="game" href="shapes/index.html">
-      <span class="icon" aria-hidden="true">🟡</span>
-      <span class="name">Shapes</span>
-      <span class="what">circle, square, star…</span>
-    </a>
-    <a class="game" href="shape-match/index.html">
-      <span class="icon" aria-hidden="true">🔷</span>
-      <span class="name">Shape Match</span>
-      <span class="what">star ↔ ⭐</span>
-    </a>
-    <a class="game" href="shape-memory/index.html">
-      <span class="icon" aria-hidden="true">❤️</span>
-      <span class="name">Shape Memory</span>
-      <span class="what">find the hidden shapes</span>
-    </a>
-    <a class="game" href="what-shape/index.html">
-      <span class="icon" aria-hidden="true">🦉</span>
-      <span class="name">What Shape Is It?</span>
-      <span class="what">it's a red circle</span>
-    </a>
-    <a class="game" href="what-shape-voice/index.html">
-      <span class="icon" aria-hidden="true">🎤</span>
-      <span class="name">What Shape Is It? (speak)</span>
-      <span class="what">say: it's a red circle</span>
-    </a>
-    <a class="game" href="say-the-shapes/index.html">
-      <span class="icon" aria-hidden="true">🦜</span>
-      <span class="name">Say the Shapes</span>
-      <span class="what">repeat after me</span>
-    </a>
+  <nav class="game-groups" aria-label="Games by topic">
+    <section class="game-group" aria-labelledby="numbers-heading">
+      <h2 id="numbers-heading">Numbers</h2>
+      <div class="games">
+        <a class="game" href="number-words/index.html">
+          <span class="icon" aria-hidden="true">🔢</span>
+          <span class="name">Number Words</span>
+          <span class="what">1 2 3 → one two three</span>
+        </a>
+        <a class="game" href="count-and-match/index.html">
+          <span class="icon" aria-hidden="true">🍎</span>
+          <span class="name">Count and Match</span>
+          <span class="what">three ↔ 🍎🍎🍎</span>
+        </a>
+      </div>
+    </section>
+    <section class="game-group" aria-labelledby="classroom-heading">
+      <h2 id="classroom-heading">Classroom</h2>
+      <div class="games">
+        <a class="game" href="classroom-words/index.html">
+          <span class="icon" aria-hidden="true">📏</span>
+          <span class="name">Classroom Words</span>
+          <span class="what">listen and find the picture</span>
+        </a>
+        <a class="game" href="classroom-memory/index.html">
+          <span class="icon" aria-hidden="true">🎒</span>
+          <span class="name">Classroom Memory</span>
+          <span class="what">find the hidden classroom cards</span>
+        </a>
+        <a class="game" href="classroom-match/index.html">
+          <span class="icon" aria-hidden="true">📘</span>
+          <span class="name">Classroom Match</span>
+          <span class="what">connect words to pictures</span>
+        </a>
+        <a class="game" href="classroom-spelling/index.html">
+          <span class="icon" aria-hidden="true">✏️</span>
+          <span class="name">Classroom Spelling</span>
+          <span class="what">build words with letter tiles</span>
+        </a>
+      </div>
+    </section>
+    <section class="game-group" aria-labelledby="shapes-heading">
+      <h2 id="shapes-heading">Shapes</h2>
+      <div class="games">
+        <a class="game" href="shapes/index.html">
+          <span class="icon" aria-hidden="true">🟡</span>
+          <span class="name">Shapes</span>
+          <span class="what">circle, square, star…</span>
+        </a>
+        <a class="game" href="shape-match/index.html">
+          <span class="icon" aria-hidden="true">🔷</span>
+          <span class="name">Shape Match</span>
+          <span class="what">star ↔ ⭐</span>
+        </a>
+        <a class="game" href="shape-memory/index.html">
+          <span class="icon" aria-hidden="true">❤️</span>
+          <span class="name">Shape Memory</span>
+          <span class="what">find the hidden shapes</span>
+        </a>
+        <a class="game" href="what-shape/index.html">
+          <span class="icon" aria-hidden="true">🦉</span>
+          <span class="name">What Shape Is It?</span>
+          <span class="what">it's a red circle</span>
+        </a>
+        <a class="game" href="what-shape-voice/index.html">
+          <span class="icon" aria-hidden="true">🎤</span>
+          <span class="name">What Shape Is It? (speak)</span>
+          <span class="what">say: it's a red circle</span>
+        </a>
+        <a class="game" href="say-the-shapes/index.html">
+          <span class="icon" aria-hidden="true">🦜</span>
+          <span class="name">Say the Shapes</span>
+          <span class="what">repeat after me</span>
+        </a>
+      </div>
+    </section>
+    <section class="game-group" aria-labelledby="halloween-heading">
+      <h2 id="halloween-heading">Halloween</h2>
+      <div class="games">
+        <a class="game" href="halloween-words/index.html">
+          <span class="icon" aria-hidden="true">🎃</span>
+          <span class="name">Halloween</span>
+          <span class="what">ghost, bat, witch…</span>
+        </a>
+        <a class="game" href="halloween-memory/index.html">
+          <span class="icon" aria-hidden="true">🦇</span>
+          <span class="name">Halloween Memory</span>
+          <span class="what">find the hidden cards</span>
+        </a>
+      </div>
+    </section>
   </nav>
 
   <!-- Settings for all games (saved in this browser) -->

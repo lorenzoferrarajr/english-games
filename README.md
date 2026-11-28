@@ -25,7 +25,7 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 | [What Shape Is It? (speak)](what-shape-voice/) | The same, answered out loud with speech recognition (experimental) |
 | [Say the Shapes](say-the-shapes/) | Saying shapes and colours out loud, copying the parrot: "Circle." – "A red circle." – "It's a red circle." (experimental, speech recognition) |
 
-Open `index.html` to see them all. In each game, the ℹ️ button shows the rules.
+Open `index.html` to see the games grouped by topic. To change the group order, move the corresponding `section.game-group` blocks in that file. Move a game card within or between sections to change where the game appears. In each game, the ℹ️ button shows the rules.
 
 Each game is made from a **game template**: a kind of game (its goal, rules, gameplay and code) that can be reused with other words and pictures. A game itself is only its content. See [templates/](templates/).
 
