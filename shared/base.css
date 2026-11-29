@@ -219,6 +219,11 @@ main {
   --cup-dark: #9a442b;
 }
 
+.round-cup[data-award="single"] {
+  --cup-light: #b8e4ff;
+  --cup-dark: #3673ad;
+}
+
 .cup-art {
   position: relative;
   width: 1.35em;

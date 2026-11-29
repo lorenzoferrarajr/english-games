@@ -14,6 +14,7 @@ window.Settings = (function () {
   const CASE_KEY = "english-games.letter-case";
   const VOICE_KEY = "english-games.voice"; // name of the chosen voice; "" = Default
   const SPEED_KEY = "english-games.speed";
+  const CUP_REWARD_KEY = "english-games.cup-reward";
 
   // Speech rates for the three speed choices ("normal" is the original 0.8)
   const SPEEDS = { slow: 0.6, normal: 0.8, fast: 1.0 };
@@ -120,6 +121,15 @@ window.Settings = (function () {
     return SPEEDS[speed || getSpeed()] || SPEEDS.normal;
   }
 
+  // ---------- Cup reward ----------
+  function getCupReward() {
+    return read(CUP_REWARD_KEY) === "single" ? "single" : "three";
+  }
+
+  function setCupReward(value) {
+    write(CUP_REWARD_KEY, value === "single" ? "single" : "three");
+  }
+
   applyLetterCase();
   // Pages restored with the browser's Back button skip loading; re-read the setting.
   window.addEventListener("pageshow", applyLetterCase);
@@ -134,6 +144,8 @@ window.Settings = (function () {
     getSpeed,
     setSpeed,
     getRate,
+    getCupReward,
+    setCupReward,
     SPEEDS,
   };
 })();

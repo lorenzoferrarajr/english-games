@@ -349,7 +349,7 @@ window.Kit = (function () {
     body.className = "info-body";
     body.appendChild(tpl.content.cloneNode(true));
     const cupRules = document.createElement("p");
-    cupRules.textContent = "Every completed round earns a cup. Gold is for zero mistakes, silver for one or two, and bronze for three or more.";
+    cupRules.textContent = "Choose rewards in Settings on the games list. Single cup gives the same cup for every completed round. With three cups, gold is for zero mistakes, silver for one or two, and bronze for three or more.";
     body.appendChild(cupRules);
     dialog.append(close, body);
     document.body.appendChild(dialog);
@@ -418,16 +418,20 @@ window.Kit = (function () {
   }
 
   function finishRound(total, { endSpeech = ["Well done! You did it!"], confetti } = {}) {
-    let award = "bronze";
-    if (mistakes === 0) award = "gold";
-    else if (mistakes <= 2) award = "silver";
+    const single = window.Settings?.getCupReward() === "single";
+    let award = "single";
+    if (!single) {
+      if (mistakes === 0) award = "gold";
+      else if (mistakes <= 2) award = "silver";
+      else award = "bronze";
+    }
     const result = document.getElementById("round-cup");
-    const label = award + " cup";
+    const label = single ? "completion cup" : award + " cup";
     result.dataset.award = award;
     result.querySelector(".cup-label").textContent = label;
     document.getElementById("end-stars").textContent = "⭐".repeat(total);
     sfx.fanfare();
-    speak(...endSpeech, label + "!");
+    speak(...endSpeech, single ? "You earned a cup!" : label + "!");
     celebrate(28, confetti);
   }
 

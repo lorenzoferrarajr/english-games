@@ -56,7 +56,7 @@ These come from [AGENTS.md](../AGENTS.md) and are not repeated in each template:
 - **Right answer:** a happy sound and one more progress dot. Praise ("Well done!", "Great job!", …) and a small celebration for each finished question or board.
 - **Wrong answer:** a gentle "oops" sound and a wobble. Nothing is lost; the child tries again.
 - **No hints:** the game never shows or says the right answer (no glowing tiles or pictures).
-- Every completed round earns a cup. Gold takes zero mistakes, silver takes one or two, and bronze is awarded after three or more. Only incorrect answers count. Empty recordings and speech recognition errors are free retries.
+- Every completed round earns a cup. The homepage reward setting selects a completion cup or three levels. Gold takes zero mistakes, silver takes one or two, and bronze is awarded after three or more. Only incorrect answers count. Empty recordings and speech recognition errors are free retries.
 - A round takes 1–3 minutes, asks every word of the set, in a new random order each time, and ends with a celebration screen and a "Play again" button.
 
 ## A template's README

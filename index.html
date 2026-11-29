@@ -398,6 +398,13 @@
         <button type="button" class="follow-case" data-speed="fast">🐇 fast</button>
       </div>
     </div>
+    <div class="setting">
+      <span id="cup-reward-label" class="setting-label">Rewards</span>
+      <div class="choice" role="group" aria-labelledby="cup-reward-label">
+        <button type="button" class="follow-case" data-cup-reward="single">Single cup</button>
+        <button type="button" class="follow-case" data-cup-reward="three">Three cups</button>
+      </div>
+    </div>
     <div class="setting setting-voice">
       <span id="voice-label" class="setting-label">Voice</span>
       <div id="voices" class="voices" role="group" aria-labelledby="voice-label"></div>
@@ -412,6 +419,7 @@
       const SAMPLE = "one, two, three, ghost";
       const caseButtons = document.querySelectorAll(".choice button[data-case]");
       const speedButtons = document.querySelectorAll(".choice button[data-speed]");
+      const cupRewardButtons = document.querySelectorAll(".choice button[data-cup-reward]");
       const voiceList = document.getElementById("voices");
       const voiceNote = document.getElementById("voice-note");
 
@@ -433,6 +441,16 @@
       speedButtons.forEach((b) => b.addEventListener("click", () => {
         Settings.setSpeed(b.dataset.speed);
         renderSpeed();
+      }));
+
+      // ---------- Cup reward ----------
+      function renderCupReward() {
+        const current = Settings.getCupReward();
+        cupRewardButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cupReward === current)));
+      }
+      cupRewardButtons.forEach((b) => b.addEventListener("click", () => {
+        Settings.setCupReward(b.dataset.cupReward);
+        renderCupReward();
       }));
 
       // ---------- Voice ----------
@@ -508,6 +526,7 @@
       function renderAll() {
         renderCase();
         renderSpeed();
+        renderCupReward();
         renderVoices();
       }
       window.addEventListener("pageshow", renderAll);

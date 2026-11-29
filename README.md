@@ -29,7 +29,7 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 
 Open `index.html` to see the games grouped by topic. To change the group order, move the corresponding `section.game-group` blocks in that file. Move a game card within or between sections to change where the game appears. In each game, the ℹ️ button shows the rules.
 
-Every completed round earns a cup. Gold means zero mistakes, silver means one or two, and bronze means three or more. Children can always retry and finish the round. Starting a new round resets the mistake count.
+Every completed round earns a cup. Children can always retry and finish the round. Starting a new round resets the mistake count.
 
 Each game is made from a **game template**: a kind of game (its goal, rules, gameplay and code) that can be reused with other words and pictures. A game itself is only its content. See [templates/](templates/).
 
@@ -37,6 +37,7 @@ The **⚙️** button on the games page opens **Settings**. They apply to every 
 
 - **Letters:** UPPERCASE (ABC) or lowercase (abc).
 - **Speed:** slow, normal or fast speech.
+- **Rewards:** Single cup gives the same completion cup for every round. Three cups is the default and awards gold for zero mistakes, silver for one or two, and bronze for three or more.
 - **Voice:** any British English voice the device has, or *Default*. Tap ▶ next to a voice to hear a sample. If a saved voice isn't available (another tablet, a system update), the games use Default.
 
 The **ℹ️** button on the games page opens **Accessibility help**, with steps for adding a UK English voice and allowing the microphone for the two speaking games on iOS, iPadOS, macOS and Android.
