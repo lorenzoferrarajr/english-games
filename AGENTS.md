@@ -83,10 +83,11 @@ A **game template** (in `templates/<name>/`, see `templates/README.md`) is a kin
 - For drag-and-drop, implement it with pointer events (and `setPointerCapture`), not the HTML5 drag-and-drop API, which doesn't work on touch devices.
 - Include `<meta name="viewport" content="width=device-width, initial-scale=1">`.
 - Stop accidental zooming, scrolling and selection on the play area with CSS:
-  - `touch-action: manipulation;` on the page (no double-tap zoom), `touch-action: none;` on draggable elements
+  - `touch-action: none;` on the game board and top bar to block browser zoom and panning. Scrollable information panels use `touch-action: pan-y;`.
   - `user-select: none; -webkit-user-select: none;` and `-webkit-touch-callout: none;` on game elements
   - `-webkit-tap-highlight-color: transparent;` (and provide your own pressed state instead)
   - `overscroll-behavior: none;` so swipes don't trigger pull-to-refresh
+- `Kit` also blocks browser gestures delivered as wheel or Safari gesture events on game pages. The information panel keeps native scrolling.
 - Use `100dvh` (with a `100vh` fallback) for full-screen layouts so browser toolbars don't cut off the bottom, and respect `env(safe-area-inset-*)` paddings.
 - Give every button a visible pressed state (e.g. `:active` scale/colour change) so children see that their tap registered.
 

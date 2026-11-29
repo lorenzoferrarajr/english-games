@@ -456,6 +456,17 @@ window.Kit = (function () {
     }
   }
 
+  // Trackpad swipes and pinches can arrive as wheel or Safari gesture events.
+  // Only game pages lock them. Information panels keep their native scrolling.
+  if (document.body.hasAttribute("data-screen")) {
+    const preventGameGesture = (event) => {
+      if (!infoOpen) event.preventDefault();
+    };
+    ["wheel", "gesturestart", "gesturechange"].forEach((type) => {
+      document.addEventListener(type, preventGameGesture, { passive: false });
+    });
+  }
+
   setupInfo(); // kit.js is loaded at the end of <body>, so the page is ready
 
   return {
