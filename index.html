@@ -42,6 +42,23 @@
       max-width: 1000px;
       margin: 0 auto;
     }
+    .game-group {
+      position: relative;
+      isolation: isolate;
+    }
+    /* Add breathing room around the group without narrowing its game grid. */
+    .game-group::before {
+      content: "";
+      position: absolute;
+      z-index: -1;
+      inset: -12px -12px -14px;
+      border-radius: 28px;
+      background: var(--group-bg, #fff4e3);
+    }
+    .group-numbers { --group-bg: #e5f2ff; }
+    .group-classroom { --group-bg: #fff3d4; }
+    .group-shapes { --group-bg: #e4f5eb; }
+    .group-halloween { --group-bg: #efe3fa; }
     .game-group h2 {
       display: flex;
       align-items: center;
@@ -349,7 +366,7 @@
     </div>
   </header>
   <nav class="game-groups" aria-label="Games by topic">
-    <section class="game-group" aria-labelledby="numbers-heading">
+    <section class="game-group group-numbers" aria-labelledby="numbers-heading">
       <h2 id="numbers-heading">
         <span class="topic-icon topic-numbers" aria-hidden="true">1 2 3</span>
         Numbers
@@ -372,7 +389,7 @@
         </a>
       </div>
     </section>
-    <section class="game-group" aria-labelledby="classroom-heading">
+    <section class="game-group group-classroom" aria-labelledby="classroom-heading">
       <h2 id="classroom-heading">
         <span class="topic-icon topic-classroom" aria-hidden="true">🎒</span>
         Classroom
@@ -405,7 +422,7 @@
         </a>
       </div>
     </section>
-    <section class="game-group" aria-labelledby="shapes-heading">
+    <section class="game-group group-shapes" aria-labelledby="shapes-heading">
       <h2 id="shapes-heading">
         <span class="topic-icon topic-shapes" aria-hidden="true"><span class="topic-circle"></span><span class="topic-triangle"></span><span class="topic-square"></span></span>
         Shapes
@@ -443,7 +460,7 @@
         </a>
       </div>
     </section>
-    <section class="game-group" aria-labelledby="halloween-heading">
+    <section class="game-group group-halloween" aria-labelledby="halloween-heading">
       <h2 id="halloween-heading">
         <span class="topic-icon topic-halloween" aria-hidden="true">🎃</span>
         Halloween
