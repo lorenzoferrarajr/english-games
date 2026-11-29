@@ -520,13 +520,17 @@ window.Kit = (function () {
   }
 
   // Trackpad swipes and pinches can arrive as wheel or Safari gesture events.
-  // Only game pages lock them. Information panels keep their native scrolling.
-  if (document.body.hasAttribute("data-screen")) {
-    const preventGameGesture = (event) => {
+  // The launcher and information panels need ordinary vertical scrolling.
+  const isGame = document.body.hasAttribute("data-screen");
+  if (isGame || document.body.hasAttribute("data-no-zoom")) {
+    const preventGesture = (event) => {
       if (!infoOpen) event.preventDefault();
     };
-    ["wheel", "gesturestart", "gesturechange"].forEach((type) => {
-      document.addEventListener(type, preventGameGesture, { passive: false });
+    document.addEventListener("wheel", (event) => {
+      if (isGame || event.ctrlKey) preventGesture(event);
+    }, { passive: false });
+    ["gesturestart", "gesturechange"].forEach((type) => {
+      document.addEventListener(type, preventGesture, { passive: false });
     });
   }
 
