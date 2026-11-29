@@ -35,7 +35,8 @@ The theme supplies the colours. Check the longest word in uppercase at tablet si
 ## Games
 
 - [Classroom Listen and Read](../../classroom-listen-and-read/) (reference game).
+- [Listen and Read Numbers](../../number-listen-and-read/).
 
 ## Ideas
 
-Fruits, pets, clothes or number words the children already know by ear.
+Fruits, pets or clothes the children already know by ear.

@@ -12,6 +12,7 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 | --- | --- |
 | [Number Words](number-words/) | How the numbers 1–10 are written: build each word from letter tiles |
 | [Count and Match](count-and-match/) | Number words: connect each word to a card with that many things |
+| [Listen and Read Numbers](number-listen-and-read/) | Hear a number from one to ten and tap its written match |
 | [Halloween](halloween-words/) | Eight Halloween words: listen and tap the right picture |
 | [Halloween Memory](halloween-memory/) | The same words, as a listening and memory game. Invented by Flora, 6 years old, from Italy |
 | [Classroom Words](classroom-words/) | Twelve classroom words: listen and tap the matching picture |

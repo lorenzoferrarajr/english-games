@@ -15,7 +15,7 @@ So a new game is made by picking a template and giving it new content: "Listen a
 | Template | Goal | The child… | Games |
 | --- | --- | --- | --- |
 | [Listen and Find](listen-and-find/) | Recognise spoken words | hears a word and taps the right picture | [Halloween](../halloween-words/), [Shapes](../shapes/), [Classroom Words](../classroom-words/) |
-| [Listen and Read](listen-and-read/) | Match spoken words to their spelling | hears a word and taps the right written card | [Classroom Listen and Read](../classroom-listen-and-read/) |
+| [Listen and Read](listen-and-read/) | Match spoken words to their spelling | hears a word and taps the right written card | [Classroom Listen and Read](../classroom-listen-and-read/), [Listen and Read Numbers](../number-listen-and-read/) |
 | [Spell the Word](spell-the-word/) | Learn how words are written | hears a word and builds it from letter tiles | [Number Words](../number-words/), [Classroom Spelling](../classroom-spelling/) |
 | [Hidden Cards](hidden-cards/) | Recognise spoken words, and remember | hears a word and finds its card among face-down cards | [Halloween Memory](../halloween-memory/), [Shape Memory](../shape-memory/), [Classroom Memory](../classroom-memory/) |
 | [Connect the Pairs](connect-the-pairs/) | Link a written word to its meaning | draws a line from each word to its picture | [Count and Match](../count-and-match/), [Shape Match](../shape-match/), [Classroom Match](../classroom-match/) |
