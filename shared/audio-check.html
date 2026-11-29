@@ -23,7 +23,7 @@
   <p>Tap the buttons and listen. If nothing is heard: turn the volume up, and check the iPad is not in silent mode (side switch, or the bell in Control Center).</p>
 
   <div class="row">
-    <button id="game-voice" type="button">🗣️ Game voice: "ghost, bat, pumpkin"</button>
+    <button id="game-voice" type="button">🗣️ Game voice: "ghost"</button>
     <button id="beep" type="button">🔔 Sound effect</button>
     <button id="plain" type="button">🗣️ Plain speech (no voice chosen)</button>
   </div>
@@ -64,7 +64,7 @@
       }
 
       document.getElementById("game-voice").addEventListener("click", () => {
-        Kit.speak("ghost, bat, pumpkin");
+      Kit.speak("ghost");
         report("game voice: asked to speak");
       });
 

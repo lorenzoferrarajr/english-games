@@ -121,7 +121,6 @@ window.Kit = (function () {
   // Some browsers only list voices after "voiceschanged"; asking once makes them load.
   if (synth) synth.getVoices();
 
-  let hasSpoken = false; // has speak() been called at least once?
   // iOS only plays speech after something was spoken inside a real tap (click, keydown).
   // A speak() from pointerdown, or one delayed by a timer, doesn't count.
   let speechUnlocked = false;
@@ -130,20 +129,25 @@ window.Kit = (function () {
 
   // A short "space" before each word. Tablets put their audio output to sleep after
   // some silence, and the first part of a word can be lost while it wakes up. So we
-  // first wake the output with an inaudible signal, then start speaking a moment later.
-  const LEAD_MS = 150;
+  // first wake the output with a very quiet signal, then start speaking a moment later.
+  const LEAD_MS = 300;
 
   function wakeOutput() {
-    if (!audioCtx || audioCtx.state !== "running") return;
+    if (!audioCtx || audioCtx.state === "closed") return;
+    // If the first tap is still resuming the context, this starts when it runs.
     const t0 = audioCtx.currentTime;
+    const end = t0 + LEAD_MS / 1000 + 0.6;
     const osc = audioCtx.createOscillator();
     const gain = audioCtx.createGain();
-    osc.frequency.value = 20; // below what tablet speakers can play
-    gain.gain.value = 0.001; // and far too quiet to hear anyway
+    osc.frequency.value = 180; // less likely to be filtered out than a sub-bass signal
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(0.001, t0 + 0.025);
+    gain.gain.setValueAtTime(0.001, end - 0.025);
+    gain.gain.linearRampToValueAtTime(0, end);
     osc.connect(gain);
     gain.connect(audioCtx.destination);
     osc.start(t0);
-    osc.stop(t0 + LEAD_MS / 1000 + 0.6); // keep it awake while the word starts
+    osc.stop(end);
   }
 
   let pendingSpeech = 0; // timer of a word waiting for its "space"
@@ -159,9 +163,9 @@ window.Kit = (function () {
   function speakWith(options, ...phrases) {
     if (!synth || quiet()) return;
     clearTimeout(pendingSpeech); // a newer request replaces one still waiting
-    // The very first speech must start inside the tap (iOS rule), so no delay then.
-    const lead = hasSpoken ? LEAD_MS : 0;
-    hasSpoken = true;
+    // The first tap unlocks the synthesizer with a silent utterance while the output
+    // warms up. With no Web Audio context, keep speech available directly in the tap.
+    const lead = audioCtx && audioCtx.state !== "closed" ? LEAD_MS : 0;
     if (lead) wakeOutput();
     const run = () => {
       pendingSpeech = 0;
@@ -291,7 +295,6 @@ window.Kit = (function () {
     if (!synth || speechUnlocked) return;
     speechUnlocked = true;
     if (spokeInGesture) return;
-    hasSpoken = true;
     const u = new SpeechSynthesisUtterance(" ");
     u.lang = LANG;
     u.volume = 0;
@@ -308,7 +311,7 @@ window.Kit = (function () {
       muted = value;
       button.textContent = muted ? "🔇" : "🔊";
       button.setAttribute("aria-pressed", String(muted));
-      if (muted && synth) synth.cancel();
+      if (muted) hush();
       save(MUTE_KEY, muted);
     }
     setMuted(load(MUTE_KEY, false));
@@ -356,7 +359,7 @@ window.Kit = (function () {
 
     button.addEventListener("click", () => {
       infoOpen = true;
-      if (synth) synth.cancel();
+      hush();
       if (dialog.showModal) dialog.showModal();
       else dialog.setAttribute("open", "");
     });
