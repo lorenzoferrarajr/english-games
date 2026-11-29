@@ -185,6 +185,19 @@
       box-shadow: 0 4px 0 rgba(0, 0, 0, 0.1);
     }
     .choice button.follow-case { text-transform: inherit; font-size: 26px; }
+    .choice button.cup-choice {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 4px;
+      min-width: 84px;
+      padding: 0 8px;
+    }
+    .cup-choice .cup-trophy {
+      display: block;
+      width: clamp(32px, 6.75vmin, 52px);
+      height: auto;
+    }
     .setting + .setting { margin-top: 24px; }
     .setting-label { min-width: 90px; }
 
@@ -401,8 +414,8 @@
     <div class="setting">
       <span id="cup-reward-label" class="setting-label">Rewards</span>
       <div class="choice" role="group" aria-labelledby="cup-reward-label">
-        <button type="button" class="follow-case" data-cup-reward="single">Single cup</button>
-        <button type="button" class="follow-case" data-cup-reward="three">Three cups</button>
+        <button type="button" class="cup-choice" data-cup-reward="single" aria-label="Single cup"></button>
+        <button type="button" class="cup-choice" data-cup-reward="three" aria-label="Three cups"></button>
       </div>
     </div>
     <div class="setting setting-voice">
@@ -444,14 +457,19 @@
       }));
 
       // ---------- Cup reward ----------
+      const rewardCups = { single: ["single"], three: ["bronze", "silver", "gold"] };
       function renderCupReward() {
         const current = Settings.getCupReward();
         cupRewardButtons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.cupReward === current)));
       }
-      cupRewardButtons.forEach((b) => b.addEventListener("click", () => {
-        Settings.setCupReward(b.dataset.cupReward);
-        renderCupReward();
-      }));
+      cupRewardButtons.forEach((b) => {
+        const reward = b.dataset.cupReward;
+        b.innerHTML = rewardCups[reward].map((award) => Kit.cupArtwork(award)).join("");
+        b.addEventListener("click", () => {
+          Settings.setCupReward(reward);
+          renderCupReward();
+        });
+      });
 
       // ---------- Voice ----------
       // One row per British English voice name on this device, plus "Default" at the top.

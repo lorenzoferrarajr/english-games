@@ -410,12 +410,71 @@ window.Kit = (function () {
     mistakes++;
   }
 
-  // The game can use its own illustration as the emblem on the cup.
-  function cup(picture = "★") {
+  const CUP_PALETTES = {
+    gold: ["#fff0a8", "#e4a21d", "#946007", "#664008"],
+    silver: ["#f6fcff", "#a7b7c9", "#596d83", "#435367"],
+    bronze: ["#ffd1a0", "#c47a4a", "#85482f", "#633021"],
+    single: ["#c6efff", "#66afd9", "#326792", "#234a70"],
+  };
+  let cupCount = 0;
+
+  function cupPalette(award) {
+    const [light, mid, dark, edge] = CUP_PALETTES[award];
+    return `--cup-light:${light};--cup-mid:${mid};--cup-dark:${dark};--cup-edge:${edge}`;
+  }
+
+  function cupArtwork(award, illustration = "★") {
+    const id = `cup-${++cupCount}`;
+    const emblem = picture(illustration);
+    return `<svg class="cup-trophy" style="${cupPalette(award)}" viewBox="0 0 200 194" aria-hidden="true" focusable="false">
+      <defs>
+        <linearGradient id="${id}-metal">
+          <stop stop-color="var(--cup-edge)"/>
+          <stop offset=".16" stop-color="var(--cup-light)"/>
+          <stop offset=".37" stop-color="var(--cup-dark)"/>
+          <stop offset=".54" stop-color="var(--cup-mid)"/>
+          <stop offset=".82" stop-color="var(--cup-light)"/>
+          <stop offset="1" stop-color="var(--cup-dark)"/>
+        </linearGradient>
+        <linearGradient id="${id}-opening" x2="0" y2="1">
+          <stop stop-color="var(--cup-edge)"/>
+          <stop offset="1" stop-color="var(--cup-mid)"/>
+        </linearGradient>
+        <linearGradient id="${id}-bowl-shade" x2="0" y2="1">
+          <stop offset=".55" stop-color="var(--cup-edge)" stop-opacity="0"/>
+          <stop offset="1" stop-color="var(--cup-edge)" stop-opacity=".45"/>
+        </linearGradient>
+        <linearGradient id="${id}-wood" x2="0" y2="1">
+          <stop stop-color="#a75c2c"/>
+          <stop offset=".42" stop-color="#82401e"/>
+          <stop offset="1" stop-color="#4e2317"/>
+        </linearGradient>
+        <path id="${id}-handle" d="M49 32C37 18 17 23 10 36 0 55 20 70 36 81c10 7 15 12 11 16-2 2-7 2-10 0 3 7 16 7 19 0 5-9-5-19-20-32-12-10-16-19-12-26 5-8 19-8 20-1 1 4-1 7-4 9 9-1 14-8 9-15Z"/>
+        <path id="${id}-bowl" d="M44 23c2 45 10 82 38 96 6 3 11 6 12 9h12c1-3 6-6 12-9 28-14 36-51 38-96Z"/>
+      </defs>
+      <g fill="url(#${id}-metal)" stroke="var(--cup-edge)" stroke-width="1.1">
+        <use href="#${id}-handle"/>
+        <use href="#${id}-handle" transform="translate(200 0) scale(-1 1)"/>
+        <path d="M88 124h24c-7 11-2 24 7 27h-38c9-3 14-16 7-27Z"/>
+        <path d="M78 148c5-5 39-5 44 0l7 5v6H71v-6Z"/>
+        <use href="#${id}-bowl"/>
+      </g>
+      <use href="#${id}-bowl" fill="url(#${id}-bowl-shade)"/>
+      <ellipse cx="100" cy="23" rx="56" ry="9" fill="url(#${id}-opening)" stroke="url(#${id}-metal)" stroke-width="3"/>
+      <path d="M47 24c13 9 93 9 106 0" fill="none" stroke="var(--cup-light)" stroke-width="1.6" opacity=".75"/>
+      <path d="M85 125q15 5 30 0l2 4q-17 6-34 0Z" fill="url(#${id}-metal)" stroke="var(--cup-dark)"/>
+      <path d="M72 155q28 5 56 0" fill="none" stroke="var(--cup-light)" stroke-width="2"/>
+      <path d="M56 153h88l6 6v22h9q8 0 10 11H31q2-11 10-11h9v-22Z" fill="url(#${id}-wood)" stroke="#562616" stroke-width="1.5" stroke-linejoin="round"/>
+      <path d="M58 158h84v21H58Z" fill="url(#${id}-metal)" stroke="#552a16" stroke-width="1.5"/>
+      <path d="M46 184h108" stroke="#c07b45" stroke-linecap="round" opacity=".65"/>
+      <svg x="91" y="159.5" width="18" height="18" fill="var(--cup-edge)">${emblem}</svg>
+    </svg>`;
+  }
+
+  // The game can use its own illustration as the emblem on the trophy plate.
+  function cup(illustration) {
     return `<div id="round-cup" class="round-cup">
-      <div class="cup-art" aria-hidden="true">
-        <div class="cup-bowl"><span class="cup-emblem">${picture}</span></div>
-      </div>
+      <div class="cup-art">${cupArtwork("gold", illustration)}</div>
       <p class="cup-label"></p>
     </div>`;
   }
@@ -431,6 +490,7 @@ window.Kit = (function () {
     const result = document.getElementById("round-cup");
     const label = single ? "completion cup" : award + " cup";
     result.dataset.award = award;
+    result.querySelector(".cup-trophy").style.cssText = cupPalette(award);
     result.querySelector(".cup-label").textContent = label;
     document.getElementById("end-stars").textContent = "⭐".repeat(total);
     sfx.fanfare();
@@ -491,6 +551,7 @@ window.Kit = (function () {
     resetMistakes,
     recordMistake,
     cup,
+    cupArtwork,
     finishRound,
     celebrate,
     // for the games page: which voice "Default" means on this device (null = device's own)

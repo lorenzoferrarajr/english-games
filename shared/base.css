@@ -209,87 +209,21 @@ main {
 /* ---------- End screen ---------- */
 
 .round-cup {
-  --cup-light: #ffe88c;
-  --cup-dark: #bf7a04;
   display: grid;
   justify-items: center;
   gap: 8px;
   margin: 0;
 }
 
-.round-cup[data-award="silver"] {
-  --cup-light: #f4f8ff;
-  --cup-dark: #77869e;
-}
-
-.round-cup[data-award="bronze"] {
-  --cup-light: #efb184;
-  --cup-dark: #9a442b;
-}
-
-.round-cup[data-award="single"] {
-  --cup-light: #b8e4ff;
-  --cup-dark: #3673ad;
-}
-
 .cup-art {
-  position: relative;
-  width: 1.35em;
-  height: 1em;
-  font-size: clamp(68px, 17vmin, 150px);
-  color: #362719;
+  width: clamp(84px, 20vmin, 174px);
   animation: bounce 1.2s ease-in-out infinite;
 }
 
-.cup-art::before,
-.cup-art::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-}
-
-.cup-art::before {
-  top: 0.09em;
+.cup-trophy {
+  display: block;
   width: 100%;
-  height: 0.38em;
-  border: 0.075em solid var(--cup-dark);
-  border-radius: 0.12em 0.12em 0.24em 0.24em;
-}
-
-.cup-art::after {
-  bottom: 0;
-  width: 0.62em;
-  height: 0.45em;
-  background: linear-gradient(90deg, var(--cup-light), var(--cup-dark));
-  clip-path: polygon(37% 0, 63% 0, 69% 60%, 92% 66%, 100% 100%, 0 100%, 8% 66%, 31% 60%);
-}
-
-.cup-bowl {
-  position: absolute;
-  z-index: 1;
-  left: 50%;
-  transform: translateX(-50%);
-  display: grid;
-  place-items: center;
-  width: 0.94em;
-  height: 0.65em;
-  border-radius: 0.08em 0.08em 0.42em 0.42em;
-  background: linear-gradient(110deg, var(--cup-light), var(--cup-dark));
-}
-
-.cup-emblem {
-  display: grid;
-  place-items: center;
-  width: 1em;
-  height: 1em;
-  font-size: 0.38em;
-  line-height: 1;
-}
-
-.cup-emblem svg {
-  width: 100%;
-  height: 100%;
+  height: auto;
 }
 
 .cup-label {
