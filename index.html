@@ -45,7 +45,7 @@
     .game-group h2 {
       display: flex;
       align-items: center;
-      gap: 16px;
+      gap: 12px;
       margin: 0 0 16px;
       font-size: clamp(22px, 3.5vmin, 34px);
     }
@@ -54,6 +54,31 @@
       flex: 1;
       border-bottom: 2px solid rgba(59, 58, 92, 0.18);
     }
+    .topic-icon {
+      display: inline-flex;
+      flex: none;
+      align-items: center;
+      justify-content: center;
+      gap: 3px;
+      width: 65px;
+      height: 44px;
+      border-radius: 14px;
+      font-size: 28px;
+      line-height: 1;
+    }
+    .topic-numbers {
+      background: #dceaff;
+      color: #234f86;
+      font-size: 19px;
+      font-weight: bold;
+    }
+    .topic-classroom { background: #ffedb8; }
+    .topic-shapes { background: #d9f1e4; gap: 4px; }
+    .topic-shapes span { width: 14px; height: 14px; }
+    .topic-circle { border-radius: 50%; background: #e56e65; }
+    .topic-triangle { clip-path: polygon(50% 0, 100% 100%, 0 100%); background: #316eb0; }
+    .topic-square { border-radius: 2px; background: #6c47a3; }
+    .topic-halloween { background: #ffe2cd; }
     .games {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -73,7 +98,68 @@
       transition: transform 0.08s;
     }
     .game:active { transform: translateY(5px); box-shadow: 0 3px 0 rgba(0, 0, 0, 0.1); }
-    .icon { font-size: 80px; line-height: 1; }
+    .game-icon {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      width: 110px;
+      height: 72px;
+      margin-bottom: 4px;
+      border-radius: 20px;
+      background: var(--icon-bg);
+      color: var(--icon-ink);
+      font-size: 25px;
+      line-height: 1;
+    }
+    .game-icon[data-game-type="listen-and-find"] { --icon-bg: #dff2e6; --icon-ink: #216244; }
+    .game-icon[data-game-type="listen-and-read"] { --icon-bg: #e0edff; --icon-ink: #285885; }
+    .game-icon[data-game-type="spell-the-word"] { --icon-bg: #ffefbd; --icon-ink: #794d11; }
+    .game-icon[data-game-type="hidden-cards"] { --icon-bg: #eddefb; --icon-ink: #6b3b9b; }
+    .game-icon[data-game-type="connect-the-pairs"] { --icon-bg: #ffebda; --icon-ink: #985025; }
+    .game-icon[data-game-type="ask-and-answer"] { --icon-bg: #ffe1ee; --icon-ink: #993e64; }
+    .game-icon[data-game-type="repeat-after-me"] { --icon-bg: #dcf2f2; --icon-ink: #21686c; }
+    .icon-card {
+      display: grid;
+      place-items: center;
+      min-width: 31px;
+      height: 34px;
+      padding: 0 4px;
+      border: 1px solid currentColor;
+      border-radius: 7px;
+      background: #fff;
+      box-shadow: 0 2px 0 currentColor;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    [data-game-type="spell-the-word"] .icon-card { min-width: 23px; height: 29px; }
+    [data-game-type="spell-the-word"] .icon-card:last-child { transform: translateY(-5px) rotate(7deg); }
+    [data-game-type="hidden-cards"] .icon-card { width: 35px; height: 44px; font-size: 22px; }
+    [data-game-type="hidden-cards"] .icon-card:first-child { transform: translateX(12px) rotate(-14deg); }
+    [data-game-type="hidden-cards"] .icon-card:last-child { transform: translateX(-6px) rotate(10deg); }
+    .icon-link { font-size: 19px; font-weight: bold; }
+    .icon-bubble {
+      position: relative;
+      display: grid;
+      place-items: center;
+      width: 34px;
+      height: 28px;
+      border-radius: 11px;
+      background: currentColor;
+      font-size: 18px;
+      font-weight: bold;
+    }
+    .icon-bubble::after {
+      content: "";
+      position: absolute;
+      left: 8px;
+      bottom: -4px;
+      border-right: 6px solid transparent;
+      border-top: 6px solid currentColor;
+    }
+    .icon-bubble span { color: #fff; }
+    .icon-bubble:last-child { transform: translateY(7px); }
+    .icon-repeat { font-size: 32px; font-weight: bold; }
     .name { font-size: 30px; font-weight: bold; }
     .what { font-size: 20px; opacity: 0.74; }
 
@@ -264,100 +350,112 @@
   </header>
   <nav class="game-groups" aria-label="Games by topic">
     <section class="game-group" aria-labelledby="numbers-heading">
-      <h2 id="numbers-heading">Numbers</h2>
+      <h2 id="numbers-heading">
+        <span class="topic-icon topic-numbers" aria-hidden="true">1 2 3</span>
+        Numbers
+      </h2>
       <div class="games">
         <a class="game" href="number-words/index.html">
-          <span class="icon" aria-hidden="true">🔢</span>
+          <span class="game-icon" data-game-type="spell-the-word" aria-hidden="true"></span>
           <span class="name">Number Words</span>
           <span class="what">1 2 3 → one two three</span>
         </a>
         <a class="game" href="count-and-match/index.html">
-          <span class="icon" aria-hidden="true">🍎</span>
+          <span class="game-icon" data-game-type="connect-the-pairs" aria-hidden="true"></span>
           <span class="name">Count and Match</span>
           <span class="what">three ↔ 🍎🍎🍎</span>
         </a>
         <a class="game" href="number-listen-and-read/index.html">
-          <span class="icon" aria-hidden="true">🔊</span>
+          <span class="game-icon" data-game-type="listen-and-read" aria-hidden="true"></span>
           <span class="name">Listen and Read Numbers</span>
           <span class="what">listen and tap the written number</span>
         </a>
       </div>
     </section>
     <section class="game-group" aria-labelledby="classroom-heading">
-      <h2 id="classroom-heading">Classroom</h2>
+      <h2 id="classroom-heading">
+        <span class="topic-icon topic-classroom" aria-hidden="true">🎒</span>
+        Classroom
+      </h2>
       <div class="games">
         <a class="game" href="classroom-words/index.html">
-          <span class="icon" aria-hidden="true">📏</span>
+          <span class="game-icon" data-game-type="listen-and-find" aria-hidden="true"></span>
           <span class="name">Classroom Words</span>
           <span class="what">listen and find the picture</span>
         </a>
         <a class="game" href="classroom-memory/index.html">
-          <span class="icon" aria-hidden="true">🎒</span>
+          <span class="game-icon" data-game-type="hidden-cards" aria-hidden="true"></span>
           <span class="name">Classroom Memory</span>
           <span class="what">find the hidden classroom cards</span>
         </a>
         <a class="game" href="classroom-match/index.html">
-          <span class="icon" aria-hidden="true">📘</span>
+          <span class="game-icon" data-game-type="connect-the-pairs" aria-hidden="true"></span>
           <span class="name">Classroom Match</span>
           <span class="what">connect words to pictures</span>
         </a>
         <a class="game" href="classroom-spelling/index.html">
-          <span class="icon" aria-hidden="true">✏️</span>
+          <span class="game-icon" data-game-type="spell-the-word" aria-hidden="true"></span>
           <span class="name">Classroom Spelling</span>
           <span class="what">build words with letter tiles</span>
         </a>
         <a class="game" href="classroom-listen-and-read/index.html">
-          <span class="icon" aria-hidden="true">🔊</span>
+          <span class="game-icon" data-game-type="listen-and-read" aria-hidden="true"></span>
           <span class="name">Classroom Listen and Read</span>
           <span class="what">listen and tap the written word</span>
         </a>
       </div>
     </section>
     <section class="game-group" aria-labelledby="shapes-heading">
-      <h2 id="shapes-heading">Shapes</h2>
+      <h2 id="shapes-heading">
+        <span class="topic-icon topic-shapes" aria-hidden="true"><span class="topic-circle"></span><span class="topic-triangle"></span><span class="topic-square"></span></span>
+        Shapes
+      </h2>
       <div class="games">
         <a class="game" href="shapes/index.html">
-          <span class="icon" aria-hidden="true">🟡</span>
+          <span class="game-icon" data-game-type="listen-and-find" aria-hidden="true"></span>
           <span class="name">Shapes</span>
           <span class="what">circle, square, star…</span>
         </a>
         <a class="game" href="shape-match/index.html">
-          <span class="icon" aria-hidden="true">🔷</span>
+          <span class="game-icon" data-game-type="connect-the-pairs" aria-hidden="true"></span>
           <span class="name">Shape Match</span>
           <span class="what">star ↔ ⭐</span>
         </a>
         <a class="game" href="shape-memory/index.html">
-          <span class="icon" aria-hidden="true">❤️</span>
+          <span class="game-icon" data-game-type="hidden-cards" aria-hidden="true"></span>
           <span class="name">Shape Memory</span>
           <span class="what">find the hidden shapes</span>
         </a>
         <a class="game" href="what-shape/index.html">
-          <span class="icon" aria-hidden="true">🦉</span>
+          <span class="game-icon" data-game-type="ask-and-answer" aria-hidden="true"></span>
           <span class="name">What Shape Is It?</span>
           <span class="what">it's a red circle</span>
         </a>
         <a class="game" href="what-shape-voice/index.html">
-          <span class="icon" aria-hidden="true">🎤</span>
+          <span class="game-icon" data-game-type="ask-and-answer" aria-hidden="true"></span>
           <span class="name">What Shape Is It? (speak)</span>
           <span class="what">say: it's a red circle</span>
         </a>
         <a class="game" href="say-the-shapes/index.html">
-          <span class="icon" aria-hidden="true">🦜</span>
+          <span class="game-icon" data-game-type="repeat-after-me" aria-hidden="true"></span>
           <span class="name">Say the Shapes</span>
           <span class="what">repeat after me</span>
         </a>
       </div>
     </section>
     <section class="game-group" aria-labelledby="halloween-heading">
-      <h2 id="halloween-heading">Halloween</h2>
+      <h2 id="halloween-heading">
+        <span class="topic-icon topic-halloween" aria-hidden="true">🎃</span>
+        Halloween
+      </h2>
       <div class="games">
         <a class="game" href="halloween-words/index.html">
-          <span class="icon" aria-hidden="true">🎃</span>
+          <span class="game-icon" data-game-type="listen-and-find" aria-hidden="true"></span>
           <span class="name">Halloween</span>
           <span class="what">ghost, bat, witch…</span>
         </a>
         <a class="game" href="halloween-memory/index.html">
-          <span class="icon" aria-hidden="true">🦇</span>
+          <span class="game-icon" data-game-type="hidden-cards" aria-hidden="true"></span>
           <span class="name">Halloween Memory</span>
           <span class="what">find the hidden cards</span>
         </a>
@@ -435,6 +533,20 @@
       const cupRewardButtons = document.querySelectorAll(".choice button[data-cup-reward]");
       const voiceList = document.getElementById("voices");
       const voiceNote = document.getElementById("voice-note");
+
+      // Use the same illustration wherever a game uses this template.
+      const gameIcons = {
+        "listen-and-find": '🔊<span class="icon-card">🖼️</span>',
+        "listen-and-read": '🔊<span class="icon-card">abc</span>',
+        "spell-the-word": '<span class="icon-card">a</span><span class="icon-card">b</span><span class="icon-card">c</span>',
+        "hidden-cards": '<span class="icon-card"></span><span class="icon-card">?</span>',
+        "connect-the-pairs": '<span class="icon-card">a</span><span class="icon-link">↔</span><span class="icon-card">🖼️</span>',
+        "ask-and-answer": '<span class="icon-bubble"><span>?</span></span><span class="icon-bubble"><span>✓</span></span>',
+        "repeat-after-me": '<span class="icon-repeat">↻</span>🎤',
+      };
+      document.querySelectorAll(".game-icon").forEach((icon) => {
+        icon.innerHTML = gameIcons[icon.dataset.gameType];
+      });
 
       // ---------- Letters ----------
       function renderCase() {

@@ -41,7 +41,7 @@ Rules:
 - All text is shown in UPPERCASE or lowercase depending on that setting (CSS `text-transform` in `shared/base.css`). Write words in lowercase in the code, never hard-code capitals for case, and make sure the longest word fits in capitals.
 - Optional information panel: a game can add `<template id="game-info">…</template>` to its `index.html` (rules, what it teaches, who invented it, …). `Kit` then adds an ℹ️ button to the top bar that shows it; speech and sounds pause while it is open. No template, no button. Keep it short, written for grown-ups, and in sync with the game's `README.md`.
 - Use `Kit` for speech, sound effects, mute, screens, progress and celebrations instead of re-implementing them, so all games look, sound and behave the same. Only add to `shared/` what at least two games need, and when changing it, re-test every game.
-- When adding a game, add a link to it in the appropriate topic section of the root `index.html` launcher (create it if missing). The order of the `game-group` sections sets the launcher order.
+- When adding a game, add a link to it in the appropriate topic section of the root `index.html` launcher (create it if missing). Set the game icon's `data-game-type` to its template name so every game of that type shares the same icon. The order of the `game-group` sections sets the launcher order.
 
 ## Game templates
 
