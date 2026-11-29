@@ -47,18 +47,21 @@
       isolation: isolate;
     }
     /* Add breathing room around the group without narrowing its game grid. */
-    .game-group::before {
-      content: "";
+    .game-group::before,
+    .group-art {
       position: absolute;
       z-index: -1;
       inset: -12px -12px -14px;
       border-radius: 28px;
+    }
+    .game-group::before {
+      content: "";
       background: var(--group-bg, #fff4e3);
     }
-    .group-numbers { --group-bg: #e5f2ff; }
-    .group-classroom { --group-bg: #fff3d4; }
-    .group-shapes { --group-bg: #e4f5eb; }
-    .group-halloween { --group-bg: #efe3fa; }
+    .group-numbers { --group-bg: linear-gradient(115deg, #d3ebff, #afd9ff 62%, #e3d1fb); }
+    .group-classroom { --group-bg: linear-gradient(115deg, #fff1a8, #ffda9b 62%, #fbc2b9); }
+    .group-shapes { --group-bg: linear-gradient(115deg, #def5bd, #ade9cd 62%, #bfe8ff); }
+    .group-halloween { --group-bg: linear-gradient(115deg, #eee1ff, #d9b8f4 62%, #ffce9e); }
     .game-group h2 {
       display: flex;
       align-items: center;
@@ -66,10 +69,45 @@
       margin: 0 0 16px;
       font-size: clamp(22px, 3.5vmin, 34px);
     }
-    .game-group h2::after {
-      content: "";
-      flex: 1;
-      border-bottom: 2px solid rgba(59, 58, 92, 0.18);
+    .group-art {
+      overflow: hidden;
+      pointer-events: none;
+    }
+    .group-art span {
+      position: absolute;
+      display: grid;
+      place-items: center;
+      width: clamp(42px, 8vmin, 66px);
+      aspect-ratio: 1;
+      font-size: clamp(29px, 5.5vmin, 46px);
+      line-height: 1;
+    }
+    .group-art svg { display: block; width: 100%; height: 100%; }
+    .group-art span:nth-child(1) {
+      top: 3px;
+      right: clamp(124px, 22vmin, 186px);
+      transform: rotate(-13deg);
+    }
+    .group-art span:nth-child(2) {
+      top: 9px;
+      right: clamp(66px, 13vmin, 104px);
+      transform: rotate(10deg);
+    }
+    .group-art span:nth-child(3) {
+      top: 0;
+      right: 12px;
+      transform: rotate(-8deg);
+    }
+    .group-art span:nth-child(4) {
+      right: 2%;
+      bottom: 10%;
+      width: clamp(106px, 20vmin, 194px);
+      font-size: clamp(68px, 15vmin, 140px);
+      transform: rotate(14deg);
+      opacity: .55;
+    }
+    @media (max-width: 560px) {
+      .group-art span:nth-child(1) { display: none; }
     }
     .topic-icon {
       display: inline-flex;
@@ -367,6 +405,7 @@
   </header>
   <nav class="game-groups" aria-label="Games by topic">
     <section class="game-group group-numbers" aria-labelledby="numbers-heading">
+      <div class="group-art" data-topic="numbers" aria-hidden="true"></div>
       <h2 id="numbers-heading">
         <span class="topic-icon topic-numbers" aria-hidden="true">1 2 3</span>
         Numbers
@@ -390,6 +429,7 @@
       </div>
     </section>
     <section class="game-group group-classroom" aria-labelledby="classroom-heading">
+      <div class="group-art" data-topic="classroom" aria-hidden="true"></div>
       <h2 id="classroom-heading">
         <span class="topic-icon topic-classroom" aria-hidden="true">🎒</span>
         Classroom
@@ -423,6 +463,7 @@
       </div>
     </section>
     <section class="game-group group-shapes" aria-labelledby="shapes-heading">
+      <div class="group-art" data-topic="shapes" aria-hidden="true"></div>
       <h2 id="shapes-heading">
         <span class="topic-icon topic-shapes" aria-hidden="true"><span class="topic-circle"></span><span class="topic-triangle"></span><span class="topic-square"></span></span>
         Shapes
@@ -461,6 +502,7 @@
       </div>
     </section>
     <section class="game-group group-halloween" aria-labelledby="halloween-heading">
+      <div class="group-art" data-topic="halloween" aria-hidden="true"></div>
       <h2 id="halloween-heading">
         <span class="topic-icon topic-halloween" aria-hidden="true">🎃</span>
         Halloween
@@ -541,6 +583,9 @@
   </dialog>
 
   <script src="shared/kit.js"></script>
+  <script src="shared/classroom/objects.js"></script>
+  <script src="shared/shapes/shapes.js"></script>
+  <script src="shared/halloween/characters.js"></script>
   <script>
     (function () {
       "use strict";
@@ -550,6 +595,21 @@
       const cupRewardButtons = document.querySelectorAll(".choice button[data-cup-reward]");
       const voiceList = document.getElementById("voices");
       const voiceNote = document.getElementById("voice-note");
+
+      // The section decorations come from the games' own cards.
+      function drawings(items, words, field = "svg") {
+        return words.map((word) => items.find((item) => item.word === word)[field]);
+      }
+
+      const topicArt = {
+        numbers: ["🐥", "🐞", "🍓", "🍎"],
+        classroom: drawings(Classroom.words, ["ruler", "crayons", "pencil", "exercise book"], "picture"),
+        shapes: drawings(SHAPES, ["circle", "triangle", "star", "heart"]),
+        halloween: drawings(CHARACTERS, ["ghost", "bat", "pumpkin", "cat"]),
+      };
+      document.querySelectorAll(".group-art").forEach((layer) => {
+        layer.innerHTML = topicArt[layer.dataset.topic].map((drawing) => `<span>${drawing}</span>`).join("");
+      });
 
       // Use the same illustration wherever a game uses this template.
       const gameIcons = {
