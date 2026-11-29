@@ -17,7 +17,7 @@
 //       { say: "it's {a} {colour} {shape}", count: 2 },
 //     ],
 //     teacher: "🦜",                                  // optional: who says the lines
-//     endPicture: "🏆", endTitle: "Well done!", endSpeech: ["Well done! You did it!"], confetti: ["⭐"], // optional
+//     endPicture: "★", endTitle: "Well done!", endSpeech: ["Well done! You did it!"], confetti: ["⭐"], // optional
 //     firstIdleMs: 6000, idleMs: 10000,              // optional settings
 //   });
 //
@@ -32,7 +32,6 @@ window.Templates.repeatAfterMe = function (game) {
   const FIRST_IDLE_MS = game.firstIdleMs || 6000; // idle time before the line is said again, first turn
   const IDLE_MS = game.idleMs || 10000; // idle time before the line is said again afterwards
   const TEACHER = game.teacher || "🦜";
-  const END_PICTURE = game.endPicture || "🏆";
 
   // Each line as a list of parts: { text } a plain word, { slot } a word to say, { article: true }
   const parse = (say) =>
@@ -71,7 +70,6 @@ window.Templates.repeatAfterMe = function (game) {
   }
 
   // ---------- Screens ----------
-  const isSvg = (html) => String(html).trim().startsWith("<");
   document.querySelector("main").innerHTML = `
     <!-- Start screen: the teacher's call, the words to tap and hear, ▶ -->
     <section id="screen-start" class="screen active">
@@ -102,7 +100,7 @@ window.Templates.repeatAfterMe = function (game) {
 
     <!-- End screen -->
     <section id="screen-end" class="screen">
-      <div class="trophy${isSvg(END_PICTURE) ? " end-picture" : ""}" aria-hidden="true">${END_PICTURE}</div>
+      ${Kit.cup(game.endPicture)}
       <h2 class="well-done">${game.endTitle || "Well done!"}</h2>
       <div id="end-stars" class="end-stars" aria-hidden="true"></div>
       <div class="end-buttons">
@@ -128,7 +126,6 @@ window.Templates.repeatAfterMe = function (game) {
     mute: $("mute"),
     again: $("again"),
     back: $("back"),
-    endStars: $("end-stars"),
   };
 
   // ---------- State ----------
@@ -233,6 +230,7 @@ window.Templates.repeatAfterMe = function (game) {
   }
 
   function startRound() {
+    Kit.resetMistakes();
     state.turns = makeTurns();
     state.index = 0;
     show("game");
@@ -348,6 +346,7 @@ window.Templates.repeatAfterMe = function (game) {
     }
     // Not (all) heard: mark the words that were, and say the line again to copy
     renderLine(result.best);
+    if (!error && texts.some((text) => text.trim())) Kit.recordMistake();
     Kit.sfx.oops();
     Kit.replayClass(els.line, "wobble");
     sayLine("Try again!");
@@ -357,10 +356,7 @@ window.Templates.repeatAfterMe = function (game) {
   // ---------- End ----------
   function endRound() {
     show("end");
-    els.endStars.textContent = "⭐".repeat(state.turns.length);
-    Kit.sfx.fanfare();
-    Kit.speak(...(game.endSpeech || ["Well done! You did it!"]));
-    Kit.celebrate(28, game.confetti);
+    Kit.finishRound(state.turns.length, game);
   }
 
   // ---------- Wire up ----------

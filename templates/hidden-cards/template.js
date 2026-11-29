@@ -8,7 +8,7 @@
 //   Templates.hiddenCards({
 //     title: "Halloween Memory",                    // heading before playing (HTML)
 //     words: [{ word: "ghost", picture: "<svg…>" }], // picture: SVG drawing or an emoji
-//     endPicture: "<svg…>",                         // optional, default 🏆
+//     endPicture: "<svg…>",                         // optional, default ★
 //     endTitle: "Happy Halloween!",                 // optional, default "Well done!"
 //     endSpeech: ["Well done!", "Happy Halloween!"], // optional
 //     confetti: ["🎃", "🦇"],                        // optional, default stars
@@ -29,10 +29,8 @@ window.Templates.hiddenCards = function (game) {
   const SHOW_WRONG_MS = game.showWrongMs || 1500; // how long a wrong card stays face up
   const NEXT_MS = game.nextMs || 1600; // shortest wait after a right card; the praise is always heard in full
   const IDLE_MS = game.idleMs || 8000; // idle time before the word is said again (no other hint)
-  const END_PICTURE = game.endPicture || "🏆";
 
   // ---------- Screens ----------
-  const isSvg = (html) => String(html).trim().startsWith("<");
   document.querySelector("main").innerHTML = `
     <!-- The board is used both before playing (cards face up) and while playing (cards face down) -->
     <section id="screen-board" class="screen active">
@@ -49,7 +47,7 @@ window.Templates.hiddenCards = function (game) {
 
     <!-- End screen -->
     <section id="screen-end" class="screen">
-      <div class="trophy${isSvg(END_PICTURE) ? " end-picture" : ""}" aria-hidden="true">${END_PICTURE}</div>
+      ${Kit.cup(game.endPicture)}
       <h2 class="well-done">${game.endTitle || "Well done!"}</h2>
       <div id="end-stars" class="end-stars" aria-hidden="true"></div>
       <div class="end-buttons">
@@ -67,7 +65,6 @@ window.Templates.hiddenCards = function (game) {
     progress: $("progress"),
     mute: $("mute"),
     again: $("again"),
-    endStars: $("end-stars"),
   };
 
   // ---------- State ----------
@@ -187,6 +184,7 @@ window.Templates.hiddenCards = function (game) {
 
   // ---------- Game ----------
   function startGame() {
+    Kit.resetMistakes();
     setMode("game");
     state.busy = true;
     state.remaining = WORDS.map((c) => c.word);
@@ -265,6 +263,7 @@ window.Templates.hiddenCards = function (game) {
       // show which card it was and say its name, then turn it back over;
       // the next turn asks for a different card
       later(() => {
+        Kit.recordMistake();
         Kit.sfx.oops();
         Kit.replayClass(card, "wrong");
         Kit.speak(card.dataset.word);
@@ -282,10 +281,7 @@ window.Templates.hiddenCards = function (game) {
 
   function endGame() {
     setMode("end");
-    els.endStars.textContent = "⭐".repeat(WORDS.length);
-    Kit.sfx.fanfare();
-    Kit.speak(...(game.endSpeech || ["Well done! You did it!"]));
-    Kit.celebrate(28, game.confetti);
+    Kit.finishRound(WORDS.length, game);
   }
 
   // ---------- Wire up ----------

@@ -24,7 +24,7 @@ Ask and answer questions with a whole sentence: a character asks "What shape is 
 1. **Start screen:** an example: the picture, the asker's question and the answerer's answer (tap each to hear it); all the words of the gaps as tiles (tap to hear); ▶.
 2. **Question:** the asker (🦉) asks the question, written in a bubble; tap the asker to hear it again. The picture appears below.
 3. **Answer:** the answerer (🧒) has the answer with gaps. Below it, the tiles, or the 🎤 microphone.
-4. **End screen:** stars, celebration, "Play again", and a button back to the start screen.
+4. **End screen:** a cup, stars, celebration, "Play again", and a button back to the start screen.
 
 ## Content
 
@@ -40,7 +40,7 @@ Ask and answer questions with a whole sentence: a character asks "What shape is 
 | `example` | optional | The start screen example, by word: `{ colour: "red", shape: "circle" }`. Default: the first word of each gap. |
 | `answerBy` | optional | `"tiles"` (default) or `"voice"`. |
 | `asker`, `answerer` | optional | Who asks and who answers (emoji). Default 🦉 and 🧒. |
-| `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in the other templates. Defaults: 🏆, "Well done!", "Well done! You did it!", stars. |
+| `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in Listen and Find. Defaults: ★, "Well done!", "Well done! You did it!", stars. |
 
 The sentence must fit the screen on one line, in capitals, on a 1024×768 tablet: keep it to about 25 letters ("IT'S AN ORANGE RECTANGLE.").
 

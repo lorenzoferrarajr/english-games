@@ -6,7 +6,7 @@
 //     words: [{ word: "three", label: "3", color: "#d99000" }], // label: big text on cards and clue
 //     clue: (item) => "<span class='obj'>🍎</span>…", // optional: HTML shown next to the label
 //     backButton: { picture: "1 2 3", label: "Back to the numbers" }, // end screen → learn screen
-//     endPicture: "🏆",                           // optional, default 🏆
+//     endPicture: "★",                           // optional, default ★
 //     endTitle: "Well done!",                     // optional
 //     endSpeech: ["Well done! You did it!"],      // optional
 //     confetti: ["⭐"],                            // optional, default stars
@@ -25,11 +25,9 @@ window.Templates.spellTheWord = function (game) {
   const FIRST_IDLE_MS = game.firstIdleMs || 3500; // idle time before repeating the word, very first word
   const IDLE_MS = game.idleMs || 7000; // idle time before repeating the word afterwards
   const NEXT_WORD_MS = game.nextWordMs || 2600; // pause after a word is completed
-  const END_PICTURE = game.endPicture || "🏆";
   const BACK = game.backButton || { picture: WORDS[0].label, label: "Back to the words" };
 
   // ---------- Screens ----------
-  const isSvg = (html) => String(html).trim().startsWith("<");
   document.querySelector("main").innerHTML = `
     <!-- Learn screen: tap a card to hear the word, then press play -->
     <section id="screen-start" class="screen active">
@@ -53,7 +51,7 @@ window.Templates.spellTheWord = function (game) {
 
     <!-- End screen -->
     <section id="screen-end" class="screen">
-      <div class="trophy${isSvg(END_PICTURE) ? " end-picture" : ""}" aria-hidden="true">${END_PICTURE}</div>
+      ${Kit.cup(game.endPicture)}
       <h2 class="well-done">${game.endTitle || "Well done!"}</h2>
       <div id="end-stars" class="end-stars" aria-hidden="true"></div>
       <div class="end-buttons">
@@ -76,7 +74,6 @@ window.Templates.spellTheWord = function (game) {
     mute: $("mute"),
     again: $("again"),
     learn: $("learn"),
-    endStars: $("end-stars"),
   };
 
   // ---------- State ----------
@@ -128,6 +125,7 @@ window.Templates.spellTheWord = function (game) {
   }
 
   function startRound() {
+    Kit.resetMistakes();
     state.round = Kit.shuffle(WORDS); // every round covers all the words, in random order
     state.index = 0;
     show("game");
@@ -234,6 +232,7 @@ window.Templates.spellTheWord = function (game) {
       if (state.filled === state.letterSlots.length) wordDone();
       else Kit.sfx.pop();
     } else {
+      Kit.recordMistake();
       Kit.sfx.oops();
       Kit.replayClass(tile, "wobble");
     }
@@ -257,10 +256,7 @@ window.Templates.spellTheWord = function (game) {
 
   function endRound() {
     show("end");
-    els.endStars.textContent = "⭐".repeat(state.round.length);
-    Kit.sfx.fanfare();
-    Kit.speak(...(game.endSpeech || ["Well done! You did it!"]));
-    Kit.celebrate(28, game.confetti);
+    Kit.finishRound(state.round.length, game);
   }
 
   // ---------- Wire up ----------

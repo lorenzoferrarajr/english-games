@@ -29,6 +29,8 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 
 Open `index.html` to see the games grouped by topic. To change the group order, move the corresponding `section.game-group` blocks in that file. Move a game card within or between sections to change where the game appears. In each game, the ℹ️ button shows the rules.
 
+Every completed round earns a cup. Gold means zero mistakes, silver means one or two, and bronze means three or more. Children can always retry and finish the round. Starting a new round resets the mistake count.
+
 Each game is made from a **game template**: a kind of game (its goal, rules, gameplay and code) that can be reused with other words and pictures. A game itself is only its content. See [templates/](templates/).
 
 The **⚙️** button on the games page opens **Settings**. They apply to every game and are remembered on each device:

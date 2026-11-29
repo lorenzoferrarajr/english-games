@@ -348,6 +348,9 @@ window.Kit = (function () {
     const body = document.createElement("div");
     body.className = "info-body";
     body.appendChild(tpl.content.cloneNode(true));
+    const cupRules = document.createElement("p");
+    cupRules.textContent = "Every completed round earns a cup. Gold is for zero mistakes, silver for one or two, and bronze for three or more.";
+    body.appendChild(cupRules);
     dialog.append(close, body);
     document.body.appendChild(dialog);
 
@@ -393,6 +396,41 @@ window.Kit = (function () {
     }
   }
 
+  // ---------- Round cups ----------
+  let mistakes = 0;
+
+  function resetMistakes() {
+    mistakes = 0;
+  }
+
+  function recordMistake() {
+    mistakes++;
+  }
+
+  // The game can use its own illustration as the emblem on the cup.
+  function cup(picture = "★") {
+    return `<div id="round-cup" class="round-cup">
+      <div class="cup-art" aria-hidden="true">
+        <div class="cup-bowl"><span class="cup-emblem">${picture}</span></div>
+      </div>
+      <p class="cup-label"></p>
+    </div>`;
+  }
+
+  function finishRound(total, { endSpeech = ["Well done! You did it!"], confetti } = {}) {
+    let award = "bronze";
+    if (mistakes === 0) award = "gold";
+    else if (mistakes <= 2) award = "silver";
+    const result = document.getElementById("round-cup");
+    const label = award + " cup";
+    result.dataset.award = award;
+    result.querySelector(".cup-label").textContent = label;
+    document.getElementById("end-stars").textContent = "⭐".repeat(total);
+    sfx.fanfare();
+    speak(...endSpeech, label + "!");
+    celebrate(28, confetti);
+  }
+
   // ---------- Celebration burst ----------
   const CONFETTI = ["⭐", "🌟", "🎉", "✨", "🎈"];
 
@@ -432,6 +470,10 @@ window.Kit = (function () {
     setupMute,
     show,
     renderProgress,
+    resetMistakes,
+    recordMistake,
+    cup,
+    finishRound,
     celebrate,
     // for the games page: which voice "Default" means on this device (null = device's own)
     defaultVoice: () => defaultVoice(britishVoices()),

@@ -18,7 +18,7 @@ Recognise spoken words and remember where things are: the words are first seen a
 1. **Start:** all the cards face up, in random places, each with its picture and written name. Tap a card to hear it. ▶ starts the round.
 2. The cards flip face down one after another, then a few pairs of cards **swap places** with a sliding animation the child can follow.
 3. **Turn:** the voice says a word, also written in the speech bubble; a 🔊 button repeats it. The child taps a face-down card.
-4. **End screen:** stars, celebration, end phrase, "Play again" (which shows the cards face up again).
+4. **End screen:** a cup, stars, celebration, end phrase, "Play again" (which shows the cards face up again).
 
 ## Content
 
@@ -28,7 +28,7 @@ Recognise spoken words and remember where things are: the words are first seen a
 | --- | --- | --- |
 | `title` | required | Heading shown before playing (HTML) |
 | `words` | required | `[{ word, picture }]`: 6–12 words, each with a picture different enough to remember. For larger sets, use fewer swaps and check that three rows fit on a tablet. `picture` is an SVG drawing or an emoji, recognisable at card size. |
-| `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in Listen and Find. Defaults: 🏆, "Well done!", "Well done! You did it!", stars. |
+| `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in Listen and Find. Defaults: ★, "Well done!", "Well done! You did it!", stars. |
 
 The card back uses the theme's `--accent` colour; the cards are laid out 4 per row.
 

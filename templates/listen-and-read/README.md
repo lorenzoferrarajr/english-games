@@ -15,7 +15,7 @@ Recognise how a familiar spoken word is written.
 
 1. **Learn screen.** Tap a written word to hear it, or tap ▶ to start.
 2. **Game screen.** Listen and tap one of the text-only cards.
-3. **End screen.** See the stars, play again or return to the word list.
+3. **End screen.** See the cup and stars, play again or return to the word list.
 
 ## Content
 

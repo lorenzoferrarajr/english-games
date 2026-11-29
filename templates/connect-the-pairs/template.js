@@ -9,7 +9,7 @@
 //                                                // card of a new board in order, i = 0 first.
 //                                                // Its children hop when the card is tapped.
 //     demo: { word: "two", picture: "<span>🐥</span><span>🐥</span>" }, // start screen example
-//     endPicture: "🏆", endTitle: "Well done!", endSpeech: ["Well done! You did it!"], // optional
+//     endPicture: "★", endTitle: "Well done!", endSpeech: ["Well done! You did it!"], // optional
 //     confetti: ["⭐"],                           // optional, default stars
 //     perBoard: 5, firstIdleMs: 5000, idleMs: 9000, nextBoardMs: 2600, dragThreshold: 12, // optional
 //   });
@@ -27,10 +27,8 @@ window.Templates.connectThePairs = function (game) {
   const IDLE_MS = game.idleMs || 9000; // idle time before a word is said again afterwards
   const NEXT_BOARD_MS = game.nextBoardMs || 2600; // pause after a board is finished
   const DRAG_THRESHOLD = game.dragThreshold || 12; // px a finger must move before it counts as a drag
-  const END_PICTURE = game.endPicture || "🏆";
 
   // ---------- Screens ----------
-  const isSvg = (html) => String(html).trim().startsWith("<");
   const demo = game.demo;
   document.querySelector("main").innerHTML = `
     <!-- Start screen: a small animated example of a connection -->
@@ -55,7 +53,7 @@ window.Templates.connectThePairs = function (game) {
 
     <!-- End screen -->
     <section id="screen-end" class="screen">
-      <div class="trophy${isSvg(END_PICTURE) ? " end-picture" : ""}" aria-hidden="true">${END_PICTURE}</div>
+      ${Kit.cup(game.endPicture)}
       <h2 class="well-done">${game.endTitle || "Well done!"}</h2>
       <div id="end-stars" class="end-stars" aria-hidden="true"></div>
       <div class="end-buttons">
@@ -74,7 +72,6 @@ window.Templates.connectThePairs = function (game) {
     lines: $("lines"),
     progress: $("progress"),
     mute: $("mute"),
-    endStars: $("end-stars"),
   };
   const SVG_NS = "http://www.w3.org/2000/svg";
 
@@ -115,6 +112,7 @@ window.Templates.connectThePairs = function (game) {
 
   // ---------- Round and boards ----------
   function startRound() {
+    Kit.resetMistakes();
     const order = Kit.shuffle(WORDS); // every round covers all the words
     state.boards = [];
     for (let i = 0; i < order.length; i += PER_BOARD) {
@@ -320,6 +318,7 @@ window.Templates.connectThePairs = function (game) {
       const line = makeLine("wrong-line");
       setLine(line, anchor(word), anchor(set));
       setTimeout(() => line.remove(), 700);
+      Kit.recordMistake();
       Kit.sfx.oops();
       Kit.replayClass(word, "wobble");
       Kit.replayClass(set, "wobble");
@@ -378,10 +377,7 @@ window.Templates.connectThePairs = function (game) {
 
   function endRound() {
     show("end");
-    els.endStars.textContent = "⭐".repeat(total());
-    Kit.sfx.fanfare();
-    Kit.speak(...(game.endSpeech || ["Well done! You did it!"]));
-    Kit.celebrate(28, game.confetti);
+    Kit.finishRound(total(), game);
   }
 
   // ---------- Wire up ----------

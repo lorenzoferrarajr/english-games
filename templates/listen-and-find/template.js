@@ -5,7 +5,7 @@
 //     title: "Halloween!",                          // learn screen heading (HTML)
 //     words: [{ word: "ghost", picture: "<svg…>" }], // picture: SVG drawing or an emoji
 //     backButton: { picture: "<svg…>", label: "Back to the pictures" }, // end screen → learn screen
-//     endPicture: "<svg…>",                         // optional, default 🏆
+//     endPicture: "<svg…>",                         // optional, default ★
 //     endTitle: "Happy Halloween!",                 // optional, default "Well done!"
 //     endSpeech: ["Well done!", "Happy Halloween!"], // optional
 //     confetti: ["🎃", "🦇"],                        // optional, default stars
@@ -24,11 +24,9 @@ window.Templates.listenAndFind = function (game) {
   const FIRST_IDLE_MS = game.firstIdleMs || 5000; // idle time before repeating the word on the first question
   const IDLE_MS = game.idleMs || 7000; // idle time before repeating the word afterwards
   const NEXT_MS = game.nextMs || 2200; // pause after a right answer
-  const END_PICTURE = game.endPicture || "🏆";
   const BACK = game.backButton || { picture: WORDS[0].picture, label: "Back to the pictures" };
 
   // ---------- Screens ----------
-  const isSvg = (html) => String(html).trim().startsWith("<");
   document.querySelector("main").innerHTML = `
     <!-- Learn screen: tap a picture to hear its name -->
     <section id="screen-start" class="screen active">
@@ -48,7 +46,7 @@ window.Templates.listenAndFind = function (game) {
 
     <!-- End screen -->
     <section id="screen-end" class="screen">
-      <div class="trophy${isSvg(END_PICTURE) ? " end-picture" : ""}" aria-hidden="true">${END_PICTURE}</div>
+      ${Kit.cup(game.endPicture)}
       <h2 class="well-done">${game.endTitle || "Well done!"}</h2>
       <div id="end-stars" class="end-stars" aria-hidden="true"></div>
       <div class="end-buttons">
@@ -69,7 +67,6 @@ window.Templates.listenAndFind = function (game) {
     mute: $("mute"),
     again: $("again"),
     learn: $("learn"),
-    endStars: $("end-stars"),
   };
 
   // ---------- State ----------
@@ -139,6 +136,7 @@ window.Templates.listenAndFind = function (game) {
   }
 
   function startRound() {
+    Kit.resetMistakes();
     state.questions = makeQuestions();
     state.index = 0;
     show("game");
@@ -211,6 +209,7 @@ window.Templates.listenAndFind = function (game) {
         else nextQuestion();
       }, 0), NEXT_MS);
     } else {
+      Kit.recordMistake();
       Kit.sfx.oops();
       btn.classList.remove("appear");
       Kit.replayClass(btn, "wobble");
@@ -223,10 +222,7 @@ window.Templates.listenAndFind = function (game) {
 
   function endRound() {
     show("end");
-    els.endStars.textContent = "⭐".repeat(state.questions.length);
-    Kit.sfx.fanfare();
-    Kit.speak(...(game.endSpeech || ["Well done! You did it!"]));
-    Kit.celebrate(28, game.confetti);
+    Kit.finishRound(state.questions.length, game);
   }
 
   // ---------- Wire up ----------

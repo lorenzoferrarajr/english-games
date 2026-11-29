@@ -17,7 +17,7 @@ Recognise new words when they are spoken: hear a word, find its picture.
 
 1. **Learn screen:** all the pictures with their names. Tap one to hear it. ▶ starts the round.
 2. **Game screen:** a speech bubble with the written word, a 🔊 button to hear it again, and the pictures in a grid. The word is said when the question appears. The child taps a picture.
-3. **End screen:** stars, celebration, end phrase, "Play again". A button goes back to the learn screen.
+3. **End screen:** a cup, stars, celebration, end phrase, "Play again". A button goes back to the learn screen.
 
 ## Content
 
@@ -28,7 +28,7 @@ Recognise new words when they are spoken: hear a word, find its picture.
 | `title` | required | Heading of the learn screen (HTML), e.g. `"Halloween!"` |
 | `words` | required | `[{ word, picture }]`: 6–12 concrete nouns, lowercase, easy to picture and clearly different from each other when spoken (avoid near-homophones like "bat" and "bag" in the same set). Sets of 11–12 may need smaller cards to fit three rows. `picture` is an SVG drawing or an emoji, recognisable without the word. |
 | `backButton` | optional | `{ picture, label }`: the end screen button back to the learn screen (picture: SVG or text; label: for screen readers). Default: the first word's picture. |
-| `endPicture` | optional | SVG or emoji on the end screen. Default 🏆. |
+| `endPicture` | optional | SVG or emoji emblem on the cup. Default ★. |
 | `endTitle` | optional | Heading of the end screen. Default "Well done!". |
 | `endSpeech` | optional | Phrases said at the end. Default `["Well done! You did it!"]`. |
 | `confetti` | optional | Emoji for the celebrations. Default: stars. |

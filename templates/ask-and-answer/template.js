@@ -17,7 +17,7 @@
 //     example: { colour: "red", shape: "circle" },   // optional: the example on the start screen
 //     answerBy: "tiles",                             // optional: "tiles" (default) or "voice"
 //     asker: "🦉", answerer: "🧒",                    // optional: who asks, who answers
-//     endPicture: "🏆", endTitle: "Well done!", endSpeech: ["Well done! You did it!"], confetti: ["⭐"], // optional
+//     endPicture: "★", endTitle: "Well done!", endSpeech: ["Well done! You did it!"], confetti: ["⭐"], // optional
 //     questions: 8, choices: 3, firstIdleMs: 6000, idleMs: 9000, // optional settings
 //   });
 //
@@ -35,7 +35,6 @@ window.Templates.askAndAnswer = function (game) {
   const IDLE_MS = game.idleMs || 9000; // idle time before the question is asked again afterwards
   const ASKER = game.asker || "🦉";
   const ANSWERER = game.answerer || "🧒";
-  const END_PICTURE = game.endPicture || "🏆";
 
   // The answer as a list of parts: { text } plain words, { slot } a gap, { article: true }.
   const PARTS = game.answer.split(/\s+/).map((w) => {
@@ -69,7 +68,6 @@ window.Templates.askAndAnswer = function (game) {
   const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
   // ---------- Screens ----------
-  const isSvg = (html) => String(html).trim().startsWith("<");
   const findItem = (slot, word) => SLOTS[slot].find((x) => x.word === word) || SLOTS[slot][0];
   const exampleChoice = {};
   SLOT_ORDER.forEach((slot) => {
@@ -118,7 +116,7 @@ window.Templates.askAndAnswer = function (game) {
 
     <!-- End screen -->
     <section id="screen-end" class="screen">
-      <div class="trophy${isSvg(END_PICTURE) ? " end-picture" : ""}" aria-hidden="true">${END_PICTURE}</div>
+      ${Kit.cup(game.endPicture)}
       <h2 class="well-done">${game.endTitle || "Well done!"}</h2>
       <div id="end-stars" class="end-stars" aria-hidden="true"></div>
       <div class="end-buttons">
@@ -146,7 +144,6 @@ window.Templates.askAndAnswer = function (game) {
     mute: $("mute"),
     again: $("again"),
     back: $("back"),
-    endStars: $("end-stars"),
   };
 
   // ---------- State ----------
@@ -272,6 +269,7 @@ window.Templates.askAndAnswer = function (game) {
   }
 
   function startRound() {
+    Kit.resetMistakes();
     state.questions = makeQuestions();
     state.index = 0;
     show("game");
@@ -407,6 +405,7 @@ window.Templates.askAndAnswer = function (game) {
         markRows();
       }
     } else {
+      Kit.recordMistake();
       Kit.sfx.oops();
       Kit.replayClass(btn, "wobble");
     }
@@ -470,6 +469,7 @@ window.Templates.askAndAnswer = function (game) {
       if (best.found[slot] && best.found[slot].right) state.filled[slot] = current()[slot];
     });
     renderAnswer();
+    if (!error && texts.some((text) => text.trim())) Kit.recordMistake();
     Kit.sfx.oops();
     Kit.replayClass(els.answer, "wobble");
     Kit.speak("Try again!");
@@ -494,10 +494,7 @@ window.Templates.askAndAnswer = function (game) {
   // ---------- End ----------
   function endRound() {
     show("end");
-    els.endStars.textContent = "⭐".repeat(state.questions.length);
-    Kit.sfx.fanfare();
-    Kit.speak(...(game.endSpeech || ["Well done! You did it!"]));
-    Kit.celebrate(28, game.confetti);
+    Kit.finishRound(state.questions.length, game);
   }
 
   // ---------- Wire up ----------

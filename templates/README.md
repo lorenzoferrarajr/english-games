@@ -57,7 +57,7 @@ These come from [AGENTS.md](../AGENTS.md) and are not repeated in each template:
 - **Wrong answer:** a gentle "oops" sound and a wobble. Nothing is lost; the child tries again.
 - **No hints:** the game never shows or says the right answer (no glowing tiles or pictures).
 - **Pause:** if the child does nothing for a while, the word is said again. Nothing else.
-- No timers, no lives, no score other than the stars at the end.
+- Every completed round earns a cup. Gold takes zero mistakes, silver takes one or two, and bronze is awarded after three or more. Only incorrect answers count. Empty recordings and speech recognition errors are free retries.
 - A round takes 1–3 minutes, asks every word of the set, in a new random order each time, and ends with a celebration screen and a "Play again" button.
 
 ## A template's README

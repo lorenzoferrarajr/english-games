@@ -19,7 +19,7 @@ Learn how words are written: hear a word, see what it means, and build it letter
 
 1. **Learn screen:** a card for every word, with its picture and the written word. Tap one to hear it. ▶ starts the round.
 2. **Game screen:** the picture at the top (tap it to hear the word again), the empty boxes in the middle, the letter tiles below. The word is said when it appears. The child taps the tiles.
-3. **End screen:** stars, celebration, "Play again". A button goes back to the learn screen.
+3. **End screen:** a cup, stars, celebration, "Play again". A button goes back to the learn screen.
 
 ## Content
 
@@ -31,7 +31,7 @@ Learn how words are written: hear a word, see what it means, and build it letter
 | `words` | required | `[{ word, label, color }]`: 6–12 entries using lowercase a–z, with optional spaces and hyphens between parts. Repeated letters are fine, either copy is accepted. `label` is shown big on the learn card and in the game (Number Words: a numeral; Classroom Spelling: an SVG picture). `color` colours text labels. Other fields are passed on to `clue`. |
 | `clue(item)` | optional | Returns HTML shown next to the label: something that shows the meaning without giving the spelling away. Number Words shows that many things to count (`<span class="obj">🍎</span>` × n). |
 | `backButton` | optional | `{ picture, label }`: the end screen button back to the learn screen. Number Words: `"1 2 3"`. |
-| `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in the other templates. Defaults: 🏆, "Well done!", "Well done! You did it!", stars. |
+| `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in Listen and Find. Defaults: ★, "Well done!", "Well done! You did it!", stars. |
 
 For longer words, size the boxes and tiles in the game's stylesheet. Check that every box fits in a single row and all tiles stay on screen, including when the tiles wrap on a portrait tablet. A game can change the tile colours with the CSS variables `--tile` and `--tile-shadow`.
 

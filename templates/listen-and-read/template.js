@@ -18,7 +18,7 @@ window.Templates.listenAndRead = function (game) {
     </section>
 
     <section id="screen-end" class="screen">
-      <div class="trophy" aria-hidden="true">🏆</div>
+      ${Kit.cup(game.endPicture)}
       <h2 class="well-done">well done!</h2>
       <div id="end-stars" class="end-stars" aria-hidden="true"></div>
       <div class="end-buttons">
@@ -56,6 +56,7 @@ window.Templates.listenAndRead = function (game) {
     clearTimeout(state.promptTimer);
 
     if (word !== state.questions[state.index]) {
+      Kit.recordMistake();
       Kit.sfx.oops();
       Kit.replayClass(card, "wobble");
       state.promptTimer = setTimeout(sayPrompt, 400);
@@ -95,6 +96,7 @@ window.Templates.listenAndRead = function (game) {
   }
 
   function startRound() {
+    Kit.resetMistakes();
     state.questions = Kit.shuffle(game.words);
     state.index = 0;
     Kit.show("game");
@@ -105,10 +107,7 @@ window.Templates.listenAndRead = function (game) {
   function endRound() {
     Kit.show("end");
     get("again").focus();
-    get("end-stars").textContent = "⭐".repeat(state.questions.length);
-    Kit.sfx.fanfare();
-    Kit.speak("Well done! You did it!");
-    Kit.celebrate(28);
+    Kit.finishRound(state.questions.length, game);
   }
 
   get("game-title").textContent = game.title;

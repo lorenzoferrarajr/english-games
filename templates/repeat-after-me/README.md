@@ -20,7 +20,7 @@ Say English words and sentences out loud, copying a model voice: "Circle." – "
 
 1. **Start screen:** the teacher's "Repeat after me!" (tap to hear it) and all the words as tiles (tap to hear them); ▶.
 2. **Turn:** the teacher and the written line at the top, the picture in the middle, 🎤 below. The very first turn starts with "Repeat after me!". Tap the teacher to hear the line again.
-3. **End screen:** stars, celebration, "Play again", and a button back to the start screen.
+3. **End screen:** a cup, stars, celebration, "Play again", and a button back to the start screen.
 
 Speech recognition checks that the words were **understood**, not the accent: it does not correct pronunciation.
 
@@ -35,7 +35,7 @@ Speech recognition checks that the words were **understood**, not the accent: it
 | `picture(choice)` | required | Returns the picture (SVG or emoji) for a choice `{ colour: item, shape: item }`, with one word of every kind. |
 | `lines` | required | What to say, in order: `[{ say, count }]`. `say` is lowercase, with `{kind}` for a word and `{a}` for "a" or "an" (chosen from the next word): `"it's {a} {colour} {shape}"`. A line with a plain word is a sentence (capital letter, full stop). |
 | `teacher` | optional | Who says the lines (emoji). Default 🦜. |
-| `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in the other templates. Defaults: 🏆, "Well done!", "Well done! You did it!", stars. |
+| `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in Listen and Find. Defaults: ★, "Well done!", "Well done! You did it!", stars. |
 
 A one-kind game is fine too: `slots: { animal: [ … ] }`, `lines: [{ say: "{animal}", count: 8 }]`. Keep the longest line to about 25 letters ("IT'S AN ORANGE RECTANGLE.").
 
