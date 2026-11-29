@@ -1,0 +1,44 @@
+/* Text cards share the same layout on the learn and game screens. */
+.word-cards {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(8px, 2vmin, 20px);
+  width: min(100%, 960px);
+}
+
+.word-card {
+  min-height: clamp(64px, 11vmin, 110px);
+  padding: 4px;
+  border: 3px solid transparent;
+  border-radius: 20px;
+  background: linear-gradient(var(--card-light, var(--card)), var(--card));
+  box-shadow: 0 5px 0 rgba(0, 0, 0, 0.16);
+  font-size: clamp(16px, 3.5vmin, 34px);
+  font-weight: bold;
+  line-height: 1.15;
+  overflow-wrap: anywhere;
+  transition: transform 0.08s;
+}
+
+.word-card:active {
+  transform: translateY(4px);
+}
+
+.word-card.heard {
+  animation: pop 0.4s ease-out;
+}
+
+.word-card.right {
+  border-color: var(--hint);
+  animation: happy 0.8s ease-in-out;
+}
+
+#screen-game .listen {
+  flex: none;
+}
+
+@media (min-width: 960px) {
+  .word-cards {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}

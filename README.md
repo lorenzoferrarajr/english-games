@@ -18,6 +18,7 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 | [Classroom Memory](classroom-memory/) | Listen and find the hidden classroom pictures |
 | [Classroom Match](classroom-match/) | Connect each classroom word to its picture |
 | [Classroom Spelling](classroom-spelling/) | Build each classroom word from letter tiles |
+| [Classroom Listen and Read](classroom-listen-and-read/) | Hear a classroom word and tap its written match |
 | [Shapes](shapes/) | Eight shapes (circle, triangle, square, rectangle, oval, diamond, star, heart): listen and tap the right shape |
 | [Shape Match](shape-match/) | How the shape names are written: connect each name to its shape |
 | [Shape Memory](shape-memory/) | The same shapes, as a listening and memory game |
