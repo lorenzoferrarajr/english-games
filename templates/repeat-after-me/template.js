@@ -1,5 +1,5 @@
 // Template "Repeat After Me": a character shows a picture and says a word or a sentence
-// ("A red circle."); the child holds the microphone and says it too. The browser's speech
+// ("A red circle."); the child taps the microphone and says it too. The browser's speech
 // recognition checks that the key words were heard. Without speech recognition, a grown-up
 // listens and taps 👍 instead.
 // Rules and gameplay: README.md in this folder. A game provides only its content:
@@ -87,8 +87,8 @@ window.Templates.repeatAfterMe = function (game) {
       </div>
       <div id="picture" class="ra-picture" aria-hidden="true"></div>
       <div class="voice">
-        <button id="mic" class="mic pulse" type="button" aria-label="Hold to speak" aria-disabled="true">
-          <span aria-hidden="true">🎤</span><span class="mic-label">hold to speak</span>
+        <button id="mic" class="mic pulse" type="button" aria-label="Tap to speak" aria-disabled="true">
+          <span aria-hidden="true">🎤</span><span class="mic-label">tap to speak</span>
         </button>
         <button id="said" class="mic said pulse" type="button" aria-label="We said it" hidden>👍</button>
         <div id="heard" class="heard" aria-live="polite"></div>
@@ -243,7 +243,7 @@ window.Templates.repeatAfterMe = function (game) {
     Kit.replayClass(els.picture, "appear");
     renderLine();
     // The very first turn starts with the call that names the game
-    if (state.index === 0 && useVoice()) sayLine("Repeat after me!", "Hold the microphone to speak.");
+    if (state.index === 0 && useVoice()) sayLine("Repeat after me!", "Tap the microphone, then speak when it turns green.");
     else if (state.index === 0) sayLine("Repeat after me!");
     else sayLine();
   }

@@ -12,7 +12,7 @@ The voice version of [What Shape Is It?](../what-shape/): the owl asks "What sha
 
 1. **Start screen:** as in What Shape Is It?. Press ▶.
 2. The owl shows a shape and asks "What shape is it?".
-3. Hold 🎤 after the game speaks. When it turns green, say the answer, then let go. The colour and the shape must both be right: "It's a red circle", "It is a red circle" and "red circle" are all fine. What the microphone heard is written under it.
+3. Tap 🎤 after the game speaks. When it turns green, say the answer. The game checks it automatically. The colour and the shape must both be right: "It's a red circle", "It is a red circle" and "red circle" are all fine. What the microphone heard is written under it.
 4. Not understood: "Try again!" (the parts that were right are filled in; the answer is never said). Keep trying with the microphone: there are no tiles in this version, unless the microphone can't be used at all.
 5. Each round has 8 questions and ends with a celebration.
 

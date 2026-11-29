@@ -8,7 +8,7 @@ Say English words and sentences out loud, copying a model voice: "Circle." – "
 
 - A round is a list of **lines**, each said a set number of times (8 turns in all by default for the first game). Every turn has a new picture; the words come up about equally often and the same picture never comes twice in a row.
 - The teacher (🦜) shows the picture and says the line once. The line is also written, with the **key words** underlined (in their colour, if they have one).
-- Then the child holds 🎤, says the line when it turns green, and lets go. Speech recognition writes down what it heard (in small letters under the microphone).
+- Then the child taps 🎤 once and says the line when it turns green. Speech recognition writes down what it heard (in small letters under the microphone).
   - **Heard:** every key word of the line was heard, in any order, in one of the recogniser's guesses. Plain words ("it's") and articles ("a") are not checked, because recognisers often drop them. Plurals and a few look-alikes ("read" for "red") are accepted.
   - **Right:** the key words turn green, a success sound, praise, a small celebration, one more progress dot.
   - **Not right:** the key words that were heard turn green, a gentle "oops", "Try again!". Tap the teacher to replay the line.
@@ -47,7 +47,7 @@ Set the number of turns for each pattern with `lines`.
 Uses `../../shared/listen.js` (`window.Listen`), shared with [Ask and Answer](../ask-and-answer/). This is an **experiment** and breaks two rules of [AGENTS.md](../../AGENTS.md): it needs the network, and the child's voice may be sent to Apple or Google to be recognised. Say so in the game's information panel.
 
 - **Where it works:** Chrome on Android and on computers; Safari on iPad (iPadOS 14.5+, with Siri and Dictation turned on). Not in Firefox. The page must be on **https or localhost**: for tablets, `python3 serve.py --https`.
-- Hold 🎤 after the game has finished speaking. It turns **green** during audio capture. Release to check the answer. If nothing was heard, the child can hold it again without losing progress. On a keyboard, hold Space or Enter while the button is focused. Both templates use `Listen.mic()` in `../../shared/listen.js`.
+- Tap 🎤 after the game has finished speaking. It turns **green** during audio capture. The browser detects the end of speech and checks the answer automatically. If nothing was heard, the child can tap again without losing progress. On a keyboard, press Space or Enter while the button is focused. Both templates use `Listen.mic()` in `../../shared/listen.js`.
 
 ## Games
 

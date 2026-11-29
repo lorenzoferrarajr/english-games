@@ -105,8 +105,8 @@ window.Templates.askAndAnswer = function (game) {
       </div>
       <div id="tiles" class="tiles"></div>
       <div id="voice" class="voice" hidden>
-        <button id="mic" class="mic pulse" type="button" aria-label="Hold to speak" aria-disabled="true">
-          <span aria-hidden="true">🎤</span><span class="mic-label">hold to speak</span>
+        <button id="mic" class="mic pulse" type="button" aria-label="Tap to speak" aria-disabled="true">
+          <span aria-hidden="true">🎤</span><span class="mic-label">tap to speak</span>
         </button>
         <div id="heard" class="heard" aria-live="polite"></div>
       </div>
@@ -286,7 +286,7 @@ window.Templates.askAndAnswer = function (game) {
     renderAnswer();
     showAnswerMode();
 
-    if (state.index === 0 && !state.useTiles) askQuestion("Hold the microphone to speak.");
+    if (state.index === 0 && !state.useTiles) askQuestion("Tap the microphone, then speak when it turns green.");
     else askQuestion();
   }
 

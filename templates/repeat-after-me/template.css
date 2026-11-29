@@ -189,7 +189,7 @@ button.talk-line:active .talk-bubble {
   font-weight: 700;
 }
 
-#mic[aria-disabled="true"] {
+#mic[aria-disabled="true"]:not(.listening) {
   opacity: 0.65;
   animation: none;
 }

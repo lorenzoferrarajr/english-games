@@ -1,7 +1,7 @@
 // Speech recognition for the games that let the child answer out loud (an experiment:
 // see "Speech recognition" in AGENTS.md). Load it after kit.js:
 //   <script src="../shared/listen.js"></script>
-// Both voice templates use Listen.mic() for their hold-to-speak button.
+// Both voice templates use Listen.mic() for their tap-to-speak button.
 window.Listen = (function () {
   "use strict";
 
@@ -50,27 +50,59 @@ window.Listen = (function () {
 
     let texts = [];
     let error = null;
-    let stopTimer = 0;
+    let timer = 0;
     let finished = false;
-    const finish = () => {
-      if (finished) return;
+
+    function cleanup() {
+      if (finished) return false;
       finished = true;
-      clearTimeout(stopTimer);
-      detach();
+      clearTimeout(timer);
+      rec.onaudiostart = rec.onaudioend = rec.onspeechend = rec.onresult = rec.onerror = rec.onend = null;
       running = null;
+      return true;
+    }
+
+    function finish() {
+      if (!cleanup()) return;
       setAudioSession("playback");
       onDone({ texts, error });
-    };
+    }
+
+    function abort() {
+      if (!cleanup()) return false;
+      try {
+        rec.abort();
+      } catch (e) {
+        /* already stopped */
+      }
+      setAudioSession("playback");
+      return true;
+    }
+
+    function finishAfterTimeout() {
+      if (abort()) onDone({ texts, error });
+    }
+
+    // Give the recogniser time to return the final transcript and end the session.
+    function waitForEnd() {
+      clearTimeout(timer);
+      timer = setTimeout(finishAfterTimeout, 4000);
+    }
 
     rec.onaudiostart = () => onAudio(true);
-    rec.onaudioend = () => onAudio(false);
+    rec.onspeechend = waitForEnd;
+    rec.onaudioend = () => {
+      onAudio(false);
+      waitForEnd();
+    };
     rec.onresult = (e) => {
       const results = Array.from(e.results);
       onText(results.map((r) => r[0].transcript).join(" ").trim());
       const last = results[results.length - 1];
       if (last && last.isFinal) {
         const before = results.slice(0, -1).map((r) => r[0].transcript).join(" ");
-        texts = Array.from(last, (alt) => (before + " " + alt.transcript).trim());
+        texts = Array.from(last, (alt) => (before + " " + alt.transcript).trim()).filter(Boolean);
+        waitForEnd();
       }
     };
     rec.onerror = (e) => {
@@ -79,41 +111,9 @@ window.Listen = (function () {
     };
     rec.onend = finish;
 
-    function detach() {
-      rec.onaudiostart = rec.onaudioend = rec.onresult = rec.onerror = rec.onend = null;
-    }
-
-    function abort() {
-      detach();
-      try {
-        rec.abort();
-      } catch (e) {
-        /* already stopped */
-      }
-    }
-
-    running = {
-      stop() {
-        // Allow time for the final transcript, but recover if the end event never arrives.
-        stopTimer = setTimeout(() => {
-          abort();
-          finish();
-        }, 4000);
-        try {
-          rec.stop();
-        } catch (e) {
-          /* already stopped */
-        }
-      },
-      cancel() {
-        finished = true;
-        clearTimeout(stopTimer);
-        running = null;
-        abort();
-        setAudioSession("playback");
-      },
-    };
-
+    running = abort;
+    // Recover if a recogniser never reports the end of a one-shot session.
+    timer = setTimeout(finishAfterTimeout, 25000);
     setAudioSession("play-and-record");
     try {
       rec.start();
@@ -133,109 +133,63 @@ window.Listen = (function () {
     return forms.some((f) => said.includes(" " + f + " ") || said.includes(" " + f + "s ") || said.includes(" " + f + "es "));
   }
 
-  // Recognition can finish on a pause before the child lets go. Keep the result
-  // until release, and discard it if the press was interrupted.
+  // A tap starts one recognition session. The browser detects the end of speech.
   function mic(button, heardEl, { enabled, onResult }) {
+    const label = button.querySelector(".mic-label");
     let prompt = 0;
     let ready = false;
-    let held = null;
-    let result = null;
 
-    function setReady(value) {
-      ready = value;
-      button.setAttribute("aria-disabled", String(!value));
+    function updateButton() {
+      button.setAttribute("aria-disabled", String(!ready || !!running || !enabled()));
+    }
+
+    function showStatus(text, listening = false) {
+      button.classList.toggle("listening", listening);
+      button.setAttribute("aria-label", text);
+      label.textContent = text;
     }
 
     function waitForSpeech() {
       const current = ++prompt;
-      setReady(false);
+      ready = false;
+      updateButton();
       Kit.afterSpeech(() => {
-        if (current === prompt) setReady(true);
+        if (current !== prompt) return;
+        ready = true;
+        updateButton();
       }, 0);
     }
 
-    function deliver() {
-      const answer = result;
-      result = null;
-      if (broken(answer.error)) {
-        heardEl.textContent = "";
-        onResult(answer);
-      } else if (answer.texts.length) {
-        onResult(answer);
-      } else {
-        heardEl.textContent = "🤷";
-      }
-    }
-
-    function begin(input) {
-      if (!ready || !enabled() || held !== null || running || document.querySelector(".info-panel[open]")) return false;
-      held = input;
-      heardEl.textContent = "";
-      start({
-        onAudio: (listening) => button.classList.toggle("listening", listening && held !== null),
-        onText: (text) => { heardEl.textContent = "“" + text + "”"; },
-        onDone: (answer) => {
-          button.classList.remove("listening");
-          result = answer;
-          if (broken(answer.error)) held = null;
-          if (held === null) deliver();
-        },
-      });
-      return held === input;
-    }
-
-    function release(input) {
-      if (held !== input) return;
-      held = null;
-      button.classList.remove("listening");
-      if (result) deliver();
-      else if (running) running.stop();
-    }
-
     function discard() {
-      const input = held;
-      held = null;
-      result = null;
-      if (typeof input === "number" && button.hasPointerCapture(input)) {
-        button.releasePointerCapture(input);
-      }
-      if (running) running.cancel();
-      button.classList.remove("listening");
+      if (!running) return;
+      running();
+      showStatus("tap to speak");
+      updateButton();
     }
 
     function cancel() {
       prompt++;
-      setReady(false);
+      ready = false;
       discard();
+      updateButton();
     }
 
-    button.addEventListener("pointerdown", (e) => {
-      if (e.isPrimary && e.button === 0 && begin(e.pointerId)) button.setPointerCapture(e.pointerId);
-    });
-    button.addEventListener("pointerup", (e) => release(e.pointerId));
-    for (const event of ["pointercancel", "lostpointercapture"]) {
-      button.addEventListener(event, (e) => {
-        if (held === e.pointerId) discard();
+    // Native button activation handles touch, mouse and keyboard.
+    button.addEventListener("click", () => {
+      if (!ready || !enabled() || running || document.querySelector(".info-panel[open]")) return;
+      heardEl.textContent = "";
+      showStatus("starting…");
+      start({
+        onAudio: (listening) => showStatus(listening ? "speak now" : "checking…", listening),
+        onText: (text) => { heardEl.textContent = "“" + text + "”"; },
+        onDone: (answer) => {
+          showStatus("tap to speak");
+          if (broken(answer.error) || answer.texts.length) onResult(answer);
+          else heardEl.textContent = "🤷";
+          updateButton();
+        },
       });
-    }
-    button.addEventListener("contextmenu", (e) => e.preventDefault());
-
-    function isHoldKey(key) {
-      return key === " " || key === "Enter";
-    }
-
-    button.addEventListener("keydown", (e) => {
-      if (!isHoldKey(e.key)) return;
-      e.preventDefault();
-      if (!e.repeat) begin(e.key);
-    });
-    button.addEventListener("keyup", (e) => {
-      if (!isHoldKey(e.key)) return;
-      e.preventDefault();
-      release(e.key);
-    });
-    button.addEventListener("blur", () => {
-      if (typeof held === "string") discard();
+      updateButton();
     });
 
     document.getElementById("info")?.addEventListener("click", discard);
@@ -244,7 +198,7 @@ window.Listen = (function () {
       if (document.hidden) discard();
     });
 
-    return { waitForSpeech, cancel, active: () => held !== null || !!running };
+    return { waitForSpeech, cancel };
   }
 
   return { available, note, broken, says, mic };
