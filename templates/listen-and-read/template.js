@@ -5,7 +5,10 @@ window.Templates = window.Templates || {};
 window.Templates.listenAndRead = function (game) {
   "use strict";
 
-  document.querySelector("main").innerHTML = `
+  const main = document.querySelector("main");
+  const wordLengths = game.words.flatMap((label) => label.split(/[\s-]+/).map((word) => word.length));
+  main.style.setProperty("--longest-word", Math.max(...wordLengths));
+  main.innerHTML = `
     <section id="screen-start" class="screen active">
       <h1 id="game-title" class="title"></h1>
       <div id="learn-cards" class="word-cards"></div>
@@ -37,7 +40,9 @@ window.Templates.listenAndRead = function (game) {
     const card = document.createElement("button");
     card.type = "button";
     card.className = "word-card";
-    card.textContent = word;
+    const label = document.createElement("span");
+    label.textContent = word;
+    card.append(label);
     return card;
   }
 
