@@ -10,7 +10,7 @@
 //     endTitle: "Well done!",                     // optional
 //     endSpeech: ["Well done! You did it!"],      // optional
 //     confetti: ["⭐"],                            // optional, default stars
-//     firstIdleMs: 3500, idleMs: 7000, nextWordMs: 2600, // optional settings
+//     nextWordMs: 2600,                           // optional setting
 //   });
 //
 // Words use lowercase a–z, with optional spaces or hyphens between parts.
@@ -22,8 +22,6 @@ window.Templates.spellTheWord = function (game) {
   "use strict";
 
   const WORDS = game.words;
-  const FIRST_IDLE_MS = game.firstIdleMs || 3500; // idle time before repeating the word, very first word
-  const IDLE_MS = game.idleMs || 7000; // idle time before repeating the word afterwards
   const NEXT_WORD_MS = game.nextWordMs || 2600; // pause after a word is completed
   const BACK = game.backButton || { picture: WORDS[0].label, label: "Back to the words" };
 
@@ -84,7 +82,6 @@ window.Templates.spellTheWord = function (game) {
     letterSlots: [],
     busy: false, // true while celebrating a finished word
     timers: [],
-    idleTimer: 0,
   };
 
   function later(fn, ms) {
@@ -94,7 +91,6 @@ window.Templates.spellTheWord = function (game) {
   function clearTimers() {
     state.timers.forEach(clearTimeout);
     state.timers = [];
-    clearTimeout(state.idleTimer);
   }
 
   function show(name) {
@@ -191,7 +187,6 @@ window.Templates.spellTheWord = function (game) {
 
     markNextSlot();
     sayWord();
-    resetIdle();
   }
 
   function sayWord() {
@@ -205,20 +200,8 @@ window.Templates.spellTheWord = function (game) {
     });
   }
 
-  // If the child stops for a while, repeat the word (no hints: tiles never show themselves).
-  function resetIdle() {
-    clearTimeout(state.idleTimer);
-    const firstEver = state.index === 0 && state.filled === 0;
-    state.idleTimer = setTimeout(() => {
-      if (state.busy) return;
-      sayWord();
-      resetIdle();
-    }, firstEver ? FIRST_IDLE_MS : IDLE_MS);
-  }
-
   function onTile(tile) {
     if (state.busy || tile.classList.contains("used")) return;
-    resetIdle();
     const slot = state.letterSlots[state.filled];
 
     if (tile.dataset.letter === slot.dataset.letter) {
@@ -240,10 +223,9 @@ window.Templates.spellTheWord = function (game) {
 
   function wordDone() {
     state.busy = true;
-    clearTimeout(state.idleTimer);
     Kit.sfx.success();
     Kit.replayClass(els.slots, "done");
-    Kit.speak(current().word, Kit.pick(Kit.PRAISE));
+    Kit.speak(Kit.pick(Kit.PRAISE));
     Kit.celebrate(14, game.confetti);
     Kit.renderProgress(els.progress, state.round.length, state.index + 1);
 
@@ -269,6 +251,5 @@ window.Templates.spellTheWord = function (game) {
   els.numeral.addEventListener("click", () => {
     if (state.busy) return;
     sayWord();
-    resetIdle();
   });
 };

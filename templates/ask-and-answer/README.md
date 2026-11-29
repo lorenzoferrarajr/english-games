@@ -16,7 +16,6 @@ Ask and answer questions with a whole sentence: a character asks "What shape is 
   - **Not right:** the gaps that were right are filled in, a gentle "oops" and "Try again!". The answer is never said for the child, and the tiles never appear: the child tries again with the microphone as often as needed.
   - If speech recognition isn't available or doesn't work (no permission, no microphone, offline, not https), the game uses tiles, and a note on the start screen says why.
 - **Complete answer:** the whole sentence is said with praise, a small celebration, one more progress dot.
-- **Pause:** the question is asked again.
 - The round ends after the last question.
 
 ## Gameplay
@@ -50,8 +49,6 @@ The sentence must fit the screen on one line, in capitals, on a 1024×768 tablet
 | --- | --- | --- |
 | `questions` | 8 | Questions per round |
 | `choices` | 3 | Tiles offered for each gap |
-| `firstIdleMs` | 6000 | Pause before the question is asked again, first question |
-| `idleMs` | 9000 | Pause before the question is asked again, afterwards |
 
 ## Speech recognition (voice)
 

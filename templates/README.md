@@ -51,12 +51,11 @@ The templates write all their texts in lowercase (the letter case comes from Set
 These come from [AGENTS.md](../AGENTS.md) and are not repeated in each template:
 
 - A ▶ button starts the round (it also unlocks audio on tablets). Before it, the child can look at the words and tap them to hear them.
-- Every word is spoken: when it is asked, when it is answered right, and whenever its picture or card is tapped outside the game.
+- Each prompt is spoken once per turn. The child uses the replay control to hear it again. Tapping a picture or word card on a learn screen says its word.
 - A word on screen is also written (UPPERCASE or lowercase, from Settings).
-- **Right answer:** a happy sound, the word said again, one more progress dot; praise ("Well done!", "Great job!", …) and a small celebration for each finished question or board.
+- **Right answer:** a happy sound and one more progress dot. Praise ("Well done!", "Great job!", …) and a small celebration for each finished question or board.
 - **Wrong answer:** a gentle "oops" sound and a wobble. Nothing is lost; the child tries again.
 - **No hints:** the game never shows or says the right answer (no glowing tiles or pictures).
-- **Pause:** if the child does nothing for a while, the word is said again. Nothing else.
 - Every completed round earns a cup. Gold takes zero mistakes, silver takes one or two, and bronze is awarded after three or more. Only incorrect answers count. Empty recordings and speech recognition errors are free retries.
 - A round takes 1–3 minutes, asks every word of the set, in a new random order each time, and ends with a celebration screen and a "Play again" button.
 

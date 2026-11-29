@@ -1,5 +1,5 @@
 // Listen and Read: hear a word and tap its written card.
-// Templates.listenAndRead({ title: "classroom listen and read", words: ["glue", …], idleMs: 8000 });
+// Templates.listenAndRead({ title: "classroom listen and read", words: ["glue", …] });
 window.Templates = window.Templates || {};
 
 window.Templates.listenAndRead = function (game) {
@@ -31,7 +31,7 @@ window.Templates.listenAndRead = function (game) {
   const listen = get("listen");
   const choices = get("choices");
   const progress = get("progress");
-  const state = { questions: [], index: 0, answering: false, promptTimer: 0 };
+  const state = { questions: [], index: 0, answering: false };
 
   function wordCard(word) {
     const card = document.createElement("button");
@@ -42,31 +42,27 @@ window.Templates.listenAndRead = function (game) {
   }
 
   function sayPrompt(introduction) {
-    clearTimeout(state.promptTimer);
     if (!state.answering) return;
     const word = state.questions[state.index];
     if (introduction) Kit.speak("Listen and tap the word.", word);
     else Kit.speak(word);
     Kit.replayClass(listen, "speaking");
-    state.promptTimer = setTimeout(sayPrompt, game.idleMs ?? 8000);
   }
 
   function choose(card, word) {
     if (!state.answering) return;
-    clearTimeout(state.promptTimer);
 
     if (word !== state.questions[state.index]) {
       Kit.recordMistake();
       Kit.sfx.oops();
       Kit.replayClass(card, "wobble");
-      state.promptTimer = setTimeout(sayPrompt, 400);
       return;
     }
 
     state.answering = false;
     Kit.replayClass(card, "right");
     Kit.sfx.success();
-    Kit.speak(word + "!", Kit.pick(Kit.PRAISE));
+    Kit.speak(Kit.pick(Kit.PRAISE));
     Kit.celebrate(8);
     state.index++;
     Kit.renderProgress(progress, state.questions.length, state.index);

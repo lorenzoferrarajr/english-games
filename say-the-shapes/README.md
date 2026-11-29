@@ -12,7 +12,7 @@ The parrot shows a coloured shape and says it; the child says it too, into the m
 1. **Start screen:** the parrot's "Repeat after me!" and the colours and shapes; tap them to hear them. Press ▶.
 2. The parrot shows a shape and says it (the very first time: "Repeat after me! Circle."). The line is also written; the colour and shape words are underlined. Tap the parrot to hear it again.
 3. Hold 🎤 after the game speaks. When it turns green, say the same thing, then let go. The colour and shape words must be heard ("a" and "it's" are not checked, because recognisers often drop them). What the microphone heard is written under it.
-4. Not understood: "Try again!" and the parrot says the line again; the words that were heard turn green. No hints beyond the model line, which is the point of the game.
+4. If the parrot says "Try again!", the words it heard turn green. Tap the parrot to replay the line.
 5. Each round has 8 turns and ends with a celebration. It leads into [What Shape Is It? (speak)](../what-shape-voice/), where the child answers "It's a red circle." without hearing it first.
 
 ## Speech recognition

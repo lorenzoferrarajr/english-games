@@ -18,7 +18,6 @@
 //     ],
 //     teacher: "🦜",                                  // optional: who says the lines
 //     endPicture: "★", endTitle: "Well done!", endSpeech: ["Well done! You did it!"], confetti: ["⭐"], // optional
-//     firstIdleMs: 6000, idleMs: 10000,              // optional settings
 //   });
 //
 // The page provides the top bar (#progress, #mute), an empty <main> and #celebrate.
@@ -29,8 +28,6 @@ window.Templates.repeatAfterMe = function (game) {
   "use strict";
 
   const SLOTS = game.slots;
-  const FIRST_IDLE_MS = game.firstIdleMs || 6000; // idle time before the line is said again, first turn
-  const IDLE_MS = game.idleMs || 10000; // idle time before the line is said again afterwards
   const TEACHER = game.teacher || "🦜";
 
   // Each line as a list of parts: { text } a plain word, { slot } a word to say, { article: true }
@@ -132,11 +129,9 @@ window.Templates.repeatAfterMe = function (game) {
   const state = {
     turns: [], // this round: [{ parts, choice }]
     index: 0,
-    idles: 0,
     voiceOff: false, // speech recognition can't be used here: a grown-up taps 👍 instead
     busy: false,
     timers: [],
-    idleTimer: 0,
   };
 
   const mic = Listen.mic(els.mic, els.heard, { enabled: () => !state.busy && useVoice(), onResult: (r) => onHeard(r) });
@@ -148,7 +143,6 @@ window.Templates.repeatAfterMe = function (game) {
   function clearTimers() {
     state.timers.forEach(clearTimeout);
     state.timers = [];
-    clearTimeout(state.idleTimer);
   }
 
   function show(name) {
@@ -239,7 +233,6 @@ window.Templates.repeatAfterMe = function (game) {
 
   function nextTurn() {
     const turn = current();
-    state.idles = 0;
     state.busy = false;
     Kit.renderProgress(els.progress, state.turns.length, state.index);
     els.mic.hidden = !useVoice();
@@ -253,7 +246,6 @@ window.Templates.repeatAfterMe = function (game) {
     if (state.index === 0 && useVoice()) sayLine("Repeat after me!", "Hold the microphone to speak.");
     else if (state.index === 0) sayLine("Repeat after me!");
     else sayLine();
-    resetIdle();
   }
 
   // The line, written; the words to say are marked (and turn green when heard)
@@ -280,20 +272,8 @@ window.Templates.repeatAfterMe = function (game) {
     if (useVoice()) mic.waitForSpeech();
   }
 
-  // If the child stops for a while, say the line again (and nothing else: no hints).
-  function resetIdle() {
-    clearTimeout(state.idleTimer);
-    state.idleTimer = setTimeout(() => {
-      if (state.busy || mic.active()) return resetIdle();
-      state.idles++;
-      sayLine();
-      resetIdle();
-    }, state.index === 0 && state.idles === 0 ? FIRST_IDLE_MS : IDLE_MS);
-  }
-
   function saidIt() {
     state.busy = true;
-    clearTimeout(state.idleTimer);
     const turn = current();
     renderLine(SLOT_ORDER.map((s) => turn.choice[s]));
     Kit.replayClass(els.line, "done");
@@ -336,7 +316,6 @@ window.Templates.repeatAfterMe = function (game) {
       showNote("🎤 Speech recognition didn't work (" + error + ").");
       els.mic.hidden = true;
       els.said.hidden = false;
-      resetIdle();
       return;
     }
     const result = heardWords(texts);
@@ -344,13 +323,13 @@ window.Templates.repeatAfterMe = function (game) {
       saidIt();
       return;
     }
-    // Not (all) heard: mark the words that were, and say the line again to copy
+    // Mark the words that were heard and let the child retry.
     renderLine(result.best);
     if (!error && texts.some((text) => text.trim())) Kit.recordMistake();
     Kit.sfx.oops();
     Kit.replayClass(els.line, "wobble");
-    sayLine("Try again!");
-    resetIdle();
+    Kit.speak("Try again!");
+    mic.waitForSpeech();
   }
 
   // ---------- End ----------
@@ -370,7 +349,6 @@ window.Templates.repeatAfterMe = function (game) {
     if (state.busy) return;
     mic.cancel(); // stop listening while the line is said again
     sayLine();
-    resetIdle();
   });
   els.said.addEventListener("click", () => {
     if (!state.busy) saidIt();

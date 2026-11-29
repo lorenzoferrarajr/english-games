@@ -11,8 +11,7 @@ Say English words and sentences out loud, copying a model voice: "Circle." – "
 - Then the child holds 🎤, says the line when it turns green, and lets go. Speech recognition writes down what it heard (in small letters under the microphone).
   - **Heard:** every key word of the line was heard, in any order, in one of the recogniser's guesses. Plain words ("it's") and articles ("a") are not checked, because recognisers often drop them. Plurals and a few look-alikes ("read" for "red") are accepted.
   - **Right:** the key words turn green, a success sound, praise, a small celebration, one more progress dot.
-  - **Not right:** the key words that were heard turn green, a gentle "oops", "Try again!", and the teacher says the line again. Repeating the model is the task itself, not a hint; nothing else is shown.
-- **Pause:** the line is said again.
+  - **Not right:** the key words that were heard turn green, a gentle "oops", "Try again!". Tap the teacher to replay the line.
 - **Without speech recognition** (not in this browser, not https, no permission, no microphone, offline): the 🎤 becomes 👍, a note on the start screen says why, and a grown-up listens and taps 👍 when the child has said the line.
 - The round ends after the last turn.
 
@@ -41,10 +40,7 @@ A one-kind game is fine too: `slots: { animal: [ … ] }`, `lines: [{ say: "{ani
 
 ## Settings
 
-| Setting | Default | |
-| --- | --- | --- |
-| `firstIdleMs` | 6000 | Pause before the line is said again, first turn |
-| `idleMs` | 10000 | Pause before the line is said again, afterwards |
+Set the number of turns for each pattern with `lines`.
 
 ## Speech recognition
 

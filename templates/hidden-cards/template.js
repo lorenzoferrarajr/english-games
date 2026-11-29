@@ -12,7 +12,7 @@
 //     endTitle: "Happy Halloween!",                 // optional, default "Well done!"
 //     endSpeech: ["Well done!", "Happy Halloween!"], // optional
 //     confetti: ["🎃", "🦇"],                        // optional, default stars
-//     swaps: 3, distinctSwaps: false, showWrongMs: 1500, nextMs: 1600, idleMs: 8000,
+//     swaps: 3, distinctSwaps: false, showWrongMs: 1500, nextMs: 1600,
 //   });
 //
 // The page provides the top bar (#progress, #mute), an empty <main> and #celebrate.
@@ -28,7 +28,6 @@ window.Templates.hiddenCards = function (game) {
   const SWAP_MS = 650; // time for one swap
   const SHOW_WRONG_MS = game.showWrongMs || 1500; // how long a wrong card stays face up
   const NEXT_MS = game.nextMs || 1600; // shortest wait after a right card; the praise is always heard in full
-  const IDLE_MS = game.idleMs || 8000; // idle time before the word is said again (no other hint)
 
   // ---------- Screens ----------
   document.querySelector("main").innerHTML = `
@@ -75,7 +74,6 @@ window.Templates.hiddenCards = function (game) {
     found: 0,
     busy: true, // blocks taps while cards flip, shuffle or celebrate
     timers: [],
-    idleTimer: 0,
   };
 
   function later(fn, ms) {
@@ -85,7 +83,6 @@ window.Templates.hiddenCards = function (game) {
   function clearTimers() {
     state.timers.forEach(clearTimeout);
     state.timers = [];
-    clearTimeout(state.idleTimer);
   }
 
   // The board section is used for both "start" and "game"; "end" has its own section.
@@ -216,21 +213,11 @@ window.Templates.hiddenCards = function (game) {
     state.busy = false;
     els.bubble.textContent = current();
     sayWord();
-    resetIdle();
   }
 
   function sayWord() {
     Kit.speak(current());
     Kit.replayClass(els.listen, "speaking");
-  }
-
-  function resetIdle() {
-    clearTimeout(state.idleTimer);
-    state.idleTimer = setTimeout(() => {
-      if (state.busy) return;
-      sayWord();
-      resetIdle();
-    }, IDLE_MS);
   }
 
   function onCard(card) {
@@ -243,14 +230,13 @@ window.Templates.hiddenCards = function (game) {
     if (!card.classList.contains("down") || card.classList.contains("gone")) return;
 
     state.busy = true;
-    clearTimeout(state.idleTimer);
     flip(card, false);
 
     if (card.dataset.word === current()) {
       later(() => {
         Kit.replayClass(card, "right");
         Kit.sfx.success();
-        Kit.speak(card.dataset.word + "!", Kit.pick(Kit.PRAISE));
+        Kit.speak(Kit.pick(Kit.PRAISE));
         Kit.celebrate(8, game.confetti);
         state.found++;
         state.remaining = state.remaining.filter((w) => w !== card.dataset.word);
@@ -260,13 +246,12 @@ window.Templates.hiddenCards = function (game) {
       // next turn once the praise has been said (and at least NEXT_MS after the tap)
       later(() => Kit.afterSpeech(nextTurn), FLIP_MS + NEXT_MS);
     } else {
-      // show which card it was and say its name, then turn it back over;
+      // Show which card it was, then turn it back over.
       // the next turn asks for a different card
       later(() => {
         Kit.recordMistake();
         Kit.sfx.oops();
         Kit.replayClass(card, "wrong");
-        Kit.speak(card.dataset.word);
       }, FLIP_MS);
       later(() => flip(card, true), FLIP_MS + SHOW_WRONG_MS);
       later(() => Kit.afterSpeech(nextTurn, 0), FLIP_MS * 2 + SHOW_WRONG_MS);
@@ -293,8 +278,7 @@ window.Templates.hiddenCards = function (game) {
   });
   els.again.addEventListener("click", buildBoard);
   els.listen.addEventListener("click", () => {
-    if (state.mode !== "game" || !current()) return;
+    if (state.mode !== "game" || state.busy) return;
     sayWord();
-    resetIdle();
   });
 };

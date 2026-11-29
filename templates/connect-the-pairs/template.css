@@ -85,10 +85,6 @@
   color: var(--c);
 }
 
-.mcard.nudge {
-  animation: pop 0.5s ease-out;
-}
-
 /* The picture card's things (e.g. objects to count), in rows of five.
    A game whose card shows one big picture sets --set-size in its style.css. */
 .set {

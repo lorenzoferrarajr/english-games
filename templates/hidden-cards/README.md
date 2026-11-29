@@ -8,9 +8,9 @@ Recognise spoken words and remember where things are: the words are first seen a
 
 - A round uses one card per word. Each card is found once; the round ends when all are found.
 - Each turn asks for a card not found yet, and **different from the card asked last turn** (right or wrong), unless only one is left.
-- **Right card:** it flips face up, the word is said with praise, and the card disappears.
-- **Wrong card:** it flips face up, says its own name, and turns back over. The next turn asks for a different card.
-- **No hints:** cards never glow or give themselves away. A pause only repeats the word.
+- **Right card:** it flips face up, the child hears praise, and the card disappears.
+- **Wrong card:** it flips face up, then turns back over. The next turn asks for a different card.
+- **No hints:** cards never glow or give themselves away.
 - Taps are ignored while cards are flipping, swapping or celebrating.
 
 ## Gameplay
@@ -39,7 +39,6 @@ The card back uses the theme's `--accent` colour; the cards are laid out 4 per r
 | `swaps` | 3 | Pairs of cards that swap places after flipping. The main difficulty setting: 0 is a pure memory game, more swaps make the child follow the cards with their eyes. |
 | `distinctSwaps` | false | Use each card in at most one swap. Caps the number of swaps at the number of complete pairs on the board. |
 | `showWrongMs` | 1500 | Time a wrong card stays face up |
-| `idleMs` | 8000 | Pause before the word is said again |
 | `nextMs` | 1600 | Shortest wait after a right card (it also always waits for the praise to finish) |
 
 ## Games

@@ -137,7 +137,7 @@ The players are 6 years old, are still learning to read (in any language), and d
 ### Feedback and motivation
 - Positive, encouraging feedback for correct answers (sound, animation, stars, "Well done!").
 - Wrong answers get gentle feedback ("Try again!"), never a harsh buzzer, punishment, or lost lives. Let the child retry until correct.
-- **No hints.** A game never gives the answer away: no glowing or highlighted right answer, no saying the answer for the child. After a wrong answer or a pause it may only say the word or question again.
+- **No hints.** A game never gives the answer away: no glowing or highlighted right answer, no saying the answer for the child. After the prompt is spoken, repeat it only when the child uses the replay control.
 - Short sessions: a round should take roughly 1–3 minutes, ending with a celebration screen and a "Play again" button.
 - Randomise order of questions/answers so replaying stays fresh.
 

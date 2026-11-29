@@ -8,8 +8,8 @@ Recognise how a familiar spoken word is written.
 
 - Each word is asked once per round, in random order. Every question shows the full word set in shuffled positions.
 - The prompt is spoken. The child can replay it with the speaker button.
-- A wrong card wobbles and the prompt repeats. The child can retry without losing progress.
-- A right card cheers, earns a star and is spoken with praise before the next question.
+- A wrong card wobbles. The child can retry without losing progress.
+- A right card cheers, earns a star and gets spoken praise before the next question.
 
 ## Gameplay
 
@@ -28,9 +28,7 @@ The theme supplies the colours. Check the longest word in uppercase at tablet si
 
 ## Settings
 
-| Setting | Default | Description |
-| --- | --- | --- |
-| `idleMs` | 8000 | Time in milliseconds before an unanswered prompt is repeated. |
+The word list sets the round length.
 
 ## Games
 

@@ -18,7 +18,7 @@
 //     answerBy: "tiles",                             // optional: "tiles" (default) or "voice"
 //     asker: "🦉", answerer: "🧒",                    // optional: who asks, who answers
 //     endPicture: "★", endTitle: "Well done!", endSpeech: ["Well done! You did it!"], confetti: ["⭐"], // optional
-//     questions: 8, choices: 3, firstIdleMs: 6000, idleMs: 9000, // optional settings
+//     questions: 8, choices: 3, // optional settings
 //   });
 //
 // The page provides the top bar (#progress, #mute), an empty <main> and #celebrate.
@@ -31,8 +31,6 @@ window.Templates.askAndAnswer = function (game) {
   const SLOTS = game.slots;
   const QUESTIONS = game.questions || 8; // questions per round
   const CHOICES = game.choices || 3; // tiles offered for each gap
-  const FIRST_IDLE_MS = game.firstIdleMs || 6000; // idle time before the question is asked again, first question
-  const IDLE_MS = game.idleMs || 9000; // idle time before the question is asked again afterwards
   const ASKER = game.asker || "🦉";
   const ANSWERER = game.answerer || "🧒";
 
@@ -152,12 +150,10 @@ window.Templates.askAndAnswer = function (game) {
     index: 0,
     filled: {}, // gaps filled so far on this question: { slot: item }
     slotIndex: 0, // the gap to fill next (tiles)
-    idles: 0,
     useTiles: false, // this question is answered with tiles
     voiceOff: false, // speech recognition can't be used on this device: tiles for the rest
     busy: false,
     timers: [],
-    idleTimer: 0,
   };
 
   const mic =
@@ -172,7 +168,6 @@ window.Templates.askAndAnswer = function (game) {
   function clearTimers() {
     state.timers.forEach(clearTimeout);
     state.timers = [];
-    clearTimeout(state.idleTimer);
   }
 
   function show(name) {
@@ -279,7 +274,6 @@ window.Templates.askAndAnswer = function (game) {
   function nextQuestion() {
     state.filled = {};
     state.slotIndex = 0;
-    state.idles = 0;
     state.busy = false;
     state.useTiles = game.answerBy !== "voice" || state.voiceOff || !mic || !!Listen.note();
     if (mic) mic.cancel();
@@ -294,7 +288,6 @@ window.Templates.askAndAnswer = function (game) {
 
     if (state.index === 0 && !state.useTiles) askQuestion("Hold the microphone to speak.");
     else askQuestion();
-    resetIdle();
   }
 
   function showAnswerMode() {
@@ -337,7 +330,6 @@ window.Templates.askAndAnswer = function (game) {
 
   function answered() {
     state.busy = true;
-    clearTimeout(state.idleTimer);
     SLOT_ORDER.forEach((slot) => {
       state.filled[slot] = current()[slot];
     });
@@ -387,7 +379,6 @@ window.Templates.askAndAnswer = function (game) {
 
   function onTile(btn, s) {
     if (state.busy || s !== state.slotIndex) return;
-    resetIdle();
     const slot = SLOT_ORDER[s];
     if (btn.dataset.word === current()[slot].word) {
       state.filled[slot] = current()[slot];
@@ -409,17 +400,6 @@ window.Templates.askAndAnswer = function (game) {
       Kit.sfx.oops();
       Kit.replayClass(btn, "wobble");
     }
-  }
-
-  // If the child stops for a while, ask the question again (no hints: tiles never show themselves).
-  function resetIdle() {
-    clearTimeout(state.idleTimer);
-    state.idleTimer = setTimeout(() => {
-      if (state.busy || mic?.active()) return resetIdle();
-      state.idles++;
-      askQuestion();
-      resetIdle();
-    }, state.index === 0 && state.idles === 0 ? FIRST_IDLE_MS : IDLE_MS);
   }
 
   // ---------- Voice (speech recognition, ../../shared/listen.js) ----------
@@ -474,7 +454,6 @@ window.Templates.askAndAnswer = function (game) {
     Kit.replayClass(els.answer, "wobble");
     Kit.speak("Try again!");
     mic.waitForSpeech();
-    resetIdle();
   }
 
   function switchToTiles() {
@@ -488,7 +467,6 @@ window.Templates.askAndAnswer = function (game) {
     });
     renderAnswer();
     showAnswerMode();
-    resetIdle();
   }
 
   // ---------- End ----------
@@ -508,6 +486,5 @@ window.Templates.askAndAnswer = function (game) {
     if (state.busy) return;
     if (mic) mic.cancel(); // stop listening while the question is said again
     askQuestion();
-    resetIdle();
   });
 };
