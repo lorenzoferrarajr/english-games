@@ -140,6 +140,37 @@ window.Settings = (function () {
   // Pages restored with the browser's Back button skip loading; re-read the setting.
   window.addEventListener("pageshow", applyLetterCase);
 
+  // ---------- Fresh files after a release ----------
+  // On GitHub Pages, stamp.py adds <meta name="release"> to every page and writes
+  // release.txt. Browsers (and iPad home-screen apps) can keep an old page for a while,
+  // so when a page opens, or comes back on screen, ask for the current release and
+  // reload with a new address if this page is older. Never in the middle of a game:
+  // only on the games page or a game's start screen. Not on file:// or local testing.
+  const release = document.querySelector('meta[name="release"]');
+  const script = document.currentScript; // shared/settings.js (no src when build.py inlines it)
+  const releaseURL = script && script.src ? new URL("../release.txt", script.src) : null;
+
+  function checkRelease() {
+    if (!release || !releaseURL || !/^https?:/.test(location.protocol) || !window.fetch) return;
+    const screen = document.body && document.body.dataset.screen;
+    if (screen && screen !== "start") return;
+    fetch(releaseURL.href + "?t=" + Date.now(), { cache: "no-store" })
+      .then((r) => (r.ok ? r.text() : ""))
+      .then((latest) => {
+        latest = latest.trim();
+        if (!/^[\w-]+$/.test(latest) || latest === release.content) return;
+        const url = new URL(location.href);
+        if (url.searchParams.get("r") === latest) return; // already asked for it: don't loop
+        url.searchParams.set("r", latest);
+        location.replace(url.href);
+      })
+      .catch(() => {}); // offline: keep this version
+  }
+  window.addEventListener("pageshow", checkRelease);
+  document.addEventListener("visibilitychange", () => {
+    if (document.visibilityState === "visible") checkRelease();
+  });
+
   return {
     getLetterCase,
     setLetterCase,

@@ -64,7 +64,8 @@ function anything() {
 function browser() {
   const context = {
     console,
-    document: anything(),
+    // like an inlined script: no currentScript (settings.js then skips its release check)
+    document: new Proxy({ currentScript: null }, { get: (t, key) => (key in t ? t[key] : anything()) }),
     navigator: anything(),
     location: anything(),
     localStorage: { getItem: () => null, setItem() {}, removeItem() {} },

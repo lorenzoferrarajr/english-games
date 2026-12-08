@@ -69,6 +69,10 @@ node record.js --check    # just list what is missing
 
 It needs [Node](https://nodejs.org/) (no packages) and the AWS command line tool logged in with the `polly-voice-generation` profile (an IAM user allowed only `polly:SynthesizeSpeech`). Phrases without a recording are spoken by the device's voice.
 
+## Publishing
+
+Every push to `main` publishes the games on GitHub Pages (`.github/workflows/pages.yml`). `stamp.py` adds a fingerprint of each file to its address, so tablets always load the latest files after an update, even from a home-screen app; unchanged files stay cached.
+
 ## Stand-alone games
 
 ```

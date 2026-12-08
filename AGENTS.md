@@ -18,6 +18,8 @@ english-games/
 ├── apple-touch-icon.png  # Icon when the launcher is added to a tablet's home screen (inlined by build.py)
 ├── serve.py              # Local server with caching off, for testing on tablets (--https for the microphone)
 ├── build.py              # Packs each game into one self-contained HTML file in dist/ (not committed)
+├── stamp.py              # Prepares the site for GitHub Pages: file fingerprints, so every release loads fresh files
+├── .github/workflows/pages.yml  # Publishes the site with stamp.py on every push to main
 ├── record.js             # Records every phrase with Amazon Polly into each page's recordings.js (node record.js)
 ├── recordings.js         # The games page's recorded voice samples (made by record.js)
 ├── shared/
@@ -67,6 +69,7 @@ A **game template** (in `templates/<name>/`, see `templates/README.md`) is a kin
 
 - **Plain HTML, CSS and JavaScript only.** No frameworks, no bundlers, no `npm install`. A game must work by opening its `index.html` in a browser, with no build step.
 - `python3 build.py` (standard Python only) packs each game into one self-contained HTML file in `dist/`, for sharing a game on its own: it inlines every `<link rel="stylesheet">` and `<script src>` and fails if the page still needs any other file. So load files only with those two tags, and keep pictures inline (SVG or emoji). Never edit or commit `dist/`.
+- **Publishing:** every push to `main` publishes the site on GitHub Pages through `.github/workflows/pages.yml`, which runs `python3 stamp.py _site`. It adds each script's and stylesheet's fingerprint to its address (`kit.js?v=…`) and the release to page links and to `<meta name="release">`, and writes `release.txt`; `shared/settings.js` reloads the games page or a game's start screen when a newer release is out (never mid-game). So tablets never mix old and new files. Don't add version numbers to the source: load files with plain relative paths.
 - Prefer working from `file://`. Avoid ES module imports and `fetch()` of local files, which are blocked from `file://` in most browsers; use classic `<script src="...">` tags and keep word lists as JS arrays/objects instead of JSON files.
 - No external network dependencies at runtime (no CDNs, remote fonts, analytics or trackers). Everything needed ships in the repository.
 - No accounts, logins, ads, in-app purchases, or collection of personal data. `localStorage` is fine for things like stars earned or a mute setting.
