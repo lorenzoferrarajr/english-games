@@ -44,6 +44,7 @@ Link a written word to its meaning: read (or hear) a word and connect it to the 
 - [Count and Match](../../count-and-match/) (reference game): one … ten.
 - [Shape Match](../../shape-match/): circle, triangle, square, rectangle, oval, diamond, star, heart (2 boards of 4, one big shape per card).
 - [Classroom Match](../../classroom-match/): 12 classroom objects, on three boards of four.
+- [Action Match](../../actions-match/): 12 classroom actions, on three boards of four.
 
 ## Ideas
 

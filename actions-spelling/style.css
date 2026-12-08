@@ -1,0 +1,67 @@
+.cards {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  width: min(100%, 690px);
+  gap: clamp(8px, 1.6vmin, 16px);
+}
+
+.card-num {
+  display: grid;
+}
+
+.card-num svg {
+  width: clamp(38px, min(12vmin, 12dvh), 112px);
+}
+
+.card-word {
+  font-size: clamp(12px, 2.7vmin, 25px);
+}
+
+.numeral {
+  display: grid;
+  place-items: center;
+  padding: 8px;
+}
+
+#numeral-text {
+  display: grid;
+}
+
+#numeral-text svg {
+  width: clamp(114px, 22vmin, 188px);
+}
+
+.objects:empty {
+  display: none;
+}
+
+.slots {
+  gap: clamp(2px, 0.65vw, 8px);
+}
+
+.slot {
+  width: clamp(16px, 6.7vw, 72px);
+  height: clamp(42px, 10vmin, 90px);
+  border-width: 3px;
+  border-radius: clamp(6px, 1.8vmin, 16px);
+  font-size: clamp(13px, 5.2vw, 54px);
+}
+
+.slot.filled {
+  border-width: 3px;
+}
+
+.slot-separator {
+  min-width: 0.3em;
+  font-size: clamp(14px, 3.5vw, 35px);
+}
+
+.tiles {
+  gap: clamp(8px, 1.2vmin, 14px);
+  width: min(100%, 1040px);
+}
+
+.tile {
+  width: clamp(64px, 8.1vmin, 76px);
+  height: clamp(64px, 8.1vmin, 76px);
+  font-size: clamp(36px, 5.9vmin, 58px);
+}

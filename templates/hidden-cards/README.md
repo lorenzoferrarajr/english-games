@@ -46,6 +46,7 @@ The card back uses the theme's `--accent` colour; the cards are laid out 4 per r
 - [Halloween Memory](../../halloween-memory/) (reference game), invented by Flora, 6 years old, from Italy: ghost, bat, pumpkin, witch, cat, skeleton, monster, spider.
 - [Shape Memory](../../shape-memory/): circle, triangle, square, rectangle, oval, diamond, star, heart.
 - [Classroom Memory](../../classroom-memory/): 12 classroom objects, with eight cards swapping in four distinct pairs.
+- [Action Memory](../../actions-memory/): 12 classroom actions, with eight cards swapping in four distinct pairs.
 
 ## Ideas
 

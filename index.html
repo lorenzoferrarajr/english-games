@@ -59,6 +59,7 @@
     }
     .group-numbers { --group-bg: linear-gradient(115deg, #d3ebff, #afd9ff 62%, #e3d1fb); }
     .group-classroom { --group-bg: linear-gradient(115deg, #fff1a8, #ffda9b 62%, #fbc2b9); }
+    .group-actions { --group-bg: linear-gradient(115deg, #ffe0ec, #ffd0c2 62%, #ffe9a8); }
     .group-shapes { --group-bg: linear-gradient(115deg, #def5bd, #ade9cd 62%, #bfe8ff); }
     .group-halloween { --group-bg: linear-gradient(115deg, #eee1ff, #d9b8f4 62%, #ffce9e); }
     .game-group h2 {
@@ -127,6 +128,7 @@
       font-weight: bold;
     }
     .topic-classroom { background: #ffedb8; }
+    .topic-actions { background: #ffd9e4; }
     .topic-shapes { background: #d9f1e4; gap: 4px; }
     .topic-shapes span { width: 14px; height: 14px; }
     .topic-circle { border-radius: 50%; background: #e56e65; }
@@ -173,6 +175,7 @@
     .game-icon[data-game-type="connect-the-pairs"] { --icon-bg: #ffebda; --icon-ink: #985025; }
     .game-icon[data-game-type="ask-and-answer"] { --icon-bg: #ffe1ee; --icon-ink: #993e64; }
     .game-icon[data-game-type="repeat-after-me"] { --icon-bg: #dcf2f2; --icon-ink: #21686c; }
+    .game-icon[data-game-type="teacher-says"] { --icon-bg: #fff3c4; --icon-ink: #7a5a00; }
     .icon-card {
       display: grid;
       place-items: center;
@@ -462,6 +465,45 @@
         </a>
       </div>
     </section>
+    <section class="game-group group-actions" aria-labelledby="actions-heading">
+      <div class="group-art" data-topic="actions" aria-hidden="true"></div>
+      <h2 id="actions-heading">
+        <span class="topic-icon topic-actions" aria-hidden="true">✂️</span>
+        Classroom Actions
+      </h2>
+      <div class="games">
+        <a class="game" href="actions-teacher-says/index.html">
+          <span class="game-icon" data-game-type="teacher-says" aria-hidden="true"></span>
+          <span class="name">Teacher Says</span>
+          <span class="what">listen and do what the teacher says</span>
+        </a>
+        <a class="game" href="actions-words/index.html">
+          <span class="game-icon" data-game-type="listen-and-find" aria-hidden="true"></span>
+          <span class="name">Action Words</span>
+          <span class="what">listen and find the action</span>
+        </a>
+        <a class="game" href="actions-memory/index.html">
+          <span class="game-icon" data-game-type="hidden-cards" aria-hidden="true"></span>
+          <span class="name">Action Memory</span>
+          <span class="what">find the hidden action cards</span>
+        </a>
+        <a class="game" href="actions-match/index.html">
+          <span class="game-icon" data-game-type="connect-the-pairs" aria-hidden="true"></span>
+          <span class="name">Action Match</span>
+          <span class="what">connect actions to pictures</span>
+        </a>
+        <a class="game" href="actions-spelling/index.html">
+          <span class="game-icon" data-game-type="spell-the-word" aria-hidden="true"></span>
+          <span class="name">Action Spelling</span>
+          <span class="what">build actions with letter tiles</span>
+        </a>
+        <a class="game" href="actions-listen-and-read/index.html">
+          <span class="game-icon" data-game-type="listen-and-read" aria-hidden="true"></span>
+          <span class="name">Listen and Read Actions</span>
+          <span class="what">listen and tap the written action</span>
+        </a>
+      </div>
+    </section>
     <section class="game-group group-shapes" aria-labelledby="shapes-heading">
       <div class="group-art" data-topic="shapes" aria-hidden="true"></div>
       <h2 id="shapes-heading">
@@ -584,6 +626,7 @@
 
   <script src="shared/kit.js"></script>
   <script src="shared/classroom/objects.js"></script>
+  <script src="shared/actions/actions.js"></script>
   <script src="shared/shapes/shapes.js"></script>
   <script src="shared/halloween/characters.js"></script>
   <script>
@@ -604,6 +647,7 @@
       const topicArt = {
         numbers: ["🐥", "🐞", "🍓", "🍎"],
         classroom: drawings(Classroom.words, ["ruler", "crayons", "pencil", "exercise book"], "picture"),
+        actions: drawings(Actions.words, ["cut", "listen", "colour", "open"], "picture"),
         shapes: drawings(SHAPES, ["circle", "triangle", "star", "heart"]),
         halloween: drawings(CHARACTERS, ["ghost", "bat", "pumpkin", "cat"]),
       };
@@ -620,6 +664,7 @@
         "connect-the-pairs": '<span class="icon-card">a</span><span class="icon-link">↔</span><span class="icon-card">🖼️</span>',
         "ask-and-answer": '<span class="icon-bubble"><span>?</span></span><span class="icon-bubble"><span>✓</span></span>',
         "repeat-after-me": '<span class="icon-repeat">↻</span>🎤',
+        "teacher-says": '🧑‍🏫<span class="icon-link">→</span>👆',
       };
       document.querySelectorAll(".game-icon").forEach((icon) => {
         icon.innerHTML = gameIcons[icon.dataset.gameType];

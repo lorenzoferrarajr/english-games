@@ -48,6 +48,7 @@ Optional fields, with their defaults:
 - [Halloween](../../halloween-words/) (reference game): ghost, bat, pumpkin, witch, cat, skeleton, monster, spider.
 - [Shapes](../../shapes/): circle, triangle, square, rectangle, oval, diamond, star, heart.
 - [Classroom Words](../../classroom-words/): 12 classroom objects, each asked once per round.
+- [Action Words](../../actions-words/): 12 classroom actions (verbs), drawn as a child doing them, each asked once per round.
 
 ## Ideas
 

@@ -20,6 +20,12 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 | [Classroom Match](classroom-match/) | Connect each classroom word to its picture |
 | [Classroom Spelling](classroom-spelling/) | Build each classroom word from letter tiles |
 | [Classroom Listen and Read](classroom-listen-and-read/) | Hear a classroom word and tap its written match |
+| [Teacher Says](actions-teacher-says/) | Twelve classroom actions (sit down, stand up, look, listen, be quiet, colour, copy, cut, glue, open, close, write): hear an instruction ("Open the book!") and do it on the picture |
+| [Action Words](actions-words/) | The same actions: listen and tap the matching picture |
+| [Action Memory](actions-memory/) | Listen and find the hidden action pictures |
+| [Action Match](actions-match/) | Connect each action word to its picture |
+| [Action Spelling](actions-spelling/) | Build each action word from letter tiles |
+| [Listen and Read Actions](actions-listen-and-read/) | Hear an action and tap its written match |
 | [Shapes](shapes/) | Eight shapes (circle, triangle, square, rectangle, oval, diamond, star, heart): listen and tap the right shape |
 | [Shape Match](shape-match/) | How the shape names are written: connect each name to its shape |
 | [Shape Memory](shape-memory/) | The same shapes, as a listening and memory game |
