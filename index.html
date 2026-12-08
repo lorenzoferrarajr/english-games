@@ -623,7 +623,7 @@
     <div class="setting setting-voice">
       <span id="voice-label" class="setting-label">Voice</span>
       <div id="voices" class="voices" role="group" aria-labelledby="voice-label"></div>
-      <p id="voice-note" class="note" hidden>The voice chosen before isn't on this device, so Default is used.</p>
+      <p id="voice-note" class="note" hidden>The voice chosen before isn't on this device, so the first voice in the list is used.</p>
     </div>
   </dialog>
 
@@ -632,10 +632,10 @@
   <script src="shared/actions/actions.js"></script>
   <script src="shared/shapes/shapes.js"></script>
   <script src="shared/halloween/characters.js"></script>
+  <script src="recordings.js"></script>
   <script>
     (function () {
       "use strict";
-      const SAMPLE = "one, two, three, ghost";
       const caseButtons = document.querySelectorAll(".choice button[data-case]");
       const speedButtons = document.querySelectorAll(".choice button[data-speed]");
       const cupRewardButtons = document.querySelectorAll(".choice button[data-cup-reward]");
@@ -709,8 +709,9 @@
       });
 
       // ---------- Voice ----------
-      // One row per British English voice name on this device, plus "Default" at the top.
-      // `name` is what gets saved ("" = Default); the games use the best version of it.
+      // The recorded voices first (Default is the first one), then the device's own
+      // default voice and one row per British English voice name on this device.
+      // `name` is what gets saved (see VOICE_KEY in shared/settings.js).
       function voiceRow(name, label, detail) {
         const row = document.createElement("div");
         row.className = "voice-row";
@@ -734,9 +735,10 @@
         playBtn.type = "button";
         playBtn.className = "voice-play";
         playBtn.textContent = "▶";
-        playBtn.setAttribute("aria-label", "Hear " + (name || "Default"));
+        const heard = name === Kit.DEVICE_DEFAULT ? "the device voice" : name.replace(Kit.RECORDED_PREFIX, "");
+        playBtn.setAttribute("aria-label", "Hear " + (heard || "Default"));
         playBtn.addEventListener("click", () => {
-          Kit.speakWith({ voice: name, speed: Settings.getSpeed() }, SAMPLE);
+          Kit.speakWith({ voice: name, speed: Settings.getSpeed() }, Settings.VOICE_SAMPLE);
         });
 
         row.append(pickBtn, playBtn);
@@ -753,16 +755,26 @@
       function renderVoices() {
         const voices = Settings.britishVoices();
         const saved = Settings.getVoice();
-        const savedVoice = Settings.voiceFor(saved); // also finds a voice saved by an older version
-        const savedHere = !saved || !!savedVoice;
-        const selected = savedVoice ? savedVoice.name : "";
+        const recorded = Kit.recordedVoices();
+        const defaultRow = recorded.length ? Kit.RECORDED_PREFIX + recorded[0] : "";
+        const special = !saved || saved.startsWith(Kit.RECORDED_PREFIX) || saved === Kit.DEVICE_DEFAULT;
+        const savedVoice = special ? null : Settings.voiceFor(saved); // also finds a voice saved by an older version
+        const savedHere = special || !!savedVoice;
+        let selected = savedVoice ? savedVoice.name : defaultRow;
+        if (saved === Kit.DEVICE_DEFAULT) selected = recorded.length ? Kit.DEVICE_DEFAULT : "";
+        if (saved.startsWith(Kit.RECORDED_PREFIX) && recorded.includes(saved.slice(Kit.RECORDED_PREFIX.length))) selected = saved;
 
         voiceList.innerHTML = "";
-        // Default: a known good British voice if there is one, otherwise the device's own
+        recorded.forEach((voice) => {
+          voiceList.appendChild(voiceRow(Kit.RECORDED_PREFIX + voice, nameSpan(voice), "Recorded voice"));
+        });
+        // The device's default: a known good British voice if there is one, otherwise its own
         const def = Kit.defaultVoice();
         const defLabel = document.createElement("span");
-        defLabel.textContent = "Default";
-        voiceList.appendChild(voiceRow("", defLabel, def ? nameSpan(def.name) : "This device's own voice"));
+        defLabel.textContent = recorded.length ? "Device voice" : "Default";
+        voiceList.appendChild(
+          voiceRow(recorded.length ? Kit.DEVICE_DEFAULT : "", defLabel, def ? nameSpan(def.name) : "This device's own voice")
+        );
         // One row per name (Settings.britishVoices() keeps the best version of each)
         voices.forEach((v) => voiceList.appendChild(voiceRow(v.name, nameSpan(v.name), null)));
 

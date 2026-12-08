@@ -362,3 +362,6 @@ window.Templates.connectThePairs = function (game) {
     if (document.body.dataset.screen === "game") redrawLines();
   });
 };
+
+// Everything this template can say for a game's content: record.js records it.
+window.Templates.connectThePairs.phrases = (game) => [...game.words.map((w) => w.word), ...Kit.commonPhrases(game)];

@@ -290,3 +290,9 @@ window.Templates.teacherSays = function (game) {
     sayInstruction();
   });
 };
+
+// Everything this template can say for a game's content: record.js records it.
+window.Templates.teacherSays.phrases = (game) => [
+  ...game.words.flatMap((w) => [w.word, w.say || w.word]),
+  ...Kit.commonPhrases(game),
+];

@@ -41,11 +41,13 @@ halloween-words/     # a game made from it
 The game's `index.html` loads, in this order:
 
 - `<head>`: `../shared/settings.js`, `../shared/base.css`, a theme if any (`../shared/halloween/theme.css`), `../templates/<name>/template.css`, the game's `style.css` if any.
-- End of `<body>`: `../shared/kit.js`, `../templates/<name>/template.js`, any shared content (`../shared/halloween/characters.js`), the game's `game.js`.
+- End of `<body>`: `../shared/kit.js`, `../templates/<name>/template.js`, any shared content (`../shared/halloween/characters.js`), the game's `game.js`, then its `recordings.js` (the recorded voices, made by `node record.js`).
 
 The page itself only has the parts every game has: the top bar (🏠, progress, 🔊), the `<template id="game-info">` panel, an empty `<main>` that the template fills, and the `#celebrate` layer. A theme can add background markup (the Halloween night sky).
 
 The templates write all their texts in lowercase (the letter case comes from Settings) and use the theme's colours (`--card`, `--card-light`, `--accent`, `--hint`, … from `shared/base.css` or a theme), so the same template works on a light page or on the Halloween night sky.
+
+Every `template.js` also has `Templates.<name>.phrases(game)`: everything the template can say for a game's content, including `Kit.commonPhrases(game)` (praise and the end of a round). `record.js` uses it to record every phrase; anything missing from it is said by the device's voice instead.
 
 ## Rules every template follows
 

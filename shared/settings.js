@@ -12,7 +12,10 @@ window.Settings = (function () {
   "use strict";
 
   const CASE_KEY = "english-games.letter-case";
-  const VOICE_KEY = "english-games.voice"; // name of the chosen voice; "" = Default
+  // The chosen voice: "" = Default (the first recorded voice), "recorded:Amy" = a recorded
+  // voice (see Kit.addRecordings), "device" = the device's own default voice, any other
+  // value = the name of a device voice.
+  const VOICE_KEY = "english-games.voice";
   const SPEED_KEY = "english-games.speed";
   const CUP_REWARD_KEY = "english-games.cup-reward";
 
@@ -98,6 +101,9 @@ window.Settings = (function () {
     return byURI ? list.find((v) => v.name === byURI.name) || null : null;
   }
 
+  // What the ▶ buttons next to the voices say (recorded for the games page by record.js)
+  const VOICE_SAMPLE = "one, two, three, ghost";
+
   // The saved voice ("" = Default).
   function getVoice() {
     return read(VOICE_KEY) || "";
@@ -147,5 +153,6 @@ window.Settings = (function () {
     getCupReward,
     setCupReward,
     SPEEDS,
+    VOICE_SAMPLE,
   };
 })();

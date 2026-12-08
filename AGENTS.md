@@ -18,6 +18,8 @@ english-games/
 ├── apple-touch-icon.png  # Icon when the launcher is added to a tablet's home screen (inlined by build.py)
 ├── serve.py              # Local server with caching off, for testing on tablets (--https for the microphone)
 ├── build.py              # Packs each game into one self-contained HTML file in dist/ (not committed)
+├── record.js             # Records every phrase with Amazon Polly into each page's recordings.js (node record.js)
+├── recordings.js         # The games page's recorded voice samples (made by record.js)
 ├── shared/
 │   ├── base.css          # Common look: colours, top bar, buttons, end screen, animations, touch CSS
 │   ├── kit.js            # window.Kit: speech, sound effects, mute, screens, progress dots, celebrations
@@ -31,6 +33,7 @@ english-games/
 └── <game-name>/          # kebab-case, e.g. animal-sounds, color-match
     ├── index.html        # Entry point; must open and work on its own. Loads its template.
     ├── game.js           # The content passed to the template: words, pictures, texts, settings
+    ├── recordings.js     # Every phrase the game says, recorded (made by record.js: don't edit)
     ├── style.css         # Optional: the game's own colours or decorations
     └── assets/           # Optional: images/, audio/
 ```
@@ -38,7 +41,7 @@ english-games/
 Rules:
 - Folder names are lowercase `kebab-case` and describe the game (`fruit-memory`, `count-the-stars`).
 - Every game folder has an `index.html` entry point.
-- Games are independent: no game imports files from another game's folder. Common code lives in `shared/` and `templates/` and is loaded with relative paths: `../shared/base.css`, then a theme, then `../templates/<name>/template.css`, then the game's `style.css`; `../shared/kit.js`, then `../templates/<name>/template.js`, then the game's `game.js`.
+- Games are independent: no game imports files from another game's folder. Common code lives in `shared/` and `templates/` and is loaded with relative paths: `../shared/base.css`, then a theme, then `../templates/<name>/template.css`, then the game's `style.css`; `../shared/kit.js`, then `../templates/<name>/template.js`, then the game's `game.js`, then its `recordings.js`.
 - Every page loads `../shared/settings.js` in `<head>`, before the stylesheets, so settings chosen on the index page (letter case, voice, speed) apply to it. Settings are per device, in `localStorage`.
 - All text is shown in UPPERCASE or lowercase depending on that setting (CSS `text-transform` in `shared/base.css`). Write words in lowercase in the code, never hard-code capitals for case, and make sure the longest word fits in capitals.
 - Optional information panel: a game can add `<template id="game-info">…</template>` to its `index.html` (rules, what it teaches, who invented it, …). `Kit` then adds an ℹ️ button to the top bar that shows it; speech and sounds pause while it is open. No template, no button. Keep it short, written for grown-ups, and in sync with the game's `README.md`.
@@ -102,9 +105,10 @@ A **game template** (in `templates/<name>/`, see `templates/README.md`) is a kin
   - Don't pick "the first en-GB voice": iOS lists novelty voices that can sound odd or stay silent. Choose a known voice by name, or only set `utterance.lang` and let the device pick.
   - Tablet audio output can take time to wake up. With Web Audio available, `Kit.speak()` starts a very quiet, briefly faded-in signal 300 ms before each spoken prompt. The first tap unlocks the iOS synthesizer with a silent utterance while the output warms up.
   - Silent mode mutes web audio on iPad; `navigator.audioSession.type = "playback"` (Safari 17+) lets it play.
-- Voice and speed: chosen in Settings (the ⚙️ button on the games list). `Kit.speak()` reads them every time it speaks, so changes apply at once (also after the Back button). Speeds: slow 0.6×, normal 0.8× (default), fast 1.0×. The voice list shows the device's British English voices (`en-GB`, also `en_GB`), **one per name**: Apple devices list the same voice several times (premium, enhanced, compact, super-compact, sometimes exact duplicates), so `Settings.britishVoices()` keeps the best version of each. Voices are saved **by name** and resolved with `Settings.voiceFor()`, so "Daniel" means the best Daniel on each device. "Default" = a known good British voice by name, otherwise the device's own voice with `lang = "en-GB"`; a saved voice that isn't on the device falls back to Default. Games never pass their own voice or rate; `Kit.speakWith({ voice, speed }, ...)` is only for the ▶ samples in Settings.
+- Voice and speed: chosen in Settings (the ⚙️ button on the games list). `Kit.speak()` reads them every time it speaks, so changes apply at once (also after the Back button). Speeds: slow 0.6×, normal 0.8× (default), fast 1.0×, for recordings too. The list starts with the recorded voices, then "Device voice" (the device's default, saved as `device`), then the device's voices. The voice list shows the device's British English voices (`en-GB`, also `en_GB`), **one per name**: Apple devices list the same voice several times (premium, enhanced, compact, super-compact, sometimes exact duplicates), so `Settings.britishVoices()` keeps the best version of each. Voices are saved **by name** and resolved with `Settings.voiceFor()`, so "Daniel" means the best Daniel on each device. The device's default voice = a known good British voice by name, otherwise the device's own voice with `lang = "en-GB"`; a saved voice that isn't on the device falls back to Default (the first recorded voice). Games never pass their own voice or rate; `Kit.speakWith({ voice, speed }, ...)` is only for the ▶ samples in Settings.
 - Start the next question with `Kit.afterSpeech(fn)`, not a fixed timer: it waits until the voice has finished (praise included), so slow speech is never cut off.
 - To check audio on a new device, open `shared/audio-check.html` on it.
+- **Recorded voices.** Every phrase is pre-recorded with Amazon Polly (generative Brian and Amy, chosen in Settings; Brian is Default) into the page's `recordings.js`, which calls `Kit.addRecordings()`. `Kit.speak()` plays the recording when every phrase of the call has one, through a single `<audio>` element (unlocked in the first tap, and keeping the pitch at slower speeds); otherwise the device's voice says them, and the console warns about the missing phrase. Phrases are matched ignoring capitals and extra spaces. Each template's `phrases(game)` lists everything it can say for a game's content (with `Kit.commonPhrases(game)` for praise and the end of a round): when a template starts saying something new, add it there. After changing words or phrases, run `node record.js` (Node without packages, plus the `aws` command line tool with the `polly-voice-generation` profile; only new phrases are recorded) and commit the `recordings.js` files. `node record.js --check` lists what is missing. Network access is only needed while recording, never in the games.
 - **Speech recognition is an experiment**, only in the Ask and Answer template with `answerBy: "voice"` (What Shape Is It? (speak)) and the Repeat After Me template (Say the Shapes), through `shared/listen.js`. It breaks the no-network and no-personal-data rules (the browser may send the child's voice to Apple or Google), so it is only used where the game's information panel says so, and the game has a fallback when speech recognition is missing or fails (tiles in Ask and Answer, a grown-up's 👍 in Repeat After Me; never because the child's answer is wrong). Use `Listen.mic()`: the child taps 🎤 after the voice has finished and speaks when it turns green. The browser checks the answer when the child finishes speaking. It needs https or localhost: test on tablets with `python3 serve.py --https`. Don't add it to other templates without asking.
 - `speechSynthesis.getVoices()` may be empty at first; listen for `voiceschanged`. Always set `utterance.lang` (e.g. `"en-GB"`).
 - Don't assume a device has a particular voice installed; recorded audio files are the most reliable option when quality matters.
@@ -172,6 +176,7 @@ There is no automated test suite. Before considering a game done:
 - [ ] New `kebab-case` folder with `index.html`
 - [ ] Clear learning goal and small word set
 - [ ] Spoken audio for every taught word, plus a start button and mute button
+- [ ] Recorded: `node record.js <game-name>` made its `recordings.js`, loaded after `game.js`, and `node record.js --check` finds nothing missing
 - [ ] Fully playable by touch on iPad and Android tablets (no hover, no accidental zoom/scroll); also works with a mouse
 - [ ] No network; `python3 build.py <game-name>` builds it and the single file works on its own
 - [ ] Gentle feedback, end-of-round celebration, "Play again"

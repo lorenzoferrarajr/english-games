@@ -213,3 +213,6 @@ window.Templates.listenAndFind = function (game) {
     sayWord();
   });
 };
+
+// Everything this template can say for a game's content: record.js records it.
+window.Templates.listenAndFind.phrases = (game) => [...game.words.map((w) => w.word), ...Kit.commonPhrases(game)];

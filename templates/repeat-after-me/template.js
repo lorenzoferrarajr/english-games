@@ -30,14 +30,7 @@ window.Templates.repeatAfterMe = function (game) {
   const SLOTS = game.slots;
   const TEACHER = game.teacher || "🦜";
 
-  // Each line as a list of parts: { text } a plain word, { slot } a word to say, { article: true }
-  const parse = (say) =>
-    say.split(/\s+/).map((w) => {
-      const m = w.match(/^\{(\w+)\}$/);
-      if (!m) return { text: w };
-      if (m[1] === "a") return { article: true };
-      return { slot: m[1] };
-    });
+  const { parse, lineWords, lineText } = window.Templates.repeatAfterMe.lineHelpers;
   const LINES = game.lines.map((l) => ({ parts: parse(l.say), count: l.count || 1 }));
   // The kinds of words used, in the order they first appear
   const SLOT_ORDER = [];
@@ -46,25 +39,6 @@ window.Templates.repeatAfterMe = function (game) {
       if (p.slot && !SLOT_ORDER.includes(p.slot)) SLOT_ORDER.push(p.slot);
     })
   );
-
-  // ---------- Lines ----------
-  // The words of a line for a choice { slot: item }; "a" becomes "an" before a vowel letter
-  function lineWords(parts, choice) {
-    return parts.map((p, i) => {
-      if (p.text) return { text: p.text };
-      if (p.slot) return { text: choice[p.slot].word, item: choice[p.slot] };
-      const next = parts.slice(i + 1).find((q) => !q.article);
-      const nextWord = next && (next.text || choice[next.slot].word);
-      return { text: nextWord && /^[aeiou]/i.test(nextWord) ? "an" : "a" };
-    });
-  }
-
-  // As spoken and written: a capital first letter; a full stop when it is a sentence
-  function lineText(parts, choice) {
-    const s = lineWords(parts, choice).map((w) => w.text).join(" ");
-    const sentence = parts.some((p) => p.text);
-    return s.charAt(0).toUpperCase() + s.slice(1) + (sentence ? "." : "");
-  }
 
   // ---------- Screens ----------
   document.querySelector("main").innerHTML = `
@@ -353,4 +327,60 @@ window.Templates.repeatAfterMe = function (game) {
   els.said.addEventListener("click", () => {
     if (!state.busy) saidIt();
   });
+};
+
+// The lines as text, used by the game and by phrases(): parse(say) splits a line into
+// parts, lineWords(parts, choice) gives its words and lineText(parts, choice) its text.
+window.Templates.repeatAfterMe.lineHelpers = (function () {
+  "use strict";
+
+  // Each line as a list of parts: { text } a plain word, { slot } a word to say, { article: true }
+  const parse = (say) =>
+    say.split(/\s+/).map((w) => {
+      const m = w.match(/^\{(\w+)\}$/);
+      if (!m) return { text: w };
+      if (m[1] === "a") return { article: true };
+      return { slot: m[1] };
+    });
+
+  // The words of a line for a choice { slot: item }; "a" becomes "an" before a vowel letter
+  function lineWords(parts, choice) {
+    return parts.map((p, i) => {
+      if (p.text) return { text: p.text };
+      if (p.slot) return { text: choice[p.slot].word, item: choice[p.slot] };
+      const next = parts.slice(i + 1).find((q) => !q.article);
+      const nextWord = next && (next.text || choice[next.slot].word);
+      return { text: nextWord && /^[aeiou]/i.test(nextWord) ? "an" : "a" };
+    });
+  }
+
+  // As spoken and written: a capital first letter; a full stop when it is a sentence
+  function lineText(parts, choice) {
+    const s = lineWords(parts, choice).map((w) => w.text).join(" ");
+    const sentence = parts.some((p) => p.text);
+    return s.charAt(0).toUpperCase() + s.slice(1) + (sentence ? "." : "");
+  }
+
+  return { parse, lineWords, lineText };
+})();
+
+// Everything this template can say for a game's content: record.js records it.
+window.Templates.repeatAfterMe.phrases = (game) => {
+  const { parse, lineText } = window.Templates.repeatAfterMe.lineHelpers;
+  const lines = game.lines.map((l) => {
+    const parts = parse(l.say);
+    // Every choice of one item for each word to say, in every combination
+    const choices = parts
+      .filter((p) => p.slot)
+      .reduce((list, p) => list.flatMap((c) => game.slots[p.slot].map((item) => ({ ...c, [p.slot]: item }))), [{}]);
+    return choices.map((choice) => lineText(parts, choice));
+  });
+  return [
+    "Repeat after me!",
+    "Tap the microphone, then speak when it turns green.",
+    ...Object.values(game.slots).flatMap((items) => items.map((item) => item.word)),
+    ...lines.flat(),
+    "Try again!",
+    ...Kit.commonPhrases(game),
+  ];
 };

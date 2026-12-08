@@ -131,3 +131,6 @@ window.Templates.listenAndRead = function (game) {
   });
   listen.addEventListener("click", () => sayPrompt());
 };
+
+// Everything this template can say for a game's content: record.js records it.
+window.Templates.listenAndRead.phrases = (game) => ["Listen and tap the word.", ...game.words, ...Kit.commonPhrases(game)];

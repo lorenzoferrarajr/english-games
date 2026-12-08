@@ -44,7 +44,7 @@ The **⚙️** button on the games page opens **Settings**. They apply to every 
 - **Letters:** UPPERCASE (ABC) or lowercase (abc).
 - **Speed:** slow, normal or fast speech.
 - **Rewards:** Single cup gives the same completion cup for every round. Three cups is the default and awards gold for zero mistakes, silver for one or two, and bronze for three or more.
-- **Voice:** any British English voice the device has, or *Default*. Tap ▶ next to a voice to hear a sample. If a saved voice isn't available (another tablet, a system update), the games use Default.
+- **Voice:** a recorded voice, *Brian* (the default) or *Amy*, or any British English voice the device has. Tap ▶ next to a voice to hear a sample. If a saved device voice isn't available (another tablet, a system update), the games use Brian. Anything without a recording is said by the device's voice.
 
 The **ℹ️** button on the games page opens **Accessibility help**, with steps for adding a UK English voice and allowing the microphone for the two speaking games on iOS, iPadOS, macOS and Android.
 
@@ -57,6 +57,17 @@ python3 serve.py
 Then open the address it prints, on the computer or on a tablet connected to the same Wi-Fi. (`serve.py` is a plain web server with browser caching turned off, so tablets always load the latest version.) For a quick look, you can also just open `index.html` in a browser.
 
 Playing needs no build step: everything is plain HTML, CSS and JavaScript. See [AGENTS.md](AGENTS.md) for how the project is organised and how to add a game.
+
+## Recorded voices
+
+The words and sentences are pre-recorded with [Amazon Polly](https://aws.amazon.com/polly/) (generative voices Brian and Amy), so they sound the same on every device and need no internet. Each game has a `recordings.js` with its phrases as mp3 files. After adding a game or changing its words, record what is new:
+
+```
+node record.js            # record the missing phrases of every game (only new phrases are paid for)
+node record.js --check    # just list what is missing
+```
+
+It needs [Node](https://nodejs.org/) (no packages) and the AWS command line tool logged in with the `polly-voice-generation` profile (an IAM user allowed only `polly:SynthesizeSpeech`). Phrases without a recording are spoken by the device's voice.
 
 ## Stand-alone games
 

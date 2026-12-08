@@ -34,34 +34,8 @@ window.Templates.askAndAnswer = function (game) {
   const ASKER = game.asker || "🦉";
   const ANSWERER = game.answerer || "🧒";
 
-  // The answer as a list of parts: { text } plain words, { slot } a gap, { article: true }.
-  const PARTS = game.answer.split(/\s+/).map((w) => {
-    const m = w.match(/^\{(\w+)\}$/);
-    if (!m) return { text: w };
-    if (m[1] === "a") return { article: true };
-    return { slot: m[1] };
-  });
-  const SLOT_ORDER = PARTS.filter((p) => p.slot).map((p) => p.slot); // the gaps, left to right
-
-  // ---------- Sentences ----------
-  const startsWithVowel = (word) => /^[aeiou]/i.test(word);
-
-  // The words of the answer for a choice { slot: item }; gaps not chosen yet are null.
-  function answerWords(choice) {
-    return PARTS.map((p, i) => {
-      if (p.text) return p.text;
-      if (p.slot) return choice[p.slot] ? choice[p.slot].word : null;
-      // article: "an" before a vowel sound (we go by the letter: "an orange", "an oval")
-      const next = PARTS.slice(i + 1).find((q) => !q.article);
-      const nextWord = next && (next.text || (choice[next.slot] && choice[next.slot].word));
-      return nextWord && startsWithVowel(nextWord) ? "an" : "a";
-    });
-  }
-
-  function sentence(choice) {
-    const s = answerWords(choice).join(" ") + ".";
-    return s.charAt(0).toUpperCase() + s.slice(1);
-  }
+  // The answer sentence: its parts, its gaps and its words for a choice (see answerText below)
+  const { PARTS, SLOT_ORDER, answerWords, sentence } = window.Templates.askAndAnswer.answerText(game);
 
   const capital = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
@@ -487,4 +461,56 @@ window.Templates.askAndAnswer = function (game) {
     if (mic) mic.cancel(); // stop listening while the question is said again
     askQuestion();
   });
+};
+
+// The answer of a game as text, used by the game and by phrases():
+// PARTS (the answer as a list of parts: { text } plain words, { slot } a gap, { article: true }),
+// SLOT_ORDER (the gaps, left to right), answerWords(choice) and sentence(choice).
+window.Templates.askAndAnswer.answerText = function (game) {
+  const PARTS = game.answer.split(/\s+/).map((w) => {
+    const m = w.match(/^\{(\w+)\}$/);
+    if (!m) return { text: w };
+    if (m[1] === "a") return { article: true };
+    return { slot: m[1] };
+  });
+  const SLOT_ORDER = PARTS.filter((p) => p.slot).map((p) => p.slot); // the gaps, left to right
+
+  const startsWithVowel = (word) => /^[aeiou]/i.test(word);
+
+  // The words of the answer for a choice { slot: item }; gaps not chosen yet are null.
+  function answerWords(choice) {
+    return PARTS.map((p, i) => {
+      if (p.text) return p.text;
+      if (p.slot) return choice[p.slot] ? choice[p.slot].word : null;
+      // article: "an" before a vowel sound (we go by the letter: "an orange", "an oval")
+      const next = PARTS.slice(i + 1).find((q) => !q.article);
+      const nextWord = next && (next.text || (choice[next.slot] && choice[next.slot].word));
+      return nextWord && startsWithVowel(nextWord) ? "an" : "a";
+    });
+  }
+
+  function sentence(choice) {
+    const s = answerWords(choice).join(" ") + ".";
+    return s.charAt(0).toUpperCase() + s.slice(1);
+  }
+
+  return { PARTS, SLOT_ORDER, answerWords, sentence };
+};
+
+// Everything this template can say for a game's content: record.js records it.
+window.Templates.askAndAnswer.phrases = (game) => {
+  const { SLOT_ORDER, sentence } = window.Templates.askAndAnswer.answerText(game);
+  // Every answer: one item for each gap, in every combination
+  const choices = SLOT_ORDER.reduce(
+    (list, slot) => list.flatMap((c) => game.slots[slot].map((item) => ({ ...c, [slot]: item }))),
+    [{}]
+  );
+  return [
+    game.question.charAt(0).toUpperCase() + game.question.slice(1),
+    ...(game.answerBy === "voice" ? ["Tap the microphone, then speak when it turns green."] : []),
+    ...Object.values(game.slots).flatMap((items) => items.map((item) => item.word)),
+    ...choices.map(sentence),
+    "Try again!",
+    ...Kit.commonPhrases(game),
+  ];
 };

@@ -152,26 +152,181 @@ window.Kit = (function () {
 
   let pendingSpeech = 0; // timer of a word waiting for its "space"
 
+  // ---------- Recorded voices ----------
+  // Each page can load a recordings.js (made by record.js with Amazon Polly) that calls
+  // Kit.addRecordings({ Brian: { "phrase": "<mp3 as base64>", … }, Amy: { … } }).
+  // Phrases are found by their text, ignoring capitals and extra spaces. When every
+  // phrase of a speak() has a recording, the recording plays; otherwise the device's
+  // voice says them all (so a game without recordings works as before).
+  const RECORDED_VOICES = ["Brian", "Amy"]; // the first one is Default
+  const RECORDED_PREFIX = "recorded:"; // saved setting for a recorded voice, e.g. "recorded:Amy"
+  const DEVICE_DEFAULT = "device"; // saved setting for the device's own default voice
+  const CLIP_GAP_MS = 200; // pause between two recorded phrases
+  const recordings = {}; // voice name -> { phrase key: base64 mp3 }
+  const clipURLs = {}; // "voice|key" -> blob URL, made the first time a clip plays
+  const warned = new Set(); // phrases already reported as missing
+
+  const phraseKey = (text) => String(text).trim().replace(/\s+/g, " ").toLowerCase();
+
+  function addRecordings(voices) {
+    Object.keys(voices).forEach((voice) => {
+      recordings[voice] = Object.assign(recordings[voice] || {}, voices[voice]);
+    });
+  }
+
+  // Recorded voices this page has clips for, Default first.
+  function recordedVoices() {
+    return RECORDED_VOICES.filter((v) => recordings[v] && Object.keys(recordings[v]).length);
+  }
+
+  // The recorded voice to use for a voice setting, or null for the device's voice.
+  // "" (Default), a recorded voice, or a device voice this device doesn't have
+  // all mean a recorded voice.
+  function recordedVoiceFor(wanted) {
+    const available = recordedVoices();
+    if (!available.length || wanted === DEVICE_DEFAULT) return null;
+    if (wanted && wanted.startsWith(RECORDED_PREFIX)) {
+      const name = wanted.slice(RECORDED_PREFIX.length);
+      return available.includes(name) ? name : available[0];
+    }
+    // A device voice: use it if the device has it (or hasn't listed its voices yet)
+    if (wanted && window.Settings && (Settings.voiceFor(wanted) || !Settings.britishVoices().length)) return null;
+    return available[0];
+  }
+
+  function clipURL(voice, text) {
+    const id = voice + "|" + phraseKey(text);
+    if (!clipURLs[id]) {
+      const bytes = Uint8Array.from(atob(recordings[voice][phraseKey(text)]), (c) => c.charCodeAt(0));
+      clipURLs[id] = URL.createObjectURL(new Blob([bytes], { type: "audio/mpeg" }));
+    }
+    return clipURLs[id];
+  }
+
+  // A very short silent WAV, played inside the first tap to unlock the player on iOS.
+  function silentURL() {
+    const samples = 400; // 50 ms at 8 kHz
+    const buf = new DataView(new ArrayBuffer(44 + samples * 2));
+    const text = (at, s) => [...s].forEach((c, i) => buf.setUint8(at + i, c.charCodeAt(0)));
+    text(0, "RIFF");
+    buf.setUint32(4, 36 + samples * 2, true);
+    text(8, "WAVEfmt ");
+    buf.setUint32(16, 16, true);
+    buf.setUint16(20, 1, true); // PCM
+    buf.setUint16(22, 1, true); // mono
+    buf.setUint32(24, 8000, true);
+    buf.setUint32(28, 16000, true);
+    buf.setUint16(32, 2, true);
+    buf.setUint16(34, 16, true);
+    text(36, "data");
+    buf.setUint32(40, samples * 2, true);
+    return URL.createObjectURL(new Blob([buf], { type: "audio/wav" }));
+  }
+
+  // One <audio> element plays every clip: iOS lets a page play an element from a timer
+  // once it was played inside a tap. (Web Audio can't slow speech down without making
+  // the voice deeper; <audio> keeps the pitch.)
+  let player = null;
+  let clipQueue = []; // phrases still to play
+  let clipBusy = false; // a clip is playing, or the gap after it
+  let clipGapTimer = 0;
+  let clipRate = 1;
+
+  function getPlayer() {
+    if (!player && typeof Audio !== "undefined") {
+      player = new Audio();
+      player.preload = "auto";
+      player.preservesPitch = true;
+      player.webkitPreservesPitch = true;
+      player.addEventListener("ended", () => {
+        if (!clipBusy) return;
+        clipGapTimer = setTimeout(playNextClip, clipQueue.length ? CLIP_GAP_MS : 0);
+      });
+      player.addEventListener("error", () => stopClips());
+    }
+    return player;
+  }
+
+  let playerUnlocked = false;
+  function unlockPlayer() {
+    if (playerUnlocked || !recordedVoices().length || !getPlayer()) return;
+    playerUnlocked = true;
+    if (clipBusy) return; // a game's speak() in this tap already plays
+    player.src = silentURL();
+    player.play().catch(() => {});
+  }
+
+  let clipVoice = "";
+  function playClips(voice, phrases, rate) {
+    stopClips();
+    if (!getPlayer()) return;
+    clipVoice = voice;
+    clipQueue = phrases.slice();
+    clipRate = rate;
+    clipBusy = true;
+    playNextClip();
+  }
+
+  function playNextClip() {
+    clipGapTimer = 0;
+    if (!clipQueue.length || quiet()) {
+      stopClips();
+      return;
+    }
+    player.src = clipURL(clipVoice, clipQueue.shift());
+    player.defaultPlaybackRate = clipRate; // a new src resets playbackRate to this
+    player.playbackRate = clipRate;
+    player.play().catch(() => stopClips());
+  }
+
+  function stopClips() {
+    clearTimeout(clipGapTimer);
+    clipGapTimer = 0;
+    clipQueue = [];
+    const wasBusy = clipBusy;
+    clipBusy = false;
+    if (wasBusy && player) player.pause();
+  }
+
+  // ---------- Speaking ----------
   // Speak one or more phrases in order, interrupting anything already playing.
   // Uses the voice and speed saved on the games page.
   function speak(...phrases) {
     speakWith({}, ...phrases);
   }
 
-  // Like speak(), with options: { voice: name ("" = Default), speed: "slow" | "normal" | "fast" }.
+  // Like speak(), with options: { voice: saved-setting value, speed: "slow" | "normal" | "fast" }.
   // Used by the ▶ sample buttons on the games page.
   function speakWith(options, ...phrases) {
-    if (!synth || quiet()) return;
+    if (quiet()) return;
+    const wanted = options.voice !== undefined ? options.voice : window.Settings ? Settings.getVoice() : "";
+    const recorded = recordedVoiceFor(wanted);
+    const useClips = !!recorded && phrases.every((p) => recordings[recorded][phraseKey(p)]);
+    if (recorded && !useClips) {
+      phrases
+        .filter((p) => !recordings[recorded][phraseKey(p)] && !warned.has(phraseKey(p)))
+        .forEach((p) => {
+          warned.add(phraseKey(p));
+          console.warn(`No ${recorded} recording for "${p}" (run record.js): using the device's voice.`);
+        });
+    }
+    if (!useClips && !synth) return;
+
     clearTimeout(pendingSpeech); // a newer request replaces one still waiting
+    stopClips();
     // The first tap unlocks the synthesizer with a silent utterance while the output
     // warms up. With no Web Audio context, keep speech available directly in the tap.
     const lead = audioCtx && audioCtx.state !== "closed" ? LEAD_MS : 0;
     if (lead) wakeOutput();
+    const rate = window.Settings ? Settings.getRate(options.speed) : NORMAL_RATE;
     const run = () => {
       pendingSpeech = 0;
       if (quiet()) return; // muted or info panel opened while waiting
-      const voice = chooseVoice(options.voice);
-      const rate = window.Settings ? Settings.getRate(options.speed) : NORMAL_RATE;
+      if (useClips) {
+        playClips(recorded, phrases, rate);
+        return;
+      }
+      const voice = chooseVoice(wanted);
       phrases.forEach((text) => {
         const u = new SpeechSynthesisUtterance(text);
         u.lang = LANG;
@@ -182,8 +337,8 @@ window.Kit = (function () {
       });
       if (inGesture) spokeInGesture = true;
     };
-    if (synth.paused) synth.resume();
-    if (synth.speaking || synth.pending) {
+    if (synth && synth.paused) synth.resume();
+    if (synth && (synth.speaking || synth.pending)) {
       // Safari drops an utterance queued right after cancel(), so wait a moment.
       synth.cancel();
       pendingSpeech = setTimeout(run, Math.max(80, lead));
@@ -199,6 +354,7 @@ window.Kit = (function () {
   function hush() {
     clearTimeout(pendingSpeech);
     pendingSpeech = 0;
+    stopClips();
     if (synth && (synth.speaking || synth.pending)) synth.cancel();
   }
 
@@ -209,7 +365,7 @@ window.Kit = (function () {
   function afterSpeech(fn, pauseMs = 400, maxMs = 8000) {
     const start = Date.now();
     const talking = () =>
-      synth && !quiet() && (pendingSpeech || synth.speaking || synth.pending);
+      !quiet() && (pendingSpeech || clipBusy || (synth && (synth.speaking || synth.pending)));
     const check = () => {
       if (talking() && Date.now() - start < maxMs) setTimeout(check, 100);
       else setTimeout(fn, pauseMs);
@@ -217,6 +373,16 @@ window.Kit = (function () {
     check();
   }
 
+  // ---------- Phrases for record.js ----------
+  const PRAISE = ["Well done!", "Great job!", "Super!", "Brilliant!", "Fantastic!", "Yes!"];
+  const END_SPEECH = ["Well done! You did it!"];
+  const CUP_PHRASES = ["You earned a cup!", "gold cup!", "silver cup!", "bronze cup!"];
+
+  // What Kit itself says in a game: praise and the end of a round. Each template's
+  // phrases(game) adds these to its own, so record.js can record everything.
+  function commonPhrases(game) {
+    return [...PRAISE, ...((game && game.endSpeech) || END_SPEECH), ...CUP_PHRASES];
+  }
   // ---------- Sound effects (Web Audio, no files needed) ----------
   let audioCtx = null;
 
@@ -270,6 +436,7 @@ window.Kit = (function () {
   // Web Audio: create/resume the context inside a gesture. iOS can also leave it
   // "interrupted" after switching apps, so resume whenever it isn't running.
   function unlockSounds() {
+    unlockPlayer();
     if (!audioCtx) {
       const AC = window.AudioContext || window.webkitAudioContext;
       if (AC) audioCtx = new AC();
@@ -479,7 +646,7 @@ window.Kit = (function () {
     </div>`;
   }
 
-  function finishRound(total, { endSpeech = ["Well done! You did it!"], confetti } = {}) {
+  function finishRound(total, { endSpeech = END_SPEECH, confetti } = {}) {
     const single = window.Settings?.getCupReward() === "single";
     let award = "single";
     if (!single) {
@@ -563,13 +730,21 @@ window.Kit = (function () {
     // for shared/audio-check.html
     debugInfo: () => {
       const voice = chooseVoice();
+      const recorded = recordedVoiceFor(window.Settings ? Settings.getVoice() : "");
       return {
+        recorded: recorded ? recorded + " (recorded, used when a phrase has a recording)" : "none",
         voice: voice ? voice.name + " (" + voice.lang + ")" : "device default for " + LANG,
         speed: window.Settings ? Settings.getSpeed() + " (" + Settings.getRate() + "×)" : "normal",
         sounds: audioCtx ? audioCtx.state : "not started yet",
         muted,
       };
     },
-    PRAISE: ["Well done!", "Great job!", "Super!", "Brilliant!", "Fantastic!", "Yes!"],
+    PRAISE,
+    // recorded voices (see "Recorded voices" above)
+    addRecordings,
+    recordedVoices,
+    RECORDED_PREFIX,
+    DEVICE_DEFAULT,
+    commonPhrases,
   };
 })();
