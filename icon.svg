@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
+  <!-- Home-screen icon for English Games: three letter blocks and a star.
+       Rendered to apple-touch-icon.png with: rsvg-convert -w 180 -h 180 icon.svg -o apple-touch-icon.png -->
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fff1a8"/>
+      <stop offset="0.6" stop-color="#ffd0c2"/>
+      <stop offset="1" stop-color="#ffc2dc"/>
+    </linearGradient>
+  </defs>
+  <rect width="512" height="512" fill="url(#sky)"/>
+
+  <!-- Speech bubble behind the blocks: the words are spoken -->
+  <path d="M96 92 H416 a56 56 0 0 1 56 56 V316 a56 56 0 0 1 -56 56 H236 l-74 64 l10 -64 H96 a56 56 0 0 1 -56 -56 V148 a56 56 0 0 1 56 -56 Z"
+        fill="#ffffff" opacity="0.85"/>
+
+  <g font-family="Helvetica Neue, Helvetica, Arial, DejaVu Sans, sans-serif" font-weight="bold" font-size="104" text-anchor="middle">
+    <!-- A -->
+    <g transform="translate(140 240) rotate(-10)">
+      <rect x="-62" y="-62" width="124" height="124" rx="22" fill="#2f86d9"/>
+      <rect x="-62" y="44" width="124" height="18" rx="9" fill="#1f63a8"/>
+      <text y="36" fill="#ffffff">A</text>
+    </g>
+    <!-- b -->
+    <g transform="translate(256 222) rotate(4)">
+      <rect x="-62" y="-62" width="124" height="124" rx="22" fill="#2fae6a"/>
+      <rect x="-62" y="44" width="124" height="18" rx="9" fill="#218050"/>
+      <text y="34" fill="#ffffff">b</text>
+    </g>
+    <!-- C -->
+    <g transform="translate(372 244) rotate(11)">
+      <rect x="-62" y="-62" width="124" height="124" rx="22" fill="#e8508a"/>
+      <rect x="-62" y="44" width="124" height="18" rx="9" fill="#b93466"/>
+      <text y="36" fill="#ffffff">C</text>
+    </g>
+  </g>
+
+  <!-- Star -->
+  <path transform="translate(410 400) rotate(12)"
+        d="M0 -52 L15 -18 L52 -16 L24 8 L33 45 L0 25 L-33 45 L-24 8 L-52 -16 L-15 -18 Z"
+        fill="#ffc21a" stroke="#e59a00" stroke-width="6" stroke-linejoin="round"/>
+</svg>

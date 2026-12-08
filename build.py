@@ -18,6 +18,7 @@ Output:
 Playing and developing need no build: the games work straight from their folders.
 Build only to share a game as a single file. Never edit the files in dist/.
 """
+import base64
 import os
 import re
 import sys
@@ -100,6 +101,10 @@ def build_index(names):
     html = inline(read(os.path.join(ROOT, "index.html")), ROOT)
     for name in names:
         html = html.replace(f'href="{name}/index.html"', f'href="{name}.html"')
+    # The home-screen icon goes inside the page too
+    with open(os.path.join(ROOT, "apple-touch-icon.png"), "rb") as f:
+        icon = "data:image/png;base64," + base64.b64encode(f.read()).decode("ascii")
+    html = html.replace('href="apple-touch-icon.png"', f'href="{icon}"')
     check(html, "index.html")
     write("index.html", stamp(html))
 

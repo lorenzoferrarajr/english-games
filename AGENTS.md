@@ -14,6 +14,8 @@ Each game lives in its own folder at the repository root:
 english-games/
 ├── AGENTS.md
 ├── index.html            # Launcher page linking to every game; ⚙️ button opens Settings
+├── icon.svg              # Home-screen icon drawing; apple-touch-icon.png (180×180) is rendered from it
+├── apple-touch-icon.png  # Icon when the launcher is added to a tablet's home screen (inlined by build.py)
 ├── serve.py              # Local server with caching off, for testing on tablets (--https for the microphone)
 ├── build.py              # Packs each game into one self-contained HTML file in dist/ (not committed)
 ├── shared/
