@@ -35,6 +35,7 @@ The word list sets the round length.
 - [Classroom Listen and Read](../../classroom-listen-and-read/) (reference game).
 - [Listen and Read Numbers](../../number-listen-and-read/).
 - [Listen and Read Actions](../../actions-listen-and-read/).
+- [Christmas Listen and Read](../../christmas-listen-and-read/).
 
 ## Ideas
 

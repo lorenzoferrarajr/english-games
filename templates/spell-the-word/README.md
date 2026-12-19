@@ -45,6 +45,7 @@ For longer words, size the boxes and tiles in the game's stylesheet. Check that 
 - [Number Words](../../number-words/) (reference game): one … ten.
 - [Classroom Spelling](../../classroom-spelling/): 12 classroom objects, including names with spaces and a hyphen.
 - [Action Spelling](../../actions-spelling/): 12 classroom actions, including "sit down", "stand up" and "be quiet".
+- [Christmas Spelling](../../christmas-spelling/): 12 Christmas words, up to "building blocks" (15 boxes).
 
 ## Ideas
 

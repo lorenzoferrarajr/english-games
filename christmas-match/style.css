@@ -1,0 +1,15 @@
+.set {
+  --set-size: clamp(52px, 11dvh, 100px);
+}
+
+.demo .word-card {
+  font-size: clamp(23px, 4.5vmin, 46px);
+}
+
+.demo-line {
+  width: clamp(40px, 16vw, 180px);
+}
+
+.mcard:active {
+  transform: scale(0.97);
+}

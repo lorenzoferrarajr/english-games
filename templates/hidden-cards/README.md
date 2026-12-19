@@ -47,6 +47,7 @@ The card back uses the theme's `--accent` colour; the cards are laid out 4 per r
 - [Shape Memory](../../shape-memory/): circle, triangle, square, rectangle, oval, diamond, star, heart.
 - [Classroom Memory](../../classroom-memory/): 12 classroom objects, with eight cards swapping in four distinct pairs.
 - [Action Memory](../../actions-memory/): 12 classroom actions, with eight cards swapping in four distinct pairs.
+- [Christmas Memory](../../christmas-memory/): 12 Christmas words, with eight cards swapping in four distinct pairs.
 
 ## Ideas
 

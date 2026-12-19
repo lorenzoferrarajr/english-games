@@ -1,0 +1,38 @@
+/* A snowy winter backdrop for the Christmas games, with the same cards and controls as the other games.
+   Load after ../shared/base.css:  <link rel="stylesheet" href="../shared/christmas/theme.css"> */
+:root {
+  --bg-top: #dcefff;
+  --bg-bottom: #f7fbff;
+  --ink: #253858;
+  --card: #fffdf7;
+  --card-light: #fff;
+  --ghost: #b9cddc;
+  --accent: #c62828;
+  --accent-shadow: #8e1b1b;
+  --go: #2e7d32;
+  --go-shadow: #1b5e20;
+}
+
+/* Gentle falling-snow dots (still, no animation) */
+body {
+  background:
+    radial-gradient(3px 3px at 10% 20%, #fff 50%, transparent 51%),
+    radial-gradient(4px 4px at 30% 70%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 55% 35%, #fff 50%, transparent 51%),
+    radial-gradient(4px 4px at 80% 15%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 90% 60%, #fff 50%, transparent 51%),
+    radial-gradient(4px 4px at 20% 90%, #fff 50%, transparent 51%),
+    radial-gradient(3px 3px at 70% 85%, #fff 50%, transparent 51%),
+    linear-gradient(var(--bg-top), var(--bg-bottom));
+  background-size: 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, 260px 260px, auto;
+}
+
+.end-stars {
+  font-size: clamp(20px, 4.3vmin, 40px);
+  letter-spacing: 2px;
+}
+
+#play {
+  width: clamp(88px, 14vmin, 130px);
+  height: clamp(88px, 14vmin, 130px);
+}

@@ -60,6 +60,7 @@
       content: "";
       background: var(--group-bg, #fff4e3);
     }
+    .group-christmas { --group-bg: linear-gradient(115deg, #d9f0e0, #cfe6ff 62%, #ffd6d6); }
     .group-numbers { --group-bg: linear-gradient(115deg, #d3ebff, #afd9ff 62%, #e3d1fb); }
     .group-classroom { --group-bg: linear-gradient(115deg, #fff1a8, #ffda9b 62%, #fbc2b9); }
     .group-actions { --group-bg: linear-gradient(115deg, #ffe0ec, #ffd0c2 62%, #ffe9a8); }
@@ -130,6 +131,7 @@
       font-size: 19px;
       font-weight: bold;
     }
+    .topic-christmas { background: #ffdcdc; }
     .topic-classroom { background: #ffedb8; }
     .topic-actions { background: #ffd9e4; }
     .topic-shapes { background: #d9f1e4; gap: 4px; }
@@ -410,6 +412,40 @@
     </div>
   </header>
   <nav class="game-groups" aria-label="Games by topic">
+    <section class="game-group group-christmas" aria-labelledby="christmas-heading">
+      <div class="group-art" data-topic="christmas" aria-hidden="true"></div>
+      <h2 id="christmas-heading">
+        <span class="topic-icon topic-christmas" aria-hidden="true">🎄</span>
+        Christmas
+      </h2>
+      <div class="games">
+        <a class="game" href="christmas-words/index.html">
+          <span class="game-icon" data-game-type="listen-and-find" aria-hidden="true"></span>
+          <span class="name">Christmas Words</span>
+          <span class="what">bell, star, reindeer…</span>
+        </a>
+        <a class="game" href="christmas-memory/index.html">
+          <span class="game-icon" data-game-type="hidden-cards" aria-hidden="true"></span>
+          <span class="name">Christmas Memory</span>
+          <span class="what">find the hidden christmas cards</span>
+        </a>
+        <a class="game" href="christmas-match/index.html">
+          <span class="game-icon" data-game-type="connect-the-pairs" aria-hidden="true"></span>
+          <span class="name">Christmas Match</span>
+          <span class="what">match words and pictures</span>
+        </a>
+        <a class="game" href="christmas-spelling/index.html">
+          <span class="game-icon" data-game-type="spell-the-word" aria-hidden="true"></span>
+          <span class="name">Christmas Spelling</span>
+          <span class="what">spell the christmas words</span>
+        </a>
+        <a class="game" href="christmas-listen-and-read/index.html">
+          <span class="game-icon" data-game-type="listen-and-read" aria-hidden="true"></span>
+          <span class="name">Christmas Listen and Read</span>
+          <span class="what">tap the word you hear</span>
+        </a>
+      </div>
+    </section>
     <section class="game-group group-numbers" aria-labelledby="numbers-heading">
       <div class="group-art" data-topic="numbers" aria-hidden="true"></div>
       <h2 id="numbers-heading">
@@ -628,6 +664,7 @@
   </dialog>
 
   <script src="shared/kit.js"></script>
+  <script src="shared/christmas/things.js"></script>
   <script src="shared/classroom/objects.js"></script>
   <script src="shared/actions/actions.js"></script>
   <script src="shared/shapes/shapes.js"></script>
@@ -648,6 +685,7 @@
       }
 
       const topicArt = {
+        christmas: drawings(Christmas.words, ["bell", "candy cane", "star", "reindeer"], "picture"),
         numbers: ["🐥", "🐞", "🍓", "🍎"],
         classroom: drawings(Classroom.words, ["ruler", "crayons", "pencil", "exercise book"], "picture"),
         actions: drawings(Actions.words, ["cut", "listen", "colour", "open"], "picture"),
