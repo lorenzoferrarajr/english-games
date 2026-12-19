@@ -30,7 +30,7 @@ Speech recognition checks that the words were **understood**, not the accent: it
 | Field | | What it is |
 | --- | --- | --- |
 | `title` | required | Heading of the start screen (HTML) |
-| `slots` | required | The words to say, by kind: `{ colour: [ … ], shape: [ … ] }`. Each word is `{ word, picture, color, heard }`: `picture` (SVG or emoji) is shown on its tile; `color` (optional) underlines it in the line; `heard` (optional) other spellings speech recognition may write for it. Other fields are passed on to `picture`. 3–8 words per kind, at most 9 letters. |
+| `slots` | required | The words to say, by kind: `{ colour: [ … ], shape: [ … ] }`. Each word is `{ word, picture, color, heard, article }`: `picture` (SVG or emoji) is shown on its tile; `color` (optional) underlines it in the line; `heard` (optional) other spellings speech recognition may write for it; `article` (optional) replaces `{a}` before this word, for plurals and names: `"some"` (marbles), `""` (Santa Claus). Other fields are passed on to `picture`. 3–8 words per kind, at most 9 letters. |
 | `picture(choice)` | required | Returns the picture (SVG or emoji) for a choice `{ colour: item, shape: item }`, with one word of every kind. |
 | `lines` | required | What to say, in order: `[{ say, count }]`. `say` is lowercase, with `{kind}` for a word and `{a}` for "a" or "an" (chosen from the next word): `"it's {a} {colour} {shape}"`. A line with a plain word is a sentence (capital letter, full stop). |
 | `teacher` | optional | Who says the lines (emoji). Default 🦜. |
@@ -52,6 +52,7 @@ Uses `../../shared/listen.js` (`window.Listen`), shared with [Ask and Answer](..
 ## Games
 
 - [Say the Shapes](../../say-the-shapes/) (reference game): 6 colours × 8 shapes; "Circle." ×3, "A red circle." ×3, "It's a red circle." ×2.
+- [Say the Christmas Words](../../christmas-say/): 12 Christmas words, each said once per round; "Bell" ×4, "A bell" ×4, "I can see a bell." ×4, with "some" before plurals and holly and no article before Santa Claus.
 
 ## Ideas
 

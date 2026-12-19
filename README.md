@@ -31,6 +31,7 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 | [Christmas Match](christmas-match/) | Connect each Christmas word to its picture |
 | [Christmas Spelling](christmas-spelling/) | Build each Christmas word from letter tiles |
 | [Christmas Listen and Read](christmas-listen-and-read/) | Hear a Christmas word and tap its written match |
+| [Say the Christmas Words](christmas-say/) | Saying the Christmas words out loud, copying the snowman: "Bell." – "A bell." – "I can see a bell." (experimental, speech recognition) |
 | [Shapes](shapes/) | Eight shapes (circle, triangle, square, rectangle, oval, diamond, star, heart): listen and tap the right shape |
 | [Shape Match](shape-match/) | How the shape names are written: connect each name to its shape |
 | [Shape Memory](shape-memory/) | The same shapes, as a listening and memory game |

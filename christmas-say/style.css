@@ -1,0 +1,4 @@
+/* 12 words in one kind: two rows of six tiles */
+.tile-row {
+  max-width: calc(6 * clamp(70px, 10.5vmin, 100px) + 5 * clamp(8px, 1.6vmin, 16px) + 1px);
+}

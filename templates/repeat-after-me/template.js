@@ -343,15 +343,20 @@ window.Templates.repeatAfterMe.lineHelpers = (function () {
       return { slot: m[1] };
     });
 
-  // The words of a line for a choice { slot: item }; "a" becomes "an" before a vowel letter
+  // The words of a line for a choice { slot: item }; "a" becomes "an" before a vowel letter,
+  // or the next word's own article if it has one ("some" marbles, "" for Santa Claus)
   function lineWords(parts, choice) {
-    return parts.map((p, i) => {
-      if (p.text) return { text: p.text };
-      if (p.slot) return { text: choice[p.slot].word, item: choice[p.slot] };
-      const next = parts.slice(i + 1).find((q) => !q.article);
-      const nextWord = next && (next.text || choice[next.slot].word);
-      return { text: nextWord && /^[aeiou]/i.test(nextWord) ? "an" : "a" };
-    });
+    return parts
+      .map((p, i) => {
+        if (p.text) return { text: p.text };
+        if (p.slot) return { text: choice[p.slot].word, item: choice[p.slot] };
+        const next = parts.slice(i + 1).find((q) => !q.article);
+        const nextItem = next && next.slot && choice[next.slot];
+        if (nextItem && typeof nextItem.article === "string") return { text: nextItem.article };
+        const nextWord = next && (next.text || nextItem.word);
+        return { text: nextWord && /^[aeiou]/i.test(nextWord) ? "an" : "a" };
+      })
+      .filter((w) => w.text);
   }
 
   // As spoken and written: a capital first letter; a full stop when it is a sentence
