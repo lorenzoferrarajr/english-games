@@ -1,0 +1,10 @@
+/* 10 words: two columns of five, so the long names stay large */
+.word-cards {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(8px, 1.6vmin, 16px);
+  width: min(100%, 760px);
+}
+
+.word-card {
+  min-height: clamp(64px, 9vmin, 100px);
+}

@@ -4,7 +4,7 @@ Match spoken Christmas words to their written forms.
 
 **Template:** [Listen and Read](../templates/listen-and-read/)
 
-**Words:** bell, pine cone, candy cane, holly, ribbon, star, reindeer, marbles, lights, toy car, building blocks, Santa Claus.
+**Words:** bell, star, Christmas tree, Christmas ball, lights, stocking, Christmas card, candy cane, holly, pine cone, reindeer, Santa Claus.
 
 ## How to play
 

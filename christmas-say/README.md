@@ -2,8 +2,8 @@
 
 The snowman shows a Christmas picture and says it; the child says it too, into the microphone. The lines get longer during a round: "Bell." → "A bell." → "I can see a bell." **Experimental** (speech recognition).
 
-**Words:** bell, pine cone, candy cane, holly, ribbon, star, reindeer, marbles, lights, toy car, building blocks, Santa Claus
-**Lines:** *word* (4 turns) · a *word* (4 turns) · I can see a *word*. (4 turns). Every word comes up once per round. Plurals and holly take "some" ("I can see some marbles."), and Santa Claus takes no article ("I can see Santa Claus.").
+**Words:** bell, star, Christmas tree, Christmas ball, lights, stocking, Christmas card, candy cane, holly, pine cone, reindeer, Santa Claus
+**Lines:** *word* (4 turns) · a *word* (4 turns) · I can see a *word*. (4 turns). Every word comes up once per round. Lights and holly take "some" ("I can see some lights."), and Santa Claus takes no article ("I can see Santa Claus.").
 
 **Template:** [Repeat After Me](../templates/repeat-after-me/)
 

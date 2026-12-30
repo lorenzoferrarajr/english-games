@@ -30,7 +30,7 @@ Recognise spoken words and remember where things are: the words are first seen a
 | `words` | required | `[{ word, picture }]`: 6–12 words, each with a picture different enough to remember. For larger sets, use fewer swaps and check that three rows fit on a tablet. `picture` is an SVG drawing or an emoji, recognisable at card size. |
 | `endPicture`, `endTitle`, `endSpeech`, `confetti` | optional | As in Listen and Find. Defaults: ★, "Well done!", "Well done! You did it!", stars. |
 
-The card back uses the theme's `--accent` colour; the cards are laid out 4 per row.
+The card back uses the theme's `--accent` colour; the cards are laid out 4 per row (Toy Memory sets 5 per row in its `style.css`).
 
 ## Settings
 
@@ -48,6 +48,7 @@ The card back uses the theme's `--accent` colour; the cards are laid out 4 per r
 - [Classroom Memory](../../classroom-memory/): 12 classroom objects, with eight cards swapping in four distinct pairs.
 - [Action Memory](../../actions-memory/): 12 classroom actions, with eight cards swapping in four distinct pairs.
 - [Christmas Memory](../../christmas-memory/): 12 Christmas words, with eight cards swapping in four distinct pairs.
+- [Toy Memory](../../toys-memory/): 10 presents and toys, in two rows of five, with eight cards swapping in four distinct pairs.
 
 ## Ideas
 

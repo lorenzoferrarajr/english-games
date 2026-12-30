@@ -46,6 +46,7 @@ Link a written word to its meaning: read (or hear) a word and connect it to the 
 - [Classroom Match](../../classroom-match/): 12 classroom objects, on three boards of four.
 - [Action Match](../../actions-match/): 12 classroom actions, on three boards of four.
 - [Christmas Match](../../christmas-match/): 12 Christmas words, on three boards of four.
+- [Toy Match](../../toys-match/): 10 presents and toys, on two boards of five.
 
 ## Ideas
 

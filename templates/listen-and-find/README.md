@@ -50,6 +50,7 @@ Optional fields, with their defaults:
 - [Classroom Words](../../classroom-words/): 12 classroom objects, each asked once per round.
 - [Action Words](../../actions-words/): 12 classroom actions (verbs), drawn as a child doing them, each asked once per round.
 - [Christmas Words](../../christmas-words/): 12 Christmas words, each asked once per round.
+- [Toy Words](../../toys-words/): 10 presents and toys, each asked once per round.
 
 ## Ideas
 

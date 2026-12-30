@@ -9,7 +9,7 @@
 }
 
 .card-num svg {
-  width: clamp(38px, min(12vmin, 12dvh), 112px);
+  width: clamp(38px, min(10.5vmin, 10.5dvh), 112px);
 }
 
 .card-word {

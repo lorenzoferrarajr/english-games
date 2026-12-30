@@ -1,0 +1,24 @@
+/* 10 words: two rows of five */
+.chars,
+.chars.learn {
+  --size: clamp(64px, min(16vw, 23dvh), 190px);
+  --gap: clamp(8px, 1.6vmin, 16px);
+  gap: var(--gap);
+  max-width: calc(var(--size) * 5 + var(--gap) * 4 + 1px);
+}
+
+/* Leaves room for the title and ▶ */
+.chars.learn {
+  --size: clamp(64px, min(16vw, 20dvh), 170px);
+}
+
+.char {
+  justify-content: center;
+}
+
+.char-word {
+  display: grid;
+  min-height: 2.2em;
+  place-items: center;
+  font-size: calc(var(--size) * 0.13);
+}

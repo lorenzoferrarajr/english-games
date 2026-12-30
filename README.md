@@ -26,12 +26,18 @@ The games are made for **touch tablets** (iPad and Android) and also work on a c
 | [Action Match](actions-match/) | Connect each action word to its picture |
 | [Action Spelling](actions-spelling/) | Build each action word from letter tiles |
 | [Listen and Read Actions](actions-listen-and-read/) | Hear an action and tap its written match |
-| [Christmas Words](christmas-words/) | Twelve Christmas words (bell, pine cone, candy cane, holly, ribbon, star, reindeer, marbles, lights, toy car, building blocks, Santa Claus): listen and tap the matching picture |
+| [Christmas Words](christmas-words/) | Twelve Christmas words (bell, star, Christmas tree, Christmas ball, lights, stocking, Christmas card, candy cane, holly, pine cone, reindeer, Santa Claus): listen and tap the matching picture |
 | [Christmas Memory](christmas-memory/) | Listen and find the hidden Christmas pictures |
 | [Christmas Match](christmas-match/) | Connect each Christmas word to its picture |
 | [Christmas Spelling](christmas-spelling/) | Build each Christmas word from letter tiles |
 | [Christmas Listen and Read](christmas-listen-and-read/) | Hear a Christmas word and tap its written match |
 | [Say the Christmas Words](christmas-say/) | Saying the Christmas words out loud, copying the snowman: "Bell." – "A bell." – "I can see a bell." (experimental, speech recognition) |
+| [Toy Words](toys-words/) | Ten presents and toys (present, ribbon, teddy bear, doll, ball, kite, toy car, building blocks, marbles, video game): listen and tap the matching picture |
+| [Toy Memory](toys-memory/) | Listen and find the hidden presents and toys |
+| [Toy Match](toys-match/) | Connect each present or toy word to its picture |
+| [Toy Spelling](toys-spelling/) | Build each present or toy word from letter tiles |
+| [Listen and Read Toys](toys-listen-and-read/) | Hear a present or toy word and tap its written match |
+| [Say the Toy Words](toys-say/) | Saying the presents and toys out loud, copying the snowman (experimental, speech recognition) |
 | [Shapes](shapes/) | Eight shapes (circle, triangle, square, rectangle, oval, diamond, star, heart): listen and tap the right shape |
 | [Shape Match](shape-match/) | How the shape names are written: connect each name to its shape |
 | [Shape Memory](shape-memory/) | The same shapes, as a listening and memory game |

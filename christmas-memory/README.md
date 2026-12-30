@@ -6,9 +6,9 @@ Practise listening and remember where the Christmas things are.
 
 ## Words
 
-Bell, pine cone, candy cane, holly, ribbon, star, reindeer, marbles, lights, toy car, building blocks and Santa Claus.
+Bell, star, Christmas tree, Christmas ball, lights, stocking, Christmas card, candy cane, holly, pine cone, reindeer and Santa Claus.
 
-The pictures show a green Christmas bell, a string of Christmas lights and a box of three toy building blocks.
+The pictures show a green Christmas bell and a string of Christmas lights. Presents and toys are in the second set, [Toy Memory](../toys-memory/).
 
 ## How to play
 

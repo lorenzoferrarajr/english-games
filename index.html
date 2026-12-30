@@ -61,6 +61,7 @@
       background: var(--group-bg, #fff4e3);
     }
     .group-christmas { --group-bg: linear-gradient(115deg, #d9f0e0, #cfe6ff 62%, #ffd6d6); }
+    .group-toys { --group-bg: linear-gradient(115deg, #ffe3e3, #ffd3e8 62%, #cfe6ff); }
     .group-numbers { --group-bg: linear-gradient(115deg, #d3ebff, #afd9ff 62%, #e3d1fb); }
     .group-classroom { --group-bg: linear-gradient(115deg, #fff1a8, #ffda9b 62%, #fbc2b9); }
     .group-actions { --group-bg: linear-gradient(115deg, #ffe0ec, #ffd0c2 62%, #ffe9a8); }
@@ -132,6 +133,7 @@
       font-weight: bold;
     }
     .topic-christmas { background: #ffdcdc; }
+    .topic-toys { background: #dcebff; }
     .topic-classroom { background: #ffedb8; }
     .topic-actions { background: #ffd9e4; }
     .topic-shapes { background: #d9f1e4; gap: 4px; }
@@ -451,6 +453,45 @@
         </a>
       </div>
     </section>
+    <section class="game-group group-toys" aria-labelledby="toys-heading">
+      <div class="group-art" data-topic="toys" aria-hidden="true"></div>
+      <h2 id="toys-heading">
+        <span class="topic-icon topic-toys" aria-hidden="true">🎁</span>
+        Presents and Toys
+      </h2>
+      <div class="games">
+        <a class="game" href="toys-words/index.html">
+          <span class="game-icon" data-game-type="listen-and-find" aria-hidden="true"></span>
+          <span class="name">Toy Words</span>
+          <span class="what">present, kite, teddy bear…</span>
+        </a>
+        <a class="game" href="toys-memory/index.html">
+          <span class="game-icon" data-game-type="hidden-cards" aria-hidden="true"></span>
+          <span class="name">Toy Memory</span>
+          <span class="what">find the hidden toys</span>
+        </a>
+        <a class="game" href="toys-match/index.html">
+          <span class="game-icon" data-game-type="connect-the-pairs" aria-hidden="true"></span>
+          <span class="name">Toy Match</span>
+          <span class="what">match words and pictures</span>
+        </a>
+        <a class="game" href="toys-spelling/index.html">
+          <span class="game-icon" data-game-type="spell-the-word" aria-hidden="true"></span>
+          <span class="name">Toy Spelling</span>
+          <span class="what">spell the presents and toys</span>
+        </a>
+        <a class="game" href="toys-listen-and-read/index.html">
+          <span class="game-icon" data-game-type="listen-and-read" aria-hidden="true"></span>
+          <span class="name">Listen and Read Toys</span>
+          <span class="what">tap the word you hear</span>
+        </a>
+        <a class="game" href="toys-say/index.html">
+          <span class="game-icon" data-game-type="repeat-after-me" aria-hidden="true"></span>
+          <span class="name">Say the Toy Words</span>
+          <span class="what">repeat after me</span>
+        </a>
+      </div>
+    </section>
     <section class="game-group group-numbers" aria-labelledby="numbers-heading">
       <div class="group-art" data-topic="numbers" aria-hidden="true"></div>
       <h2 id="numbers-heading">
@@ -631,8 +672,8 @@
     </details>
     <p>After installing a voice, reload this page and try it under <strong>Settings → Voice</strong>. The list depends on the voices your browser provides.</p>
     <h3>Playing with the microphone</h3>
-    <p>Only <strong>What Shape Is It? (speak)</strong>, <strong>Say the Shapes</strong> and <strong>Say the Christmas Words</strong> ask to use the microphone. To try them, open the games over HTTPS and choose <strong>Allow</strong> when prompted. The browser may send the child’s voice to its speech recognition service.</p>
-    <p>If the microphone is unavailable, <strong>What Shape Is It? (speak)</strong> offers answer tiles, and <strong>Say the Shapes</strong> and <strong>Say the Christmas Words</strong> let a grown-up tap 👍 after listening.</p>
+    <p>Only <strong>What Shape Is It? (speak)</strong>, <strong>Say the Shapes</strong>, <strong>Say the Christmas Words</strong> and <strong>Say the Toy Words</strong> ask to use the microphone. To try them, open the games over HTTPS and choose <strong>Allow</strong> when prompted. The browser may send the child’s voice to its speech recognition service.</p>
+    <p>If the microphone is unavailable, <strong>What Shape Is It? (speak)</strong> offers answer tiles, and <strong>Say the Shapes</strong>, <strong>Say the Christmas Words</strong> and <strong>Say the Toy Words</strong> let a grown-up tap 👍 after listening.</p>
   </dialog>
 
   <!-- Settings for all games (saved in this browser) -->
@@ -691,6 +732,7 @@
 
       const topicArt = {
         christmas: drawings(Christmas.words, ["bell", "candy cane", "star", "reindeer"], "picture"),
+        toys: drawings(Christmas.moreWords, ["teddy bear", "toy car", "kite", "present"], "picture"),
         numbers: ["🐥", "🐞", "🍓", "🍎"],
         classroom: drawings(Classroom.words, ["ruler", "crayons", "pencil", "exercise book"], "picture"),
         actions: drawings(Actions.words, ["cut", "listen", "colour", "open"], "picture"),

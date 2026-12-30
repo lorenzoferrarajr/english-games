@@ -53,6 +53,7 @@ Uses `../../shared/listen.js` (`window.Listen`), shared with [Ask and Answer](..
 
 - [Say the Shapes](../../say-the-shapes/) (reference game): 6 colours × 8 shapes; "Circle." ×3, "A red circle." ×3, "It's a red circle." ×2.
 - [Say the Christmas Words](../../christmas-say/): 12 Christmas words, each said once per round; "Bell" ×4, "A bell" ×4, "I can see a bell." ×4, with "some" before plurals and holly and no article before Santa Claus.
+- [Say the Toy Words](../../toys-say/): 10 presents and toys, each said once per round.
 
 ## Ideas
 

@@ -1,0 +1,23 @@
+/* 10 cards: two rows of five */
+.mems {
+  --size: clamp(64px, min(16vw, 20.5dvh), 180px);
+  grid-template-columns: repeat(5, var(--size));
+  gap: clamp(8px, 1.6vmin, 16px);
+}
+
+.mem-front svg {
+  width: 78%;
+}
+
+.mem-word {
+  font-size: calc(var(--size) * 0.13);
+}
+
+.mem-back {
+  background: repeating-linear-gradient(135deg, #c62828 0 16px, #b52222 16px 32px);
+}
+
+.mem-q {
+  color: #ffde70;
+  text-shadow: 0 3px 0 #253858;
+}

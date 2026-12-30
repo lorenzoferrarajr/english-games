@@ -36,6 +36,7 @@ The word list sets the round length.
 - [Listen and Read Numbers](../../number-listen-and-read/).
 - [Listen and Read Actions](../../actions-listen-and-read/).
 - [Christmas Listen and Read](../../christmas-listen-and-read/).
+- [Listen and Read Toys](../../toys-listen-and-read/).
 
 ## Ideas
 

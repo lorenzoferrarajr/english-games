@@ -11,17 +11,13 @@
     "candy cane": ["candycane"],
     holly: ["hollie"],
     reindeer: ["rain deer", "reindeers"],
-    marbles: ["marble"],
     lights: ["light"],
-    "building blocks": ["building block"],
     "santa claus": ["santa clause", "santa claws"],
   };
-  // Said instead of "a": "some marbles", "Santa Claus"
+  // Said instead of "a": "some lights", "Santa Claus"
   const ARTICLE = {
     holly: "some",
-    marbles: "some",
     lights: "some",
-    "building blocks": "some",
     "santa claus": "",
   };
 
