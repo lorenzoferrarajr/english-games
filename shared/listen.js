@@ -9,7 +9,10 @@ window.Listen = (function () {
   // Errors that will happen again on every try: no permission, no microphone, offline, …
   const BROKEN = ["not-allowed", "service-not-allowed", "audio-capture", "network", "start-failed", "language-not-supported"];
 
-  let running = null; // the running recognition, if any
+  const CLOSE_MS = 1500; // longest wait for the browser to report that the microphone closed
+  const VOLUME_MS = 300; // then time for the iPad to go back to its normal volume
+
+  let running = null; // cancels the running recognition, if any; set until the microphone has closed
 
   function recognizer() {
     return window.SpeechRecognition || window.webkitSpeechRecognition || null;
@@ -39,7 +42,11 @@ window.Listen = (function () {
     }
   }
 
-  function start({ onAudio, onText, onDone }) {
+  // One recognition session. iPads play sound very quietly while the microphone is open,
+  // and can stay quiet if playback is asked for before it has closed. So a session ends in
+  // two steps: settle() when the outcome is known (or it was cancelled), then closed() when
+  // the browser reports the end. The game hears the result, and speaks, only after that.
+  function start({ onAudio, onText, onDone, onCancelled }) {
     Kit.hush();
     const SR = recognizer();
     const rec = new SR();
@@ -51,42 +58,57 @@ window.Listen = (function () {
     let texts = [];
     let error = null;
     let timer = 0;
-    let finished = false;
+    let settled = false;
+    let isClosed = false;
+    let cancelled = false;
+    const releaseSpeech = Kit.holdSpeech();
 
-    function cleanup() {
-      if (finished) return false;
-      finished = true;
+    // `ended`: the microphone is already closed (or never opened)
+    function settle(ended) {
+      if (settled) return;
+      settled = true;
       clearTimeout(timer);
-      rec.onaudiostart = rec.onaudioend = rec.onspeechend = rec.onresult = rec.onerror = rec.onend = null;
-      running = null;
-      return true;
+      rec.onaudiostart = rec.onaudioend = rec.onspeechend = rec.onresult = rec.onerror = null;
+      rec.onend = closed;
+      if (!cancelled) onAudio(false);
+      if (ended) closed();
+      else timer = setTimeout(closed, CLOSE_MS); // in case the end is never reported
     }
 
-    function finish() {
-      if (!cleanup()) return;
+    function closed() {
+      if (isClosed) return;
+      isClosed = true;
+      clearTimeout(timer);
+      rec.onend = null;
       setAudioSession("playback");
-      onDone({ texts, error });
+      Kit.restartSounds();
+      setTimeout(() => {
+        running = null;
+        releaseSpeech();
+        if (cancelled) onCancelled();
+        else onDone({ texts, error });
+      }, VOLUME_MS);
     }
 
-    function abort() {
-      if (!cleanup()) return false;
+    function stop() {
+      if (settled) return;
+      settle(false);
       try {
         rec.abort();
       } catch (e) {
-        /* already stopped */
+        closed(); // already stopped
       }
-      setAudioSession("playback");
-      return true;
     }
 
-    function finishAfterTimeout() {
-      if (abort()) onDone({ texts, error });
+    function cancel() {
+      cancelled = true;
+      stop();
     }
 
     // Give the recogniser time to return the final transcript and end the session.
     function waitForEnd() {
       clearTimeout(timer);
-      timer = setTimeout(finishAfterTimeout, 4000);
+      timer = setTimeout(stop, 4000);
     }
 
     rec.onaudiostart = () => onAudio(true);
@@ -107,19 +129,19 @@ window.Listen = (function () {
     };
     rec.onerror = (e) => {
       error = e.error || "error";
-      finish();
+      settle(false);
     };
-    rec.onend = finish;
+    rec.onend = () => settle(true);
 
-    running = abort;
+    running = cancel;
     // Recover if a recogniser never reports the end of a one-shot session.
-    timer = setTimeout(finishAfterTimeout, 25000);
+    timer = setTimeout(stop, 25000);
     setAudioSession("play-and-record");
     try {
       rec.start();
     } catch (e) {
       error = "start-failed";
-      finish();
+      settle(true);
     }
   }
 
@@ -188,6 +210,7 @@ window.Listen = (function () {
           else heardEl.textContent = "🤷";
           updateButton();
         },
+        onCancelled: updateButton,
       });
       updateButton();
     });

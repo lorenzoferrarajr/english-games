@@ -152,6 +152,22 @@ window.Kit = (function () {
 
   let pendingSpeech = 0; // timer of a word waiting for its "space"
 
+  // While the microphone is open (shared/listen.js), speech waits: iPads play it very
+  // quietly. Only the last thing asked for is kept, and said when speech is released.
+  let speechHeld = false;
+  let heldSpeech = null; // [options, phrases]
+
+  // Hold speech back; returns the function that releases it.
+  function holdSpeech() {
+    speechHeld = true;
+    return () => {
+      speechHeld = false;
+      const next = heldSpeech;
+      heldSpeech = null;
+      if (next) speakWith(next[0], ...next[1]);
+    };
+  }
+
   // ---------- Recorded voices ----------
   // Each page can load a recordings.js (made by record.js with Amazon Polly) that calls
   // Kit.addRecordings({ Brian: { "phrase": "<mp3 as base64>", … }, Amy: { … } }).
@@ -299,6 +315,10 @@ window.Kit = (function () {
   // Used by the ▶ sample buttons on the games page.
   function speakWith(options, ...phrases) {
     if (quiet()) return;
+    if (speechHeld) {
+      heldSpeech = [options, phrases];
+      return;
+    }
     const wanted = options.voice !== undefined ? options.voice : window.Settings ? Settings.getVoice() : "";
     const recorded = recordedVoiceFor(wanted);
     const useClips = !!recorded && phrases.every((p) => recordings[recorded][phraseKey(p)]);
@@ -352,6 +372,7 @@ window.Kit = (function () {
   // Stop speaking now, and drop a word still waiting for its "space"
   // (e.g. before listening with the microphone, so it doesn't hear the voice).
   function hush() {
+    heldSpeech = null;
     clearTimeout(pendingSpeech);
     pendingSpeech = 0;
     stopClips();
@@ -365,7 +386,8 @@ window.Kit = (function () {
   function afterSpeech(fn, pauseMs = 400, maxMs = 8000) {
     const start = Date.now();
     const talking = () =>
-      !quiet() && (pendingSpeech || clipBusy || (synth && (synth.speaking || synth.pending)));
+      speechHeld ||
+      (!quiet() && (pendingSpeech || clipBusy || (synth && (synth.speaking || synth.pending))));
     const check = () => {
       if (talking() && Date.now() - start < maxMs) setTimeout(check, 100);
       else setTimeout(fn, pauseMs);
@@ -442,6 +464,13 @@ window.Kit = (function () {
       if (AC) audioCtx = new AC();
     }
     if (audioCtx && audioCtx.state !== "running") audioCtx.resume().catch(() => {});
+  }
+  // After the microphone closes, iPads can keep a running context at the low "call" volume:
+  // stopping and restarting it brings the normal volume back.
+  function restartSounds() {
+    if (!audioCtx || audioCtx.state !== "running") return;
+    const resume = () => audioCtx.resume();
+    audioCtx.suspend().then(resume, resume).catch(() => {}); // else the next tap resumes it
   }
   ["touchend", "click", "keydown"].forEach((type) =>
     document.addEventListener(type, unlockSounds, { capture: true, passive: true })
@@ -714,8 +743,10 @@ window.Kit = (function () {
     speak,
     speakWith,
     hush,
+    holdSpeech,
     afterSpeech,
     sfx,
+    restartSounds,
     setupMute,
     show,
     renderProgress,
